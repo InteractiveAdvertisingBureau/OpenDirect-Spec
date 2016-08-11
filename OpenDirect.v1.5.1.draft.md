@@ -584,7 +584,7 @@ A Product resource identifies anything from an ad placement to a Run of Network 
 | **Languages** | Array | Values provided using LANGUAGE reference data | May support |
 | **LeadTime** | Integer | | May support |
 | **Name** | String | Max 38 char | Must support |
-| **MaturityLevel** | String | Values provided using MATURITY LEVEL reference data | May support |
+| **MaturityLevel** | Object | Values provided using MATURITY LEVEL reference data | May support |
 | **MaxDuration** | Integer | | Should support |
 | **MinDuration** | Integer | | Should support |
 | **MinSpend** | Decimal | | Should support |
@@ -2156,7 +2156,9 @@ AccessToken: <OAuth token>
     "Width":"600"
   },
   "Language":"EN",
-  "MaturityLevel":"General",
+  "MaturityLevel":{
+      "Level":"Over12"
+      },
   "Name":"My Creative",
   "ProviderData":"cid=54574"
 }
@@ -2180,7 +2182,9 @@ Content-Type: application/json Content-Length: 108
   "HttpsCompatible":0,
   "Id":"53444",
   "Language":"EN",
-  "MaturityLevel":"General",
+  "MaturityLevel":{
+      "Level":"Over12"
+      },
   "Name":"My Creative",
   "ProviderData":"cid=54574"
 }
@@ -2211,7 +2215,9 @@ HTTP/1.1 200 OK Content-Type: application/json Content-Length: 187
       "HttpsCompatible":0,
       "Id":"53444",
       "Language":"EN",
-      "MaturityLevel":"General",
+      "MaturityLevel":{
+          "Level":"Over12"
+          },
       "Name":"My Creative",
       "ProviderData":"cid=54574"
     }
@@ -2264,7 +2270,9 @@ HTTP/1.1 200 OK Content-Type: application/json Content-Length: 308
   "HttpsCompatible":0,
   "Id":"53444",
   "Language":"EN",
-  "MaturityLevel":"General",
+  "MaturityLevel":{
+      "Level":"Over12"
+      },
   "Name":"My Creative",
   "ProviderData":"cid=54574"
 }
@@ -2299,7 +2307,9 @@ Content-Type: application/json Content-Length: 308
   "HttpsCompatible":0,
   "Id":"53444",
   "Language":"EN",
-  "MaturityLevel":"General",
+  "MaturityLevel":{
+      "Level":"Over12"
+      },
   "Name":"My Creative",
   "ProviderData":"cid=54574"
 }
@@ -2345,7 +2355,9 @@ HTTP/1.1 200 OK Content-Type: application/json Content-Length: 308
   "HttpsCompatible":0,
   "Id":"53444",
   "Language":"EN",
-  "MaturityLevel":"General",
+  "MaturityLevel":{
+      "Level":"Over12"
+      },
   "Name":"My Creative",
   "ProviderData":"cid=54574"
 }
@@ -3264,7 +3276,9 @@ HTTP/1.1 200 OK Content-Type: application/json Content-Length: 5899
       "InventoryType":["Desktop","Tablet"],
       "Languages":["EN"],
       "Name":"Unique Product Name",
-      "MaturityLevel":"General",
+      "MaturityLevel":{
+          "Level":"Over12"
+          },
       "MaxDuration":30,
       "MinDuration":1,
       "MinSpend":30.00,
@@ -3322,7 +3336,9 @@ HTTP/1.1 200 OK Content-Type: application/json Content-Length: 5899
   "InventoryType":["Desktop","Tablet"],
   "Languages":["EN"],
   "Name":"Unique Product Name",
-  "MaturityLevel":"General",
+  "MaturityLevel":{
+      "Level":"Over12"
+      },
   "MaxDuration":30,
   "MinDuration":1,
   "MinSpend":30.00,
@@ -3392,7 +3408,9 @@ HTTP/1.1 200 OK Content-Type: application/json Content-Length: 5899
       "InventoryType":["Desktop","Tablet"],
       "Languages":["EN"],
       "Name":"Unique Product Name",
-      "MaturityLevel":"General",
+      "MaturityLevel":{
+          "Level":"Over12"
+          },
       "MaxDuration":30,
       "MinDuration":1,
       "MinSpend":30.00,
