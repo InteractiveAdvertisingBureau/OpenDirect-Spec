@@ -549,7 +549,7 @@ A publisher may also create an organization for itself for the purpose of reques
 | -------- | ----------- |
 | **Address** |  The organization’s corporate headquarters address. |
 | **Contacts** | A list of one or more contacts within the organization. Available contacts are provided using the CONTACT common object as specified in section 3.2. The list must contain unique contact types (for example, only one billing contact) and at least one billing contact is required. |
-| **Disapproval Reason** | The reason why the organization was not registered.<p />Must be specified if Status is Disapproved. |
+| **DisapprovalReason** | The reason why the organization was not registered.<p />Must be specified if Status is Disapproved. |
 | **Fax** | The organization’s fax number. |
 | **Id** | A system-generated opaque ID that uniquely identifies this resource. |
 | **Industry** | An industry label for the organization. Values provided using INDUSTRY reference data specified in section 0. Only required for advertiser organization. |
