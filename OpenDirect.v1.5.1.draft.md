@@ -489,7 +489,7 @@ To specify the individual line item details of the order, use the LINEresource s
 | **Brand** | String | Max 25 char | Optional | Optional | May support |
 | **Budget** | Decimal | Optional | Optional | Should support |
 | **Contacts** | Object | No duplicate contact types | Optional | Optional | Should support |
-| **Currency** | String | **IS0-4217** | Required | Optional | Must support |
+| **Currency** | String | Max 3 char [ISO-4217](https://en.wikipedia.org/wiki/ISO_4217) | Required | Optional | Must support |
 | **EndDate** | Date | Max 26 char [ISO-8601](https://en.wikipedia.org/wiki/ISO_8601) | Optional | Optional | Should support |
 | **OrderExpiryDate** | Date | [ISO-8601](https://en.wikipedia.org/wiki/ISO_8601) | Read-only | Read-only | Optional |
 | **Id** | String | Max 36 char | Read-only | Read-only | Must support |
@@ -571,7 +571,7 @@ A Product resource identifies anything from an ad placement to a Run of Network 
 | **AdFormatTypes** | Array | Values provided using AD FORMAT TYPES reference data | Must support |
 | **AllowNoCreative** | Boolean | | May support |
 | **BasePrice** | Decimal | | Must support |
-| **Currency** | Object | Values provided using CURRENCY reference data | Must support |
+| **Currency** | Max 3 char [ISO-4217](https://en.wikipedia.org/wiki/ISO_4217) | Values provided using CURRENCY reference data | Must support |
 | **DeliveryType** | Object | Max 10 char. Values provided using DELIVERY TYPE reference data | Should support |
 | **Description** | String | Max 255 char | May support |
 | **Domain** | Array | Max 255 char | Should support |
@@ -732,7 +732,7 @@ The ProductAvails object returns product availability and pricing information de
 | Property | Type | Publisher Support Requirement | Description |
 | -------- | ---- | ----------------------------- | ----------- |
 | **Availability** | (Big) Integer | Required | The quantity available for booking for the specified date range. Availability for a given date range may vary.<p />In order for products to be returned in a PRODUCT AVAILS SEARCH, product availability must be equal to or less than the value provided in the Quantity property of the PRODUCT AVAILS SEARCH object specified in section 3.4.<p />For example, if Quantity is set to 500,000 in PRODUCT AVAILS SEARCH, impression availability for the product must be at least 500,000. However, if only 250,000 impressions are available, the product is not returned.<p />Publishers may set an artificial limit on the maximum number of available impressions. If the quantity field in PRODUCT AVAILS SEARCH is not provided, all products matching other criteria are returned showing maximum availability. |
-| **Currency** | Object | Required | The currency used to specify Price. Currency is set for the PRODUCT resource specified in section 2.7 and uses CURRENCY reference data specified in section 4.5. |
+| **Currency** | Max 3 char [ISO-4217](https://en.wikipedia.org/wiki/ISO_4217) | Required | The currency used to specify Price. Currency is set for the PRODUCT resource specified in section 2.7 and uses CURRENCY reference data specified in section 4.5. |
 | **ProductId** | String | Required | A system-generated opaque ID that uniquely identifies the product. Each ID returned matches one of the product IDs provided in the ProductId property of the PRODUCT AVAILS SEARCH object specified in section 3.4. |
 | **Price** | Decimal | Required | The product’s price per unit as defined using RATE TYPE reference data specified in section 4.12. The product’s rate type determines the unit. For example, if RateType is CPM, the price is per 1,000 impressions. |
 
@@ -747,7 +747,7 @@ While the ProductAvailsSearch returns results that show specific availability, t
 | Property | Type | Publisher Support Requirement | Description |
 | -------- | ---- | ----------------------------- | ----------- |
 | **AccountId** | String | Recommended | The ID of the account that identifies the agency and advertiser. If not specified, the pricing information is based on the product’s base rate. |
-| **Currency** | String | Recommended | The currency the product supports. If the publisher supports the option to filter product avails by currency, then only products that support select currency is returned. Otherwise, publisher returns duplicate product avails, each with different supported currencies. |
+| **Currency** | Max 3 char [ISO-4217](https://en.wikipedia.org/wiki/ISO_4217) | Recommended | The currency the product supports. If the publisher supports the option to filter product avails by currency, then only products that support select currency is returned. Otherwise, publisher returns duplicate product avails, each with different supported currencies. |
 | **EndDate** | String | Required | The desired end date for inventory delivery. The date and time must be specified in UTC time using _[ISO-8601](https://en.wikipedia.org/wiki/ISO_8601)_ formatting and must be later than StartDate. |
 | **FrequencyCount** | Byte | Recommended | The maximum number of times that a unique user may see ads during the interval specified within the FrequencyInterval setting for this object. If the product uses frequency capping, both FrequencyCount and FrequencyInterval must be set. |
 | **FrequencyInterval** | String | Recommended | The interval within which the frequency count applies if frequency capping is used for the product. For example, if the frequency count is set to 3 and the interval set to a day, then ads for the product may be shown to a user no more than three times per day. If the product uses frequency capping, both FrequencyCount and FrequencyInterval must be set.<p />Available frequency intervals are provided using the FREQUENCY CAP INTERVAL reference data specified in section 4.7. |
@@ -769,7 +769,7 @@ At least one field must be specified.
 | Property | Type | Publisher Support Requirement | Description |
 | -------- | ---- | ----------------------------- | ----------- |
 | **AdFormatTypes** | Array | Required | One or more ad types. Return products that support one or more of the specified formats. Available values are provided using AD FORMAT TYPES reference data specified in section 4.1. |
-| **Currency** | String | Required | The currency that the product supports.<p />Return products that support the specified currency. Available values are provided using CURRENCY reference data specified in section 4.5. |
+| **Currency** | Max 3 char [ISO-4217](https://en.wikipedia.org/wiki/ISO_4217) | Required | The currency that the product supports.<p />Return products that support the specified currency. Available values are provided using CURRENCY reference data specified in section 4.5. |
 | **DeliveryType** | String | Required | The delivery type (for example, Guaranteed). Available values are provided using DELIVERY TYPE reference data specified in section 4.6. |
 | **Domain** | String | Required | The product’s domain. For example, yahoo.com. |
 | **Geometry** | Object | Required | One or more ad sizes. Return products that support one or more of the specified sizes. Available values are provided using the SIZE common object specified in section 3.7. |
@@ -904,7 +904,7 @@ The API may support all or a subset of the countries specified in _**ISO 3166-1*
 
 Defines a currency that the API supports.
 
-The API may support all or a subset of the currencies specified in _**ISO 4217**_.
+The API may support all or a subset of the currencies specified in [**ISO-4217**](https://en.wikipedia.org/wiki/ISO_4217).
 
 | Property | Type | Description |
 | -------- | ---- | ----------- |
