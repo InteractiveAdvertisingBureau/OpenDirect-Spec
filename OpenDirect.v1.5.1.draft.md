@@ -3275,7 +3275,7 @@ HTTP/1.1 200 OK Content-Type: application/json Content-Length: 5899
       "HttpsCompatible":0,
       "Icon":"http://<domain>/<path>/icon.jpg",
       "Id":"456366",
-      "InventoryType":["Desktop","Tablet"],
+      "InventoryType":{"Name":"Desktop","Name":"Tablet"},
       "Languages":["EN"],
       "Name":"Unique Product Name",
       "MaturityLevel":{
@@ -3335,7 +3335,7 @@ HTTP/1.1 200 OK Content-Type: application/json Content-Length: 5899
   "HttpsCompatible":0,
   "Icon":"http://<domain>/<path>/icon.jpg",
   "Id":"456366",
-  "InventoryType":["Desktop","Tablet"],
+  "InventoryType":{"Name":"Desktop","Name":"Tablet"},
   "Languages":["EN"],
   "Name":"Unique Product Name",
   "MaturityLevel":{
@@ -3407,7 +3407,7 @@ HTTP/1.1 200 OK Content-Type: application/json Content-Length: 5899
       "HttpsCompatible":0,
       "Icon":"http://<domain>/<path>/icon.jpg",
       "Id":"456366",
-      "InventoryType":["Desktop","Tablet"],
+      "InventoryType":{"Name":"Desktop","Name":"Tablet"},
       "Languages":["EN"],
       "Name":"Unique Product Name",
       "MaturityLevel":{
