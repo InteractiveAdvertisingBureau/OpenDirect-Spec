@@ -491,7 +491,7 @@ To specify the individual line item details of the order, use the LINEresource s
 | **Contacts** | Object | No duplicate contact types | Optional | Optional | Should support |
 | **Currency** | String | Max 3 char [ISO-4217](https://en.wikipedia.org/wiki/ISO_4217) | Required | Optional | Must support |
 | **EndDate** | Date | Max 26 char [ISO-8601](https://en.wikipedia.org/wiki/ISO_8601) | Optional | Optional | Should support |
-| **OrderExpiryDate** | Date | [ISO-8601](https://en.wikipedia.org/wiki/ISO_8601) | Read-only | Read-only | Optional |
+| **OrderExpiryDate** | Date | Max 26 char [ISO-8601](https://en.wikipedia.org/wiki/ISO_8601) | Read-only | Read-only | Optional |
 | **Id** | String | Max 36 char | Read-only | Read-only | Must support |
 | **Industry** | Object | Values provided using INDUSTRY object | Optional | Optional | May support |
 | **Name** | String | Max 100 char | Required | Optional | Must support |
@@ -515,7 +515,7 @@ To specify the individual line item details of the order, use the LINEresource s
 | **Id** | A system-generated opaque ID that uniquely identifies this resource. |
 | **Industry** | The industry associated with the order. This industry may differ from the industry specified on the advertiser’s Organization object. Values are provided using INDUSTRY reference data as specified in section 0. |
 | **Name** | The order’s display name.<p />_**Must be unique within the account’s list of orders.**_ |
-| **OrderStatus** | Returns a summary of lines for this order and the booking status for each. Array must contain line values for LineId paired with BookingStatus values for each line in the order. Line booking status values are described in section 2.4.1. |
+| **OrderStatus** | Specifies the Status of the Order:<ul><li>**PENDING** – The Order has not yet been approved/rejected</li><li>**APPROVED** – The Order has been approved</li><li>**REJECTED** – The Order has been rejected</li></ul> |
 | **PackageOnly** | Identifies whether the order is only available as a package or if specific items can be separated from the inventory. A value of TRUE means the inventory is only available as a package. A value of FALSE allows the buyer to select specific items from inventory. |
 | **PreferredBillingMethod** | The preferred billing method for this order. The following are the possible values.<ul><li>**Electronic** – The invoice is sent to the billing contact’s email address.</li><li>**Postal** – The invoice is sent to the billing contact’s postal address.</li></ul>The default is Electronic.<p />If the billing contact is not specified in the order, the billing contact comes from buyer’s list of contacts. |
 | **ProviderData** | An opaque CLOB of provider-defined data. Providers may use this field as needed (for example, to store an ID that correlates this object with resources within their system).<p />_**Note that any provider that edits this object may override the data in this field. The data should include a marker that you can identify to ensure the data is yours.**_ |
@@ -2489,6 +2489,7 @@ HTTP/1.1 200 OK Content-Type: application/json Content-Length: 158
   "EndDate":"2014-12-24T18:00:00.000Z",
   "Id":"1235872",
   "Name":"My Order",
+  "OrderStatus":"Approved",
   "PreferredBillingMethod":"Electronic",
   "ProviderData":"cid=563364",
   "StartDate":"2014-11-24T06:00:00.000Z"
@@ -2519,6 +2520,7 @@ HTTP/1.1 200 OK Content-Type: application/json Content-Length: 358
   "EndDate":"2014-12-24T18:00:00.000Z",
   "Id":"1235872",
   "Name":"My Better Order Name",
+  "OrderStatus":"Pending",
   "PreferredBillingMethod":"Electronic",
   "ProviderData":"cid=563364",
   "StartDate":"2014-12-05T18:00:00.000Z "
