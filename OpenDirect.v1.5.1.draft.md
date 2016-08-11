@@ -421,7 +421,7 @@ Creative are assigned to the LINE resource of an order using the ASSIGNMENT reso
 | **FrequencyCount** | Byte | |  Optional | Optional | Should support |
 | **FrequencyInterval** | String | Max 5 char | Optional | Optional | Should support |
 | **Id** | String | Max 36 char | Read-only | Read-only | Must support |
-| **Quantity** | Long |  | Optional | Optional | Must support |
+| **Quantity** | (Big) Integer |  | Optional | Optional | Must support |
 | **Name** | String | Max 200 char | Required | Optional | Must support |
 | **OrderId** | String | Max 36 char | Read-only | Read-only | Must support |
 | **ProductId** | String | Max 36 char | Required | Readonly | Must support |
@@ -582,11 +582,11 @@ A Product resource identifies anything from an ad placement to a Run of Network 
 | **Id** | String | Max 36 char | Must support |
 | **InventoryType** | Object | Values provided using INVENTORY TYPE reference data | Should support |
 | **Languages** | Array | Values provided using LANGUAGE reference data | May support |
-| **LeadTime** | Short | | May support |
+| **LeadTime** | Integer | | May support |
 | **Name** | String | Max 38 char | Must support |
 | **MaturityLevel** | String | Values provided using MATURITY LEVEL reference data | May support |
-| **MaxDuration** | Short | | Should support |
-| **MinDuration** | Short | | Should support |
+| **MaxDuration** | Integer | | Should support |
+| **MinDuration** | Integer | | Should support |
 | **MinSpend** | Decimal | | Should support |
 | **Position** | Byte | Values provided using AD POSITION reference data | Should support |
 | **ProductTags** | Array | Max 500 tags. Max 100 characters each | May Support |
@@ -731,7 +731,7 @@ The ProductAvails object returns product availability and pricing information de
 
 | Property | Type | Publisher Support Requirement | Description |
 | -------- | ---- | ----------------------------- | ----------- |
-| **Availability** | Long | Required | The quantity available for booking for the specified date range. Availability for a given date range may vary.<p />In order for products to be returned in a PRODUCT AVAILS SEARCH, product availability must be equal to or less than the value provided in the Quantity property of the PRODUCT AVAILS SEARCH object specified in section 3.4. For example, if Quantity is set to 500,000 in PRODUCT AVAILS SEARCH, impression availability for the product must be at least 500,000. However, if only 250,000 impressions are available, the product is not returned. Publishers may set an artificial limit on the maximum number of available impressions. If the quantity field in PRODUCT AVAILS SEARCH is not provided, all products matching other criteria are returned showing maximum availability. |
+| **Availability** | (Big) Integer | Required | The quantity available for booking for the specified date range. Availability for a given date range may vary.<p />In order for products to be returned in a PRODUCT AVAILS SEARCH, product availability must be equal to or less than the value provided in the Quantity property of the PRODUCT AVAILS SEARCH object specified in section 3.4. For example, if Quantity is set to 500,000 in PRODUCT AVAILS SEARCH, impression availability for the product must be at least 500,000. However, if only 250,000 impressions are available, the product is not returned. Publishers may set an artificial limit on the maximum number of available impressions. If the quantity field in PRODUCT AVAILS SEARCH is not provided, all products matching other criteria are returned showing maximum availability. |
 | **Currency** | Object | Required | The currency used to specify Price. Currency is set for the PRODUCT resource specified in section 2.7 and uses CURRENCY reference data specified in section 4.5. |
 | **ProductId** | String | Required | A system-generated opaque ID that uniquely identifies the product. Each ID returned matches one of the product IDs provided in the ProductId property of the PRODUCT AVAILS SEARCH object specified in section 3.4. |
 | **Price** | Decimal | Required | The product’s price per unit as defined using RATE TYPE reference data specified in section 4.12. The product’s rate type determines the unit. For example, if RateType is CPM, the price is per 1,000 impressions. |
@@ -751,7 +751,7 @@ While the ProductAvailsSearch returns results that show specific availability, t
 | **EndDate** | String | Required | The desired end date for inventory delivery. The date and time must be specified in UTC time using _[ISO-8601](https://en.wikipedia.org/wiki/ISO_8601)_ formatting and must be later than StartDate. |
 | **FrequencyCount** | Byte | Recommended | The maximum number of times that a unique user may see ads during the interval specified within the FrequencyInterval setting for this object. If the product uses frequency capping, both FrequencyCount and FrequencyInterval must be set. |
 | **FrequencyInterval** | String | Recommended | The interval within which the frequency count applies if frequency capping is used for the product. For example, if the frequency count is set to 3 and the interval set to a day, then ads for the product may be shown to a user no more than three times per day. If the product uses frequency capping, both FrequencyCount and FrequencyInterval must be set.<p />Available frequency intervals are provided using the FREQUENCY CAP INTERVAL reference data specified in section 4.7. |
-| **Quantity** | Long | Required | The quantity of inventory units requested for the specified date range. This value will differ based on various cost types. For CPM, for example, the value would be in thousands of impressions. Leave field blank to return a product list with maximum availability for products specified. The publisher may set a maximum quantity limit. |
+| **Quantity** | (Big) Integer | Required | The quantity of inventory units requested for the specified date range. This value will differ based on various cost types. For CPM, for example, the value would be in thousands of impressions. Leave field blank to return a product list with maximum availability for products specified. The publisher may set a maximum quantity limit. |
 | **ProductIds** | Array | Required | A list of IDs that identify the products on which to get availability and pricing information. Product IDs are system-generated unique IDs for the Id property of each PRODUCT resource.<p />The maximum number of IDs that can be specified is publisher dependent.<p />The date range, availability, and targeting apply to all specified products. |
 | **StartDate** | String | Required | The desired start date for inventory delivery. The date and time must be specified in _**UTC ISO-8601**_ and must be later than current date and time. |
 | **Targeting** | Segment | Recommended | The segments to target. For example, behavioral, age, and gender segments. |
@@ -799,8 +799,8 @@ The Size object defines the height and width (in pixels) that a publisher accept
 
 | Property | Type | Constraints | Add | Update | Publisher Support Requirement |
 | -------- | ---- | ----------- | --- | ------ | ----------------------------- |
-| **Height** | Short | | Required | Optional | Required |
-| **Width** | Short | | Required | Optional | Required |
+| **Height** | Integer | | Required | Optional | Required |
+| **Width** | Integer | | Required | Optional | Required |
 
 ### Parameter Details
 
@@ -1633,9 +1633,9 @@ The following identifies the properties of the report.
 
 | Property | Type | Required | Description |
 | -------- | ---- | -------- | ----------- |
-| **Clicks** | Long | Yes | The number of clicks to date. The value must be zero if no clicks have occurred. |
-| **CTR** | Short | No | The click through rate to date. The formula to calculate CTR is (clicks / impressions) * 100. |
-| **ImpressionsServed** | Long | Yes | The number of impressions served to date.<p />The value must be zero if no impressions have been served. |
+| **Clicks** | Integer | Yes | The number of clicks to date. The value must be zero if no clicks have occurred. |
+| **CTR** | Decimal | No | The click through rate to date. The formula to calculate CTR is (clicks / impressions) * 100. |
+| **ImpressionsServed** | (Big) Integer | Yes | The number of impressions served to date.<p />The value must be zero if no impressions have been served. |
 | **ReportDate** | String | Yes | The data and time of the report. The date and time is reported in the order’s time zone. |
 | **Spend** | Decimal | No | The amount spent to date. |
 
