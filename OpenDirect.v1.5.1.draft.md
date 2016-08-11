@@ -1,6 +1,6 @@
 # OpenDirect
 
-## API Specification Version 1.5
+## API Specification Version 1.5.1
 
 ### Released March 2016
 
@@ -183,6 +183,9 @@ design and build their interfaces for offering automated guaranteed inventory.
 
 As OpenDirect becomes more adopted in the marketplace, the movement of premium inventory
 becomes more fluid.
+
+## What's New in Version 1.5.1
+
 
 ## What’s New in Version 1.5
 
