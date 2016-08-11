@@ -1848,7 +1848,7 @@ Only an advertiser or a buyer who own the accounts can issue the request. User s
 #### Example Request
 
 ```json
-GET Error! Hyperlink reference not valid.Error! Hyperlink reference not valid. HTTP/1.1
+GET https://<host>/<path>/<version>/accounts?buyerId=34587 HTTP/1.1
 Accept: application/json
 AccessToken: <OAuth token>
 ```
@@ -2091,7 +2091,7 @@ The user must have permissions to access the assignment. For example, advertiser
 #### Example GET Request
 
 ```json
-GET https://<host>/<path>/<version>/accounts/23873345/assignments?$filter=LineId+eq+394578 HTTP/1.1
+GET https://<host>/<path>/<version>/accounts/23873345/assignments?LineId=394578 HTTP/1.1
 Accept: application/json
 AccessToken: <OAuth token>
 ```
