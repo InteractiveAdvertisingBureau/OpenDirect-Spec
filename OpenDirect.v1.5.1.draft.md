@@ -186,6 +186,7 @@ becomes more fluid.
 
 ## What's New in Version 1.5.1
 
+Minor changes and bug-fixes to v1.5
 
 ## What’s New in Version 1.5
 
@@ -257,7 +258,7 @@ The following table outlines general steps for using the API:
 
 ## 1.2 Authorization
 
-The OpenDirect API is a RESTful API that supports paging query parameters and uses OAuth to authenticate users.
+The OpenDirect API is a RESTful API that supports paging query parameters and uses OAuth to authenticate users. A publisher must support at least one "full access" user account (API credentials) per buying organization. Non-buying organizations may have optional user accounts. A publisher may support flexible permission schemas for additional user accounts.
 
 OpenDirect users include:
 
