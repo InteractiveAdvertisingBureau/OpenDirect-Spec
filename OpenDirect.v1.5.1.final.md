@@ -186,6 +186,7 @@ becomes more fluid.
 
 ## What's New in Version 1.5.1
 
+Minor changes and bug-fixes to v1.5
 
 ## What’s New in Version 1.5
 
@@ -257,7 +258,7 @@ The following table outlines general steps for using the API:
 
 ## 1.2 Authorization
 
-The OpenDirect API is a RESTful API that supports paging query parameters and uses OAuth to authenticate users.
+The OpenDirect API is a RESTful API that supports paging query parameters and uses OAuth to authenticate users. A publisher must support at least one "full access" user account (API credentials) per buying organization. Non-buying organizations may have optional user accounts. A publisher may support flexible permission schemas for additional user accounts.
 
 OpenDirect users include:
 
@@ -1378,7 +1379,7 @@ specified in _**ISO 639-1**_.
 
 ## 4.11 MaturityLevel
 
-Defines a list of maturity levels. Current maturity level definitions comply with those provided in section 4.2.3 of the [IAB Inventory Quality Guidelines released July 25, 2013](#). Current guidelines can be found on the tagtoday.net website. The API may support all or a subset of the following values.
+Defines a list of maturity levels. Current maturity level definitions comply with those provided in section 4.2.3 of the [TAG Inventory Quality Guidelines released December 2015](https://tagtoday.net/wp-content/uploads/TAG-Inventory-Quality-Guidelines.pdf). Current guidelines can be found on the tagtoday.net website. The API may support all or a subset of the following values.
 
 **All Audiences (All)**
 Appropriate for all segments of the general public. For this rating, all of the following must apply:
