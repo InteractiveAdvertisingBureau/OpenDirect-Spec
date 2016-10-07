@@ -126,8 +126,7 @@ SPECIAL, INCIDENTAL, OR CONSEQUENTIAL DAMAGES OF ANY CHARACTER FROM ANY CAUSES O
     * [7.9.5 /accounts/{id}/changerequest/{id}/reject](#795-accountsidchangerequestidreject)
   * [*7.10 Change Request Lines*](#710-change-request-lines)
     * [7.10.1 /accounts/{id}/changerequest/{id}/lines](#7101-accountsidchangerequestidlines)
-    * [7.10.2 /accounts/{id}/changerequest/{id}](#7102-accountsidchangerequestid)
-    * [7.10.3 /accounts/{id}/changerequest/lines?$filter=](#7103-accountsidchangerequestlines?$filter=)
+    * [7.10.2 /accounts/{id}/changerequest/lines?$filter=](#7102-accountsidchangerequestlines?$filter=)
 * [**8 OpenDirect Workflow**](#8-opendirect-workflow)
   * [*8.1 Onboarding a Provider*](#81-onboarding-a-provider)
   * [*8.2 Adding an Agency Organization*](#82-adding-an-agency-organization)
@@ -3525,11 +3524,11 @@ May support getting a list by IDs.
 
 ### 7.9.4 /accounts/{id}/changerequest/{id}/approve
 
-Gets all approved change requests for an account.
+Approve a change request for an account.
 
 #### Verbs
 
-PUT: NO DESCRIPTION PROVIDED
+PUT: Approves the change request specified by the Id
 
 ### 7.9.5 /accounts/{id}/changerequest/{id}/reject
 
@@ -3537,7 +3536,7 @@ Rejects a change request for an account.
 
 #### Verbs
 
-PUT
+PUT: Rejects the change request specified by the Id
 
 ## 7.10 Change Request Lines
 
@@ -3545,27 +3544,14 @@ Change requests at the line level for an order.
 
 ### 7.10.1 /accounts/{id}/changerequest/{id}/lines
 
-Gets all change requests for a specified line.
+Gets a list of all lines in the change request.
 
 #### Verbs
 
-GET: Gets a list of all lines in the change request. POST: Adds a line to the change request.
+GET: Gets a list of all lines in the change request. 
+POST: Adds a line to the change request.
 
-### 7.10.2 /accounts/{id}/changerequest/{id}
-
-Gets a specified change request for an account.
-
-#### Verbs
-
-GET: Gets the specified line from the change request.
-
-PUT or PATCH: Updates the specified line in the change request. To update a line, the line must be in the Pending state.
-
-POST: Deletes the specified line from the change request. May delete a line only if it’s in the Pending state. Must also delete assignments that reference the line.
-
-DELETE: Deletes the specified line from the change request. May delete a line only if it’s in the Pending state. Must also delete assignments that reference the line.
-
-### 7.10.3 /accounts/{id}/changerequest/lines?$filter=
+### 7.10.2 /accounts/{id}/changerequest/lines?$filter=
 
 Searches for lines that have a ChangeRequestPending status within a specified account.
 
@@ -3574,7 +3560,8 @@ Searches for lines that have a ChangeRequestPending status within a specified ac
 GET: Gets a list of lines that match the specified filter criteria. The user may use OData expressions and method calls with the following Line properties.
 
 * Name
-* StartDate • EndDate
+* StartDate
+* EndDate
 
 May support getting a list by IDs.
 
