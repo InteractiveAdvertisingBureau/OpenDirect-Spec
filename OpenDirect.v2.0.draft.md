@@ -109,6 +109,8 @@ SPECIAL, INCIDENTAL, OR CONSEQUENTIAL DAMAGES OF ANY CHARACTER FROM ANY CAUSES O
     * [7.6.5 /accounts/{id}/orders/{id}/lines/{id}?reserve](#765-accountsidordersidlinesid?reserve)
     * [7.6.6 /accounts/{id}/orders/{id}/lines/{id}?cancel](#766-accountsidordersidlinesid?cancel)
     * [7.6.7 /accounts/{id}/orders/{id}/lines/{id}?reset](#767-accountsidordersidlinesid?reset)
+    * [7.6.8 /accounts/{id}/orders/{id}/lines/stats](#768-accountsidordersidlinesstats)
+    * [7.6.9 /accounts/{id}/orders/{id}/lines/{id}/stats](#769-accountsidordersidlinesidstats)
   * [*7.7 Organizations*](#77-organizations)
     * [7.7.1 /organizations](#771-organizations)
     * [7.7.2 /organization/{id}](#772-organizationid)
@@ -3015,6 +3017,76 @@ HTTP/1.1 200 OK Content-Type: application/json Content-Length: 458
     }
   ],
   "UsesExpandables":0
+}
+```
+
+### 7.6.8 /accounts/{id}/orders/{id}/lines/stats
+
+#### Description
+
+Gets the aggregated reporting data for all lines in an order.
+
+#### Verbs
+
+GET: (required) Gets the aggregated reporting data for all lines in an order.
+
+#### Rules
+
+The user must have permission to access the order.
+
+#### Example Request
+
+```json
+GET https://<host>/<path>/<version>/accounts/23873345/orders/1235872/lines/stats HTTP/1.1
+Accept: application/json
+AccessToken: <OAuth token>
+```
+
+#### Example Response
+
+```json
+HTTP/1.1 200 OK Content-Type: application/json Content-Length: 158
+{
+  "Clicks":2000,
+  "CTR":0.005,
+  "ImpressionsServed":400000,
+  "ReportDate":"2014-12-05T06:00:00.000Z",
+  "Spend":5000
+}
+```
+
+### 7.6.9 /accounts/{id}/orders/{id}/lines/{id}/stats
+
+#### Description
+
+Gets the reporting data for a single line in an order.
+
+#### Verbs
+
+GET: (required) Gets the reporting data for a single line in an order.
+
+#### Rules
+
+The user must have permission to access the line.
+
+#### Example Request
+
+```json
+GET https://<host>/<path>/<version>/accounts/23873345/orders/1235872/lines/12345678/stats HTTP/1.1
+Accept: application/json
+AccessToken: <OAuth token>
+```
+
+#### Example Response
+
+```json
+HTTP/1.1 200 OK Content-Type: application/json Content-Length: 158
+{
+  "Clicks":2000,
+  "CTR":0.005,
+  "ImpressionsServed":400000,
+  "ReportDate":"2014-12-05T06:00:00.000Z",
+  "Spend":5000
 }
 ```
 
