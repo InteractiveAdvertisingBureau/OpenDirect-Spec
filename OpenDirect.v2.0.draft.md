@@ -335,7 +335,7 @@ In most cases, a creative must be assigned to a line before the line may be book
 To change the creative assigned to a line when creative assignment is required, first assign a new creative to the line and then use the disable verb to set the current assignment to Inactive. This operation ensures that the order line item continues to deliver until the new creative is assigned.
 
 **Weighting Creative**  
-To display different creative at different times, add a line for each creative. If weighting is used, providers should make sure all assignments for a line specify a weight and that the sum of all weights is 100.
+To display different creative at different times, add a line for each creative. If weighting is used, providers should make sure assignments for a line are weighted by (Weight of Assignment) / (Sum of all Weights for Line).
 
 ### Parameters
 
@@ -357,7 +357,7 @@ To display different creative at different times, add a line for each creative. 
 | **LineId** | The ID of the line that will display the creative. |
 | **ProviderData** | An opaque blob of provider-defined data. Providers may use this field as needed (for example, to store an ID that correlates this object with resources within their system).<p />_**Note that any provider that edits this object may override the data in this field. The data should include a marker that you can identify to ensure the data is yours.**_ |
 | **Status** | A value that determines whether the creative serves. The following are the possible values.<ul><li>**Active** – The creative may serve. Set at create time.</li><li>**Inactive** –The creative may not serve. Set by the disable verb.</li></ul>The status may not transition from Inactive to Active. |
-| **Weight** | Determines how much the creative is displayed relative to the other creative assigned to the same line.<p />To provide even rotation, do not specify a weight.<p />If weight is specified, all assignments that specify the same line must specify a weight and the weight of all the assignments must add up to 100. If the weight of all assignments does not add up to 100, even rotation is applied.<p />Assignments with heavier weight get proportionally more rotation compared to those with lesser weight.<p />For example, if the line has 2 creative, A and B, assigned with the same dates, and A has weight 25 and B has weight 75, B will serve three times as often as A. |
+| **Weight** | Determines how much the creative is displayed relative to the other creative assigned to the same line.<p />To provide even rotation, do not specify a weight.<p />If weight is specified, all assignments that specify the same line must specify a weight.<p />Weights for each assigmnet are calculated using the formula (Weight of Assignment) / (Sum of all Weights for Line)<p />Assignments with heavier weight get proportionally more rotation compared to those with lesser weight.<p />For example, if the line has 2 creative, A and B, assigned with the same dates, and A has weight 25 and B has weight 75, B will serve three times as often as A. |
 | **CreativeId** | The ID of the creative to display when the line runs. |
 |
 
