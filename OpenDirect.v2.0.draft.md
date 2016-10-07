@@ -1,6 +1,6 @@
 # OpenDirect
 
-## API Specification Version 1.5.1
+## API Specification Version 2.0 DRAFT
 
 ### Released March 2016
 
@@ -14,10 +14,10 @@ The IAB Tech Lab spearheads the development of technical standards, creates and 
 
 The OpenDirect Work Group is a working group within the IAB Technology Lab. Further details about the IAB Technology Lab can be found at: [www.iab.com/organizations/iab-tech-lab](http://www.iab.com/organizations/iab-tech-lab)
 
-Melissa Gallo  
-Director of Product, Programmatic Automation and Data  
+Jennifer Derke  
+Senior Manager, Product  
 IAB Technology Lab  
-[melissa@iab.com](mailto:melissa@iab.com)
+[jennifer@iabtechlab.com](mailto:jennifer@iabtechlab.com)
 
 ---
 
@@ -183,6 +183,9 @@ design and build their interfaces for offering automated guaranteed inventory.
 
 As OpenDirect becomes more adopted in the marketplace, the movement of premium inventory
 becomes more fluid.
+
+## What's New in Version 2.0
+
 
 ## What's New in Version 1.5.1
 

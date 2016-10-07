@@ -6,10 +6,10 @@ So you want to contribute to OpenDirect? Fantastic! Here's a brief overview on h
 
 The OpenDirect Work Group is a working group within the IAB Technology Lab. Further details about the IAB Technology Lab can be found at: [www.iab.com/organizations/iab-tech-lab](http://www.iab.com/organizations/iab-tech-lab)
 
-Melissa Gallo  
-Director of Product, Programmatic Automation and Data  
+Jennifer Derke  
+Senior Manager, Product  
 IAB Technology Lab  
-[melissa@iab.com](mailto:melissa@iab.com)
+[jennifer@iabtechlab.com](mailto:jennifer@iabtechlab.com)
 
 
 ## Specification Changes
