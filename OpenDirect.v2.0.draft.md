@@ -2921,13 +2921,13 @@ Cancels the line.
 
 #### Verbs
 
-PUT or PATCH: (required) Cancels the line. To cancel a line, the line must be in the Reserved, Booked, or InFlight state. If successfully canceled, the line moves to the Canceled state. If the status was InFlight, StateChangedReason is set.
+PUT or PATCH: (required) Cancels the line. To cancel a line, the line must be in the Reserved, Booked, or InFlight state. If successfully canceled, the line moves to the Canceled state  if it was in the Booked state, to the Stopped state if it was in the inFlight or Paused state. If the status was InFlight or Paused, StateChangedReason is set.
 
 #### Rules
 
 The user must have permissions to cancel the line. For example, advertisers and agencies may cancel Lines that they own. In addition, an agency may cancel lines that belong to the accounts that they manage on behalf of advertisers.
 
-To cancel a line, the line must be in the Reserved, Booked, or InFlight state. If successfully canceled, set the BookingStatus field to Canceled. If the previous status was InFlight, set the StateChangedReason field as appropriate (for example, “User canceled”).
+To cancel a line, the line must be in the Reserved, Booked, InFlight or Paused state. If successfully canceled, set the BookingStatus field to Canceled. If the previous status was InFlight or Paused, set the StateChangedReason field as appropriate (for example, “User canceled”).
 
 #### Example Request
 
