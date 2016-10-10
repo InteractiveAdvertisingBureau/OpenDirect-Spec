@@ -607,7 +607,7 @@ A Product resource identifies anything from an ad placement to a Run of Network 
 | -------- | ----------- |
 | **ActiveDate** | The date and time, in UTC, that the product may become part of the bookable inventory. Use ISO-8601 format for time and date. |
 | **AdFormatTypes** | A list of ad types that the product supports. Values provided using AD FORMAT TYPES reference data as specified in section 4.1. |
-| **AllowNoCreative** | A Boolean value that indicates whether line items assigned to this order may be booked before creative is assigned. A value of TRUE allows lines to be booked without creative assigned. Default value is FALSE and prevents lines from being booked when no creative is assigned. |
+| **AllowNoCreative** | A Boolean value that indicates whether line items assigned to this product may be booked before creative is assigned. A value of TRUE allows lines to be booked without creative assigned. Default value is FALSE and prevents lines from being booked when no creative is assigned. |
 | **BasePrice** | The product’s base retail price; this is not the rate card price. The actual price may be more if targeting is specified. |
 | **Currency** | Identifies the currency for BasePrice and MinSpend. Values provided using CURRENCY reference data as specified in section 4.5. |
 | **DeliveryType** | The type of delivery. For example, exclusive or guaranteed. Values provided using DELIVERY TYPES reference data as specified in section 4.6 |
