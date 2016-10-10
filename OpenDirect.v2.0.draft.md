@@ -2055,7 +2055,7 @@ The user must have permissions to access the assignment. For example, advertiser
 #### Example Request
 
 ```json
-PATCH https://<host>/<path>/<version>/accounts/23873345/assignments/453365 HTTP/1.1
+PATCH https://<host>/<path>/<version>/accounts/23873345/assignments/453365/?disable HTTP/1.1
 Content-Type: application/json
 AccessToken: <OAuth token>
 ```
