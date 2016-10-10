@@ -2892,7 +2892,7 @@ AccessToken: <OAuth token>
 ```json
 HTTP/1.1 200 OK Content-Type: application/json Content-Length: 458
 {
-  "BookingStatus":"Draft",
+  "BookingStatus":"PendingReservation",
   "Comment":"Free form comment",
   "EndDate":"2014-12-10T18:00:00.000Z",
   "Id":"345233",
@@ -2943,7 +2943,7 @@ AccessToken: <OAuth token>
 ```json
 HTTP/1.1 200 OK Content-Type: application/json Content-Length: 658
 {
-  "BookingStatus":"InFlight",
+  "BookingStatus":"Stopped",
   "Comment":"Free form comment",
   "Cost":39.30,
   "EndDate":"2014-12-10T18:00:00.000Z",
@@ -2996,7 +2996,7 @@ AccessToken: <OAuth token>
 ```json
 HTTP/1.1 200 OK Content-Type: application/json Content-Length: 458
 {
-  "BookingStatus":"Declined",
+  "BookingStatus":"Draft",
   "Comment":"Free form comment",
   "EndDate":"2014-12-10T18:00:00.000Z",
   "Id":"345233",
