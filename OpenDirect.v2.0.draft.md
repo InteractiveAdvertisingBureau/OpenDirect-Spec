@@ -1,6 +1,6 @@
 # OpenDirect
 
-## API Specification Version 1.5.1
+## API Specification Version 2.0 DRAFT
 
 ### Released March 2016
 
@@ -14,16 +14,16 @@ The IAB Tech Lab spearheads the development of technical standards, creates and 
 
 The OpenDirect Work Group is a working group within the IAB Technology Lab. Further details about the IAB Technology Lab can be found at: [www.iab.com/organizations/iab-tech-lab](http://www.iab.com/organizations/iab-tech-lab)
 
-Melissa Gallo  
-Director of Product, Programmatic Automation and Data  
+Jennifer Derke  
+Senior Manager, Product  
 IAB Technology Lab  
-[melissa@iab.com](mailto:melissa@iab.com)
+[jennifer@iabtechlab.com](mailto:jennifer@iabtechlab.com)
 
 ---
 
 ## License/Intellectual Property Notice
 
-Upon any person or entity’s request, AOL, Yahoo!, Microsoft, Yieldex, Bionic, MediaMath, and IAB (“Contributors”) agree to offer such person or entity, under such Contributor’s necessary patent claims, a no-charge, royalty free, fully paid-up, non-exclusive license under and to such Contributor’s necessary patent claims on reasonable and non-discriminatory terms for purposes of implementing any this specification. Such license may be subject to the condition of reciprocity by the licensee with respect to, among other things, a license to be granted by such licensee to such party with respect to such licensee’s necessary patent claims and other reasonable and nondiscriminatory terms.
+Upon any person or entity’s request, Adform, Adslot, AOL, Bionic, IPONWEB, MediaMath, Microsoft, Smart AdServer, Yahoo!, Yieldex and IAB (“Contributors”) agree to offer such person or entity, under such Contributor’s necessary patent claims, a no-charge, royalty free, fully paid-up, non-exclusive license under and to such Contributor’s necessary patent claims on reasonable and non-discriminatory terms for purposes of implementing any this specification. Such license may be subject to the condition of reciprocity by the licensee with respect to, among other things, a license to be granted by such licensee to such party with respect to such licensee’s necessary patent claims and other reasonable and nondiscriminatory terms.
 
 THE CONTRIBUTIONS AND SPECIFICATION ARE PROVIDED "AS IS." THE ENTIRE RISK AND LIABILITY WITH RESPECT TO THE IMPLEMENTATION OR ANY OTHER USE OR EXPLOITATION OF ANY CONTRIBUTION, DRAFT SPECIFICATION OR FINAL SPECIFICATION ARE ASSUMED BY THE IMPLEMENTER, USER AND EXPLOITER. EACH CONTRIBUTOR EXPRESSLY DISCLAIMS ANY WARRANTIES (EXPRESS, IMPLIED, OR OTHERWISE), INCLUDING, WITHOUT LIMITATION, IMPLIED WARRANTIES OF MERCHANTABILITY, NON-INFRINGEMENT, FITNESS FOR A PARTICULAR PURPOSE, OR TITLE, RELATED TO ANY CONTRIBUTION, DRAFT SPECIFICATION OR FINAL SPECIFICATION. IN NO EVENT WILL ANY CONTRIBUTOR BE LIABLE TO ANY OTHER CONTRIBUTOR, PERSON OR ENTITY FOR ANY LOST PROFITS OR ANY FORM OF INDIRECT,
 SPECIAL, INCIDENTAL, OR CONSEQUENTIAL DAMAGES OF ANY CHARACTER FROM ANY CAUSES OF ACTION OF ANY KIND WITH RESPECT TO THIS AGREEMENT OR ANY SUBJECT MATTER OF THIS AGREEMENT, WHETHER BASED ON BREACH OF CONTRACT, TORT (INCLUDING NEGLIGENCE), OR OTHERWISE, WHETHER OR NOT ANY CONTRIBUTOR, PERSON OR ENTITY HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGE, AND EVEN IF THE REMEDIES PROVIDED FOR IN THIS AGREEMENT FAIL OF THEIR ESSENTIAL PURPOSE.
@@ -109,6 +109,8 @@ SPECIAL, INCIDENTAL, OR CONSEQUENTIAL DAMAGES OF ANY CHARACTER FROM ANY CAUSES O
     * [7.6.5 /accounts/{id}/orders/{id}/lines/{id}?reserve](#765-accountsidordersidlinesid?reserve)
     * [7.6.6 /accounts/{id}/orders/{id}/lines/{id}?cancel](#766-accountsidordersidlinesid?cancel)
     * [7.6.7 /accounts/{id}/orders/{id}/lines/{id}?reset](#767-accountsidordersidlinesid?reset)
+    * [7.6.8 /accounts/{id}/orders/{id}/lines/stats](#768-accountsidordersidlinesstats)
+    * [7.6.9 /accounts/{id}/orders/{id}/lines/{id}/stats](#769-accountsidordersidlinesidstats)
   * [*7.7 Organizations*](#77-organizations)
     * [7.7.1 /organizations](#771-organizations)
     * [7.7.2 /organization/{id}](#772-organizationid)
@@ -126,8 +128,7 @@ SPECIAL, INCIDENTAL, OR CONSEQUENTIAL DAMAGES OF ANY CHARACTER FROM ANY CAUSES O
     * [7.9.5 /accounts/{id}/changerequest/{id}/reject](#795-accountsidchangerequestidreject)
   * [*7.10 Change Request Lines*](#710-change-request-lines)
     * [7.10.1 /accounts/{id}/changerequest/{id}/lines](#7101-accountsidchangerequestidlines)
-    * [7.10.2 /accounts/{id}/changerequest/{id}](#7102-accountsidchangerequestid)
-    * [7.10.3 /accounts/{id}/changerequest/lines?$filter=](#7103-accountsidchangerequestlines?$filter=)
+    * [7.10.2 /accounts/{id}/changerequest/lines?$filter=](#7102-accountsidchangerequestlines?$filter=)
 * [**8 OpenDirect Workflow**](#8-opendirect-workflow)
   * [*8.1 Onboarding a Provider*](#81-onboarding-a-provider)
   * [*8.2 Adding an Agency Organization*](#82-adding-an-agency-organization)
@@ -183,6 +184,9 @@ design and build their interfaces for offering automated guaranteed inventory.
 
 As OpenDirect becomes more adopted in the marketplace, the movement of premium inventory
 becomes more fluid.
+
+## What's New in Version 2.0
+
 
 ## What's New in Version 1.5.1
 
@@ -333,7 +337,7 @@ In most cases, a creative must be assigned to a line before the line may be book
 To change the creative assigned to a line when creative assignment is required, first assign a new creative to the line and then use the disable verb to set the current assignment to Inactive. This operation ensures that the order line item continues to deliver until the new creative is assigned.
 
 **Weighting Creative**  
-To display different creative at different times, add a line for each creative. If weighting is used, providers should make sure all assignments for a line specify a weight and that the sum of all weights is 100.
+To display different creative at different times, add a line for each creative. If weighting is used, providers should make sure assignments for a line are weighted by (Weight of Assignment) / (Sum of all Weights for Line).
 
 ### Parameters
 
@@ -355,7 +359,7 @@ To display different creative at different times, add a line for each creative. 
 | **LineId** | The ID of the line that will display the creative. |
 | **ProviderData** | An opaque blob of provider-defined data. Providers may use this field as needed (for example, to store an ID that correlates this object with resources within their system).<p />_**Note that any provider that edits this object may override the data in this field. The data should include a marker that you can identify to ensure the data is yours.**_ |
 | **Status** | A value that determines whether the creative serves. The following are the possible values.<ul><li>**Active** – The creative may serve. Set at create time.</li><li>**Inactive** –The creative may not serve. Set by the disable verb.</li></ul>The status may not transition from Inactive to Active. |
-| **Weight** | Determines how much the creative is displayed relative to the other creative assigned to the same line.<p />To provide even rotation, do not specify a weight.<p />If weight is specified, all assignments that specify the same line must specify a weight and the weight of all the assignments must add up to 100. If the weight of all assignments does not add up to 100, even rotation is applied.<p />Assignments with heavier weight get proportionally more rotation compared to those with lesser weight.<p />For example, if the line has 2 creative, A and B, assigned with the same dates, and A has weight 25 and B has weight 75, B will serve three times as often as A. |
+| **Weight** | Determines how much the creative is displayed relative to the other creative assigned to the same line.<p />To provide even rotation, do not specify a weight.<p />If weight is specified, all assignments that specify the same line must specify a weight.<p />Weights for each assigmnet are calculated using the formula (Weight of Assignment) / (Sum of all Weights for Line)<p />Assignments with heavier weight get proportionally more rotation compared to those with lesser weight.<p />For example, if the line has 2 creative, A and B, assigned with the same dates, and A has weight 25 and B has weight 75, B will serve three times as often as A. |
 | **CreativeId** | The ID of the creative to display when the line runs. |
 |
 
@@ -465,7 +469,7 @@ Creative are assigned to the LINE resource of an order using the ASSIGNMENT reso
 * **PendingReservation** – Indicates that the reservation is in progress. If approved, the state moves to Reserved; otherwise, it moves to Declined. Any user action requested in this state must fail.
 * **Reserved** – Indicates that the inventory for the line has been reserved. Remains in this state until the user cancels, books, resets the line or the reservation expires. The ability to reserve inventory is optional. Each publisher determines the length of time that inventory may be reserved without booking before it’s released. If the line is reserved, the ReservedExpiryDate must be set to the date and time that the reserved inventory will expire.
 * **PendingBooking** – Indicates that the booking is in progress. If approved, the state moves to Booked; otherwise, it moves to Declined. Any user action requested in this state must fail.
-* **Booked** – Indicates that the line is booked and the buyer is obligated to the terms. To book the line, the line must have a creative assigned to it. If a creative is not assigned, the booking must fail. The line stays in this state until the user cancels the line or the line reaches its delivery window. After the line reaches its delivery window, the line moves to the InFlight state.
+* **Booked** – Indicates that the line is booked and the buyer is obligated to the terms. To book the line, the line must have a creative assigned to it unless the "AllowNoCreative" property in the Product is true. If a creative is not assigned and "AllowNoCreative" is false, the booking must fail. The line stays in this state until the user cancels the line or the line reaches its delivery window. After the line reaches its delivery window, the line moves to the InFlight state.
 * **InFlight** – Indicates that the line is in its delivery window. The line stays in this state until the user cancels the line or the line reaches the end of its delivery window. If the line reaches the end of its delivery window, then it moves to the Finished state; otherwise, it moves to the Stopped state.
 * **Finished** – Indicates that the line successfully completed its flight. The line remains in this state.
 * **Stopped** – Indicates that the user or publisher canceled the line while it was in-flight. The StateChangeReason field must specify the reason why the flight was canceled. The line remains in this state.
@@ -603,7 +607,7 @@ A Product resource identifies anything from an ad placement to a Run of Network 
 | -------- | ----------- |
 | **ActiveDate** | The date and time, in UTC, that the product may become part of the bookable inventory. Use ISO-8601 format for time and date. |
 | **AdFormatTypes** | A list of ad types that the product supports. Values provided using AD FORMAT TYPES reference data as specified in section 4.1. |
-| **AllowNoCreative** | A Boolean value that indicates whether line items assigned to this order may be booked before creative is assigned. A value of TRUE allows lines to be booked without creative assigned. Default value is FALSE and prevents lines from being booked when no creative is assigned. |
+| **AllowNoCreative** | A Boolean value that indicates whether line items assigned to this product may be booked before creative is assigned. A value of TRUE allows lines to be booked without creative assigned. Default value is FALSE and prevents lines from being booked when no creative is assigned. |
 | **BasePrice** | The product’s base retail price; this is not the rate card price. The actual price may be more if targeting is specified. |
 | **Currency** | Identifies the currency for BasePrice and MinSpend. Values provided using CURRENCY reference data as specified in section 4.5. |
 | **DeliveryType** | The type of delivery. For example, exclusive or guaranteed. Values provided using DELIVERY TYPES reference data as specified in section 4.6 |
@@ -2051,7 +2055,7 @@ The user must have permissions to access the assignment. For example, advertiser
 #### Example Request
 
 ```json
-PATCH https://<host>/<path>/<version>/accounts/23873345/assignments/453365 HTTP/1.1
+PATCH https://<host>/<path>/<version>/accounts/23873345/assignments/453365/?disable HTTP/1.1
 Content-Type: application/json
 AccessToken: <OAuth token>
 ```
@@ -2888,7 +2892,7 @@ AccessToken: <OAuth token>
 ```json
 HTTP/1.1 200 OK Content-Type: application/json Content-Length: 458
 {
-  "BookingStatus":"Draft",
+  "BookingStatus":"PendingReservation",
   "Comment":"Free form comment",
   "EndDate":"2014-12-10T18:00:00.000Z",
   "Id":"345233",
@@ -2917,13 +2921,13 @@ Cancels the line.
 
 #### Verbs
 
-PUT or PATCH: (required) Cancels the line. To cancel a line, the line must be in the Reserved, Booked, or InFlight state. If successfully canceled, the line moves to the Canceled state. If the status was InFlight, StateChangedReason is set.
+PUT or PATCH: (required) Cancels the line. To cancel a line, the line must be in the Reserved, Booked, or InFlight state. If successfully canceled, the line moves to the Canceled state  if it was in the Booked state, to the Stopped state if it was in the inFlight or Paused state. If the status was InFlight or Paused, StateChangedReason is set.
 
 #### Rules
 
 The user must have permissions to cancel the line. For example, advertisers and agencies may cancel Lines that they own. In addition, an agency may cancel lines that belong to the accounts that they manage on behalf of advertisers.
 
-To cancel a line, the line must be in the Reserved, Booked, or InFlight state. If successfully canceled, set the BookingStatus field to Canceled. If the previous status was InFlight, set the StateChangedReason field as appropriate (for example, “User canceled”).
+To cancel a line, the line must be in the Reserved, Booked, InFlight or Paused state. If successfully canceled, set the BookingStatus field to Canceled. If the previous status was InFlight or Paused, set the StateChangedReason field as appropriate (for example, “User canceled”).
 
 #### Example Request
 
@@ -2939,7 +2943,7 @@ AccessToken: <OAuth token>
 ```json
 HTTP/1.1 200 OK Content-Type: application/json Content-Length: 658
 {
-  "BookingStatus":"InFlight",
+  "BookingStatus":"Stopped",
   "Comment":"Free form comment",
   "Cost":39.30,
   "EndDate":"2014-12-10T18:00:00.000Z",
@@ -2992,7 +2996,7 @@ AccessToken: <OAuth token>
 ```json
 HTTP/1.1 200 OK Content-Type: application/json Content-Length: 458
 {
-  "BookingStatus":"Declined",
+  "BookingStatus":"Draft",
   "Comment":"Free form comment",
   "EndDate":"2014-12-10T18:00:00.000Z",
   "Id":"345233",
@@ -3013,6 +3017,76 @@ HTTP/1.1 200 OK Content-Type: application/json Content-Length: 458
     }
   ],
   "UsesExpandables":0
+}
+```
+
+### 7.6.8 /accounts/{id}/orders/{id}/lines/stats
+
+#### Description
+
+Gets the aggregated reporting data for all lines in an order.
+
+#### Verbs
+
+GET: (required) Gets the aggregated reporting data for all lines in an order.
+
+#### Rules
+
+The user must have permission to access the order.
+
+#### Example Request
+
+```json
+GET https://<host>/<path>/<version>/accounts/23873345/orders/1235872/lines/stats HTTP/1.1
+Accept: application/json
+AccessToken: <OAuth token>
+```
+
+#### Example Response
+
+```json
+HTTP/1.1 200 OK Content-Type: application/json Content-Length: 158
+{
+  "Clicks":2000,
+  "CTR":0.005,
+  "ImpressionsServed":400000,
+  "ReportDate":"2014-12-05T06:00:00.000Z",
+  "Spend":5000
+}
+```
+
+### 7.6.9 /accounts/{id}/orders/{id}/lines/{id}/stats
+
+#### Description
+
+Gets the reporting data for a single line in an order.
+
+#### Verbs
+
+GET: (required) Gets the reporting data for a single line in an order.
+
+#### Rules
+
+The user must have permission to access the line.
+
+#### Example Request
+
+```json
+GET https://<host>/<path>/<version>/accounts/23873345/orders/1235872/lines/12345678/stats HTTP/1.1
+Accept: application/json
+AccessToken: <OAuth token>
+```
+
+#### Example Response
+
+```json
+HTTP/1.1 200 OK Content-Type: application/json Content-Length: 158
+{
+  "Clicks":2000,
+  "CTR":0.005,
+  "ImpressionsServed":400000,
+  "ReportDate":"2014-12-05T06:00:00.000Z",
+  "Spend":5000
 }
 ```
 
@@ -3522,11 +3596,11 @@ May support getting a list by IDs.
 
 ### 7.9.4 /accounts/{id}/changerequest/{id}/approve
 
-Gets all approved change requests for an account.
+Approve a change request for an account.
 
 #### Verbs
 
-PUT: NO DESCRIPTION PROVIDED
+PUT: Approves the change request specified by the Id
 
 ### 7.9.5 /accounts/{id}/changerequest/{id}/reject
 
@@ -3534,7 +3608,7 @@ Rejects a change request for an account.
 
 #### Verbs
 
-PUT
+PUT: Rejects the change request specified by the Id
 
 ## 7.10 Change Request Lines
 
@@ -3542,27 +3616,14 @@ Change requests at the line level for an order.
 
 ### 7.10.1 /accounts/{id}/changerequest/{id}/lines
 
-Gets all change requests for a specified line.
+Gets a list of all lines in the change request.
 
 #### Verbs
 
-GET: Gets a list of all lines in the change request. POST: Adds a line to the change request.
+GET: Gets a list of all lines in the change request. 
+POST: Adds a line to the change request.
 
-### 7.10.2 /accounts/{id}/changerequest/{id}
-
-Gets a specified change request for an account.
-
-#### Verbs
-
-GET: Gets the specified line from the change request.
-
-PUT or PATCH: Updates the specified line in the change request. To update a line, the line must be in the Pending state.
-
-POST: Deletes the specified line from the change request. May delete a line only if it’s in the Pending state. Must also delete assignments that reference the line.
-
-DELETE: Deletes the specified line from the change request. May delete a line only if it’s in the Pending state. Must also delete assignments that reference the line.
-
-### 7.10.3 /accounts/{id}/changerequest/lines?$filter=
+### 7.10.2 /accounts/{id}/changerequest/lines?$filter=
 
 Searches for lines that have a ChangeRequestPending status within a specified account.
 
@@ -3571,7 +3632,8 @@ Searches for lines that have a ChangeRequestPending status within a specified ac
 GET: Gets a list of lines that match the specified filter criteria. The user may use OData expressions and method calls with the following Line properties.
 
 * Name
-* StartDate • EndDate
+* StartDate
+* EndDate
 
 May support getting a list by IDs.
 

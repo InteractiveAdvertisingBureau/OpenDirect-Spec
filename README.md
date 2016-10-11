@@ -22,10 +22,10 @@ The IAB Tech Lab spearheads the development of technical standards, creates and 
 
 The OpenDirect Work Group is a working group within the IAB Technology Lab. Further details about the IAB Technology Lab can be found at: [www.iab.com/organizations/iab-tech-lab](http://www.iab.com/organizations/iab-tech-lab)
 
-Melissa Gallo  
-Director of Product, Programmatic Automation and Data  
+Jennifer Derke  
+Senior Manager, Product  
 IAB Technology Lab  
-[melissa@iab.com](mailto:melissa@iab.com)
+[jennifer@iabtechlab.com](mailto:jennifer@iabtechlab.com)
 
 The industry effort to promote and establish OpenDirect in the marketplace is open to suggestions for new features and solutions for increasing adoption (as well as new adopters).
 
