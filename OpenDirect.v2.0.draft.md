@@ -954,7 +954,7 @@ Defines an industry that the advertiser belongs to.
 
 | Property | Type | Description |
 | -------- | ---- | ----------- |
-| **Id** | String | A system-generated ID that uniquely identifies this resource.<p />The API may support all or a subset of the following industries: |
+| **Id** | String | A system-generated ID that uniquely identifies this resource. |
 | **Name** | String | The industry’s display name. |
 | **ParentId** | String | The ID of the sub-industry’s parent. Is NULL for the top-level parent. |
 | **SubIndustries** | Industry | A list of sub-industries.<p />The list is empty if the industry has no sub-industries. |
