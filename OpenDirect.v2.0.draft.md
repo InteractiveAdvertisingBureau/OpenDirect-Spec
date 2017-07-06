@@ -691,7 +691,8 @@ The address object is used to provide values for the ORGANIZATION resource.
 | Property | Description |
 | -------- | ----------- |
 | **City** | The city name of an organization or contact for which this address is associated. |
-| **Country** | The country/region of an organization or contact for which this address is associated. Country must use a valid ISO 3166-1 country code. |
+| **Country** | The country/region of an organization or contact for which this address is associated. Value provided 
+using COUNTRY reference data. |
 | **AddressLine1** | The first line of the address of an organization or contact for which this address is associated. |
 | **AddressLine2** | The optional second line of the address. |
 | **PostalCode** | The postal or ZIP code for the address. |
