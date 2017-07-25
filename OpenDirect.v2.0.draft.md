@@ -1530,7 +1530,8 @@ For GET calls that return a collection of resources, such as /accounts/{id}/orde
 | /accounts/{id}/orders<br />/accounts/{id}/orders?$filter | orders | Order_Campaign_Assignment |
 | /accounts/{id}/orders/{id}/lines<br />/accounts/{id}/orders/lines?$filter | lines | Lines_Assignment |
 | /products<br />/products/search (POST) | products | Product_Assignment |
-| /products/avails (POST) | avails | ProductAvails_Assignment
+| /products/avails (POST) | avails | ProductAvails_Assignment |
+| /accounts/{id}/changerequests | changeRequests | Change Request |
 
 The following shows an example response for _**/accounts**_.
 
@@ -3594,7 +3595,7 @@ GET: Gets a list of change requests that match the specified filter criteria. Th
 
 May support getting a list by IDs.
 
-### 7.9.4 /accounts/{id}/changerequest/{id}/approve
+### 7.9.4 /accounts/{id}/changerequest/{id}?approve
 
 Approve a change request for an account.
 
@@ -3602,7 +3603,7 @@ Approve a change request for an account.
 
 PUT: Approves the change request specified by the Id
 
-### 7.9.5 /accounts/{id}/changerequest/{id}/reject
+### 7.9.5 /accounts/{id}/changerequest/{id}?reject
 
 Rejects a change request for an account.
 
