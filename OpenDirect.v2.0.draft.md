@@ -3348,7 +3348,7 @@ HTTP/1.1 200 OK Content-Type: application/json Content-Length: 5899
           "Width":600
         }
       ],
-      "HttpsCompatible":0,
+      "HttpsCompatible":false,
       "Icon":"http://<domain>/<path>/icon.jpg",
       "Id":"456366",
       "InventoryType":{"Name":"Desktop","Name":"Tablet"},
