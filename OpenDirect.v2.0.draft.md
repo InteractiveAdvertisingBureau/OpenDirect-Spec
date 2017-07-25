@@ -597,7 +597,7 @@ A Product resource identifies anything from an ad placement to a Run of Network 
 | **ProductTags** | Array | Max 500 tags. Max 100 characters each | May Support |
 | **RateType** | Object | Values provided using RATE TYPE reference data | Must support |
 | **RetirementDate** | Date | Max 26 char _[ISO-8601](https://en.wikipedia.org/wiki/ISO_8601)_ | Should support |
-| **TargetTypes** | Object | Values provided using TARGET reference data | Should support |
+| **TargetTypes** | Array | Values provided using TARGET reference data | Should support |
 | **TimeZone** | String |  | Should support |
 | **Url** | String | | Should support |
 
