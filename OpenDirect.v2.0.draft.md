@@ -3659,7 +3659,7 @@ Each user in an organization should have their own credentials.
 
 ## 8.4 Getting an OAuth 2.0 Access Token
 
-Providers must use OAuth 2.0 to authenticate the user. Each API call requires an AccessToken header that is sent to the OAuth access token.
+Providers must use OAuth 2.0 to authenticate the user. Each API call requires an Authorization header that is sent to the OAuth access token.
 
 The provider may choose to use either the implicit grant flow or authorization code grant flow depending on their usage. For one time or short-term access, use the implicit grant flow. The token is short lived and will expire in minutes or seconds as determined by the authentication service. Web applications should not use the implicit flow.
 
