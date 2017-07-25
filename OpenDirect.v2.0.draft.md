@@ -360,7 +360,6 @@ To display different creative at different times, add a line for each creative. 
 | **ProviderData** | An opaque blob of provider-defined data. Providers may use this field as needed (for example, to store an ID that correlates this object with resources within their system).<p />_**Note that any provider that edits this object may override the data in this field. The data should include a marker that you can identify to ensure the data is yours.**_ |
 | **Status** | A value that determines whether the creative serves. The following are the possible values.<ul><li>**Active** – The creative may serve. Set at create time.</li><li>**Inactive** –The creative may not serve. Set by the disable verb.</li></ul>The status may not transition from Inactive to Active. |
 | **Weight** | Determines how much the creative is displayed relative to the other creative assigned to the same line.<p />To provide even rotation, do not specify a weight.<p />If weight is specified, all assignments that specify the same line must specify a weight.<p />Weights for each assigmnet are calculated using the formula (Weight of Assignment) / (Sum of all Weights for Line)<p />Assignments with heavier weight get proportionally more rotation compared to those with lesser weight.<p />For example, if the line has 2 creative, A and B, assigned with the same dates, and A has weight 25 and B has weight 75, B will serve three times as often as A. |
-| **CreativeId** | The ID of the creative to display when the line runs. |
 |
 
 ## 2.3 Creative
