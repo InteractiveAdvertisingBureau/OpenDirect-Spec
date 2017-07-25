@@ -1696,21 +1696,21 @@ URIs are what the API uses to communicate OpenDirect resource object details bet
 | Line | /accounts/{id}/orders/{id}/lines/{id}?reserve | PUT or PATCH | Yes
 | Line | /accounts/{id}/orders/{id}/lines/{id}?cancel | PUT or PATCH | Yes
 | Line | /accounts/{id}/orders/{id}/lines/{id}?reset | PUT or PATCH | Yes
-| Organizations | /organizations | GET, POST | Yes |
-| Organizations | /organizations/{id} | GET, PUT or<br />PATCH, DELETE | Yes |
-| Organizations | /organizations?$filter= | GET | No |
-| Products | /products | GET | Yes |
-| Products | /products/{id} | GET | Yes |
-| Products | /products/search | POST | Yes |
-| Products | /products/avails | POST | Yes |
+| Organization | /organizations | GET, POST | Yes |
+| Organization | /organizations/{id} | GET, PUT or<br />PATCH, DELETE | Yes |
+| Organization | /organizations?$filter= | GET | No |
+| Product | /products | GET | Yes |
+| Product | /products/{id} | GET | Yes |
+| Product | /products/search | POST | Yes |
+| Product | /products/avails | POST | Yes |
 | ChangeRequest | /accounts/{id}/changerequest | GET, POST | Yes |
 | ChangeRequest | /accounts/{id}/changerequest/{id} | GET, PUT or<br />PATCH, DELETE | Yes |
 | ChangeRequest | /accounts/{id}/changerequest?$filter= | GET | Yes |
 | ChangeRequest | /accounts/{id}/changerequest/{id}/approve | PUT | Yes |
 | ChangeRequest | /accounts/{id}/changerequest/{id}/reject | PUT | Yes |
 | ChangeRequestLine | /accounts/{id}/changerequest/{id}/lines | GET, POST | Yes |
-| ChangeRequestLine | /accounts/{id}/changerequest//lines/{id} | GET, PUT or<br />PATCH | Yes |
-| ChangeRequestLine | /accounts/{id}/changerequest//lines?$filter= | GET | Yes |
+| ChangeRequestLine | /accounts/{id}/changerequest/{id}/lines/{id} | GET, PUT or<br />PATCH | Yes |
+| ChangeRequestLine | /accounts/{id}/changerequest/{id}/lines?$filter= | GET | Yes |
 
 ## 7.2 Account
 
