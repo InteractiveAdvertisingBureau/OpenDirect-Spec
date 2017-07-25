@@ -617,7 +617,7 @@ A Product resource identifies anything from an ad placement to a Run of Network 
 | **HttpsCompatible** | A Boolean value that determines whether the product supports creatives that can properly render on an HTML web page served over HTTPS. |
 | **Icon** | URL to a thumbnail icon of the product. May be used to display next to the product in the product catalog. |
 | **Id** | A system-generated opaque ID that uniquely identifies this resource. |
-| **InventoryType** | A list of devices that the product may serve on. Values provided using INVENTORY TYPE reference data as specified in section 0.<p />The default is Desktop. |
+| **InventoryType** | A list of devices that the product may serve on. Values provided using INVENTORY TYPE reference data as specified in section 4.9.<p />The default is Desktop. |
 | **Languages** | A list of creative languages that the product supports. Values provided using LANGUAGE reference data as specified in section 4.10. |
 | **LeadTime** | The number of days (n) from today that a line that reference this product can begin running; the line’s start date must be equal to or later than today + n. |
 | **Name** | The product’s display name.<p />The name must be unique. |
