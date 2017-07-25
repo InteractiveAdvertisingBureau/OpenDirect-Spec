@@ -1526,11 +1526,11 @@ For GET calls that return a collection of resources, such as /accounts/{id}/orde
 | /organizations<br />/organizations?$filter | organizations | Organization |
 | /accounts<br />/accounts?$filter | accounts | Account |
 | /accounts/{id}/assignments<br />/accounts/{id}/assignments?$filter | assignments | Assignment |
-| /accounts/{id}/creatives<br />/accounts/{id}/creatives?$filter | creatives | Creative_Assignment |
-| /accounts/{id}/orders<br />/accounts/{id}/orders?$filter | orders | Order_Campaign_Assignment |
-| /accounts/{id}/orders/{id}/lines<br />/accounts/{id}/orders/lines?$filter | lines | Lines_Assignment |
-| /products<br />/products/search (POST) | products | Product_Assignment |
-| /products/avails (POST) | avails | ProductAvails_Assignment
+| /accounts/{id}/creatives<br />/accounts/{id}/creatives?$filter | creatives | Creative |
+| /accounts/{id}/orders<br />/accounts/{id}/orders?$filter | orders | Order |
+| /accounts/{id}/orders/{id}/lines<br />/accounts/{id}/orders/lines?$filter | lines | Line |
+| /products<br />/products/search (POST) | products | Product |
+| /products/avails (POST) | avails | ProductAvails |
 
 The following shows an example response for _**/accounts**_.
 
