@@ -1474,7 +1474,7 @@ The API must support the following values per target category:
 
 **DMA**
 
-* Publisher-define source (suchas Digital Envoy)
+* Publisher-defined source (suchas Digital Envoy)
 
 **Country**
 
