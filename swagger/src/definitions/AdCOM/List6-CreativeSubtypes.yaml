@@ -1,0 +1,23 @@
+description: List 6 - List of Creative Subtypes
+properties:
+  Subtype:
+    description: Creative Subtype
+    type: integer
+    enum:
+      - 1 => VAST 1.0
+      - 2 => VAST 2.0
+      - 3 => VAST 3.0
+      - 4 => VAST 1.0 Wrapper
+      - 5 => VAST 2.0 Wrapper
+      - 6 => VAST 3.0 Wrapper
+      - 7 => VAST 4.0
+      - 8 => VAST 4.0 Wrapper
+      - 9 => DAAST 1.0
+      - 10 => DAAST 1.0 Wrapper
+      - 11 => HTML
+      - 12 => AMP HTML
+      - 13 => Native
+      - 14 => Dynamic creative
+      - 500+ => Implementation-specific values.
+required:
+  - Subtype

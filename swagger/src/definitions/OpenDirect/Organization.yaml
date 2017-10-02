@@ -1,0 +1,57 @@
+description: |
+  The organization resource may represent an advertiser or agency (buyer). The Account determines the role that the organization plays by using the organization ID in place of the BuyerId or AdvertiserId. The organization’s role may vary by account. For example, the organization may be an advertiser in one account and a buyer in another. An advertiser may create one or more organizations to meet their business needs. For example, they may create a single organization and then create accounts for each brand, subsidiary, or division. Or, they may create an organization for each brand. It is up to the advertiser to determine how they use Organization and Account to meet their organizational needs.
+  
+  A publisher may also create an organization for itself for the purpose of requesting a change to an order. To identify a publisher for a change request, the organization ID is supplied as the RequesterId for the ChangeRequest resource.
+
+properties:
+  address:
+    $ref: "#/definitions/OpenDirect.Address"
+  contacts:
+    description: A list of one or more contacts within the organization. The list must contain unique contact types (for example, only one billing contact). At least one billing contact is required.
+    type: array
+    items:
+      $ref: "#/definitions/OpenDirect.Contact"
+    uniqueItems: true
+  disapprovalreason:
+    description: The reason why the organization was not registered. Must be specified if Status is Disapproved.
+    type: string
+    maxLength: 255
+    readOnly: true
+    x-publisher-support-required: true
+  fax:
+    description: The organization’s fax number.
+    type: string
+    maxLength: 20
+  cat:
+    description: An industry label for the organization. Only required for advertiser organization.
+    $ref: ../IAB/ContentTaxonomy.yaml
+  name:
+    description: |
+      The organization’s display name.
+      Cannot be an empty string. Must be unique.
+    type: string
+    maxLength: 128
+  phone:
+    description: The organization’s phone number.
+    type: string
+    maxLength: 20
+  status:
+    description: A value that indicates the current state of the approval process. The approval process confirms the organization’s identity.
+    type: string
+    maxLength: 15
+    readOnly: true
+    enum:
+      - Pending
+      - Approved
+      - Disapproved
+      - Limited
+  url:
+    description: A URL to the organization’s website.
+    type: string
+    maxLength: 1024
+  ext:
+    $ref: "#/definitions/ext"
+required:
+    - contacts
+    - name
+    - status

@@ -1,0 +1,15 @@
+description: |
+  Defines a language that the content is available in.
+
+  The API may support all or a subset of the languages specified in ISO 639-1 alpha 2.
+externalDocs:
+  description: International Organization for Standardization
+  url: https://www.iso.org/iso-639-language-codes.html
+required:
+  - IsoCode
+properties:
+  IsoCode:
+    description: The language's two-character ISO code (ISO 639-1).
+    type: string
+    minLength: 2
+    maxLength: 2

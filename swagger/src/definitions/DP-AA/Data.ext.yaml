@@ -1,0 +1,30 @@
+description: |
+  The	Data	object	is	intended	to	capture	additional	information	about	the	user.	Within	the	DOOH	 environment, the	fields	will	reveal	attributes	about	the	expected	viewers,	not	just	an	individual	user.
+  
+  Data	records	may	come	from	one	or	more	sources	and	each source	will	be	provided	uniquely.
+  
+  Note:	
+  The	passing	of	data	records could	also	be	solved	via a	Deal ID	relationship	as	it	sometimes	done	in	traditional	digital	buying.	This	would	entail	setting	up	Deal	IDs for	a	unique	audience	profile	and	establishing	that	accepted	parameter	between	SSPs	and	DSPs.	See	section	3.2.20	(Deal)
+properties:
+  dataprovider:
+    description: This	identifies	the	source	of	the	audience	related	data
+    type: integer
+    enum:
+      - 0 => GeoPath
+      - 1 => Nielsen
+      - 2 => Quividi
+      - 3 => Publisher Research
+      - 4 => Other
+  agerange:
+    $ref: ./AppendixB-AgeRanges.yaml
+  agerangepercent:
+    description: This	identifies	the	percentage	of	the	given	age	range	band	to	the	overall	audience	enabling	buyers	to	determine	percentage	of	composition	of	the	audience.
+    type: integer
+  hhirange:
+    $ref: ./AppendixC-HHIRanges.yaml
+  hhirangepercent:
+    description: This	identifies	the	percentage	of	the	given	household	income	range	to the	overall	audience	enabling	buyers	to	determine	percentage	of	composition	of	the	audience.
+    type: integer
+required:
+  - dataprovider
+

@@ -1,0 +1,53 @@
+description: App object copied over from OpenRTB 2.5
+properties:
+  id: 
+    type: string
+    description: Exchange-specific app ID.
+  name:
+    type: string
+    description: App name (may be aliased at the publisher’s request).
+  bundle:
+    type: string
+    description: A platform-specific application identifier intended to be unique to the app and independent of the exchange, i.e. a bundle or package name (e.g., com.foo.mygame).
+  storeid:
+    type: string
+    description: An app store ID, for example iTunes store ID.
+  domain:
+    type: string
+    description: Domain of the app (e.g., “mygame.foo.com”).
+  storeurl:
+    type: string
+    description: App store URL for an installed app; for IQG 2.1 compliance.
+  cat:
+    description: Array of IAB content categories of the app. Refer to List 5.1.
+    type: array
+    items:
+      $ref: ../IAB/ContentTaxonomy.yaml
+  sectioncat:
+    description: Array of IAB content categories that describe the current section of the app. Refer to List 5.1.
+    type: array
+    items:
+      $ref: ../IAB/ContentTaxonomy.yaml
+  pagecat:
+    description: Array of IAB content categories that describe the current page or view of the app. Refer to List 5.1.
+    type: array
+    items:
+      $ref: ../IAB/ContentTaxonomy.yaml
+  ver:
+    type: string
+    description: Application version.
+  privacypolicy:
+    type: integer
+    description: Indicates if the app has a privacy policy, where 0 = no, 1 = yes.
+  paid:
+    type: integer
+    description: 0 = app is free, 1 = the app is a paid version.
+  publisher:
+    type: object
+    description: Details about the Publisher (Section 3.2.15) of the app.
+  content:
+    type: object
+    description: Details about the Content (Section 3.2.16) within the app.
+  keywords:
+    type: string
+    description: Comma separated list of keywords about the app.  

@@ -1,0 +1,48 @@
+description: |
+  Defines a Creative resource. The Creative provides information about the ad to be displayed for a line of the order. Creative are assigned to the LINE resource of an order using the ASSIGNMENT resource.
+  
+  See Assignment for instructions on updating a creative.
+properties:
+  accountid:
+    description: The ID of the account that owns the creative.
+    allOf:
+      - $ref: "#/definitions/id"
+  creativeresp:
+    $ref: "#/definitions/AdCOM.CreativeResp"
+  creativeasset:
+    description: |
+      A string that contains the creative. The AdFormatType determines whether the string is a character string or a base64 string. Image and Flash creatives, must use base64 strings and all others (tags, text, and video) use character strings.
+      
+      If the creative is an image, it must be of one of the following mime types.
+      - GIF
+      - JPEG
+      - PNG
+      
+      The publisher’s documentation should indicate any size constraints. If the asset exceeds the constraint, the publisher must return error code, CreativeTooLarge.
+    type: string
+  clickurl:
+    description: The URL of a webpage that the user is taken to if they click the ad. The URL may be specified if AdFormatType is set to Flash, FlashExpandable, or Image.
+    type: string
+  iqgmediarating:
+    $ref: ../OpenRTB/List5.19-IQGMediaRatings.yaml
+  publisherapprovals:
+    description: Any array of pairs describing the approval status for each publisher.
+    type: array
+    items:
+      properties:
+        publisherid:
+          description: The ID of the publisher.
+          allOf:
+            - $ref: "#/definitions/id"
+        approvalstatus:
+          description: The approval status of this creative for the publisher.
+          type: string
+          enum:
+            - Pending
+            - Approved
+            - Rejected
+  ext:
+    $ref: "#/definitions/ext"
+required:
+    - accountid
+    - creativeresp

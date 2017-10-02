@@ -1,0 +1,6 @@
+description: The	device	attributes	need to	be	appended	with	the	device	venue to	accurately	identify	the	opportunity
+properties:
+  devicevenue:
+    $ref: ./AppendixA-DeviceVenue.yaml
+required:
+  - devicevenue

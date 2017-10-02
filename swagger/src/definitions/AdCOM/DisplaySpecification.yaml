@@ -1,0 +1,31 @@
+description: display creatives allowed in this impression
+properties:
+  subtype:
+    type: array
+    items:
+      $ref: ./List6-CreativeSubtypes.yaml
+    decsription: The subtype(s) of permitted creatives, if applicable. Refer to list 6.
+  bannerformat:
+    type: array
+    description: Array of banner specifications describing permitted formats (i.e. banner sizes). Multi-member arrays are common.
+    $ref: "#/definitions/AdCOM.BannerSpec"
+  nativeformat:
+    type: array
+    description: Array of native specifications describing the native fields and options that can run in this impression. Most implementations are a single-member arrays.
+    $ref: "#/definitions/AdCOM.NativeSpec"
+  ampformat:
+    type: array
+    description: Array of amp specifications describing the type of amp page and ads available for this impression. Most implementations are single-member arrays.
+    $ref: "#/definitions/AdCOM.AMPSpec"
+  dcformat:
+    type: array
+    description: Array of dc specifications describing the type of dynamic creatives that can run in this impression. It is expected most implementations will be single-member arrays. See discussion.
+    $ref: "#/definitions/AdCOM.DCSpec"
+  instl:
+    type: integer
+    description: 1 = the ad is interstitial or full screen, 0 = not interstitial.
+  apis:
+    type: array
+    items:
+      $ref: ./List3-APIFrameworks.yaml
+    description: APIs permitted to be used in the creative, if applicable. Refer to list 3. mimes string array MIME types permitted, if applicable. For example, “video/mp4”, “application/javascript”.

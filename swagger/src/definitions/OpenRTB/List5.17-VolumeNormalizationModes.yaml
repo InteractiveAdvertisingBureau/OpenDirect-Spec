@@ -1,0 +1,13 @@
+description: The following table lists the types of volume normalization modes, typically for audio.
+properties:
+  Modes:
+    description: Volume Normalization Mode
+    type: integer
+    enum:
+      - 0 => None
+      - 1 => Ad Volume Average Normalized to Content
+      - 2 => Ad Volume Peak Normalized to Content
+      - 3 => Ad Loudness Normalized to Content
+      - 4 => Custom Volume Normalization
+required:
+  - Modes

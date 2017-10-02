@@ -1,0 +1,54 @@
+description: Banner creatives allowed in this impression
+properties:
+  w:
+    type: integer
+    description: Width in device independent pixels (DIPS).
+  h:
+    type: integer
+    description: Height in device independent pixels (DIPS).
+  wratio:
+    type: integer
+    description: Relative width when expressing size as a ratio.
+  hratio:
+    type: integer
+    description: Relative height when expressing size as a ratio.
+  sized:
+    type: integer
+    description: For ratio based sizes, the size descriptor for the placement (e.g. “X Large”). See List 8.
+    $ref: ./List8-RatioBasedSize.yaml
+  btype:
+    type: array
+    description: Blocked banner ad types. Refer to List 5.2.
+    items:
+      $ref: ../OpenRTB/List5.2-BannerAdTypes.yaml
+  battr:
+    description: Blocked creative attributes.
+    type: array
+    items:
+      $ref: ./List5-CreativeAttributes.yaml
+  pos:
+    type: integer
+    description: Ad position on screen. Refer to List 5.4.
+    $ref: ../OpenRTB/List5.4-AdPosition.yaml
+  opframe:
+    type: integer
+    description: Indicates if the banner is in the top frame as opposed to an iframe, where 0 = no, 1 = yes.
+  expdir:
+    type: array
+    desxcription: Directions in which the banner may expand. Refer to List 5.5.
+    items:
+      $ref: ../OpenRTB/List5.5-ExpandableDirection.yaml
+  iframebuster:
+    type: array
+    description: Array of supported IFRAME busters. The meaning of strings in this field must be coordinated a priori between partners.
+    items:
+      Buster:
+        type: string
+  ext:
+    allOf:
+      - $ref: "#/definitions/ext"
+      - type: object
+        properties:
+          DOOH:
+            $ref: "#/definitions/DP-AA.Banner.ext"
+

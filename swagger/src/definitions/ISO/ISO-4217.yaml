@@ -1,0 +1,15 @@
+description: |
+  Defines a currency that the API supports.
+
+  The API may support all or a subset of the currencies specified in ISO-4217.
+externalDocs:
+  description: International Organization for Standardization
+  url: https://www.iso.org/iso-4217-currency-codes.html  
+required:
+  - IsoCode
+properties:
+  IsoCode:
+    description: The currency’s three-character ISO code (ISO 4217).
+    type: string
+    minLength: 3
+    maxLength: 3

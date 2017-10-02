@@ -1,0 +1,9 @@
+description: Unexpected error occurred
+schema:
+  $ref: "#/definitions/errors"
+examples:
+  application/json:
+    {
+      "ErrorCode": "internalError",
+      "ErrorMessage": "Unexpected error occurred"
+    }

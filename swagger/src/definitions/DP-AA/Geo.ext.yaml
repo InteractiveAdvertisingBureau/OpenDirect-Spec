@@ -1,0 +1,10 @@
+description: This	object	will	be	used to describe the position
+properties:
+  positiontype:
+    description: Descriptor	identifying	whether	the	media	console	is	in	a	fixed	position	(ex.	billboard,	elevator,	mall)	vs	aconsole	that	might	move	(ex.	Ferry,	taxi)
+    type: integer
+    enum:
+      - 0:  Fixed
+      - 1:  Move
+required:
+  - positiontype

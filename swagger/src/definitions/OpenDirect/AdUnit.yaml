@@ -1,0 +1,13 @@
+description: Ad Unit contains exactly one AdCOM Ad Specification
+properties:
+  id:
+    description: An Id to uniquely identify this Ad Unit within the product
+    allOf:
+      - $ref: "#/definitions/id"
+  creativespec:
+    description: The technical specifications of this Ad Unit
+    allOf:
+      - $ref: "#/definitions/AdCOM.CreativeSpec"
+required:
+  - id
+  - creativespec

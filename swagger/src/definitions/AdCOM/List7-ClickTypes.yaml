@@ -1,0 +1,12 @@
+description: List 7 - List of Click Types
+properties:
+  ClickType:
+    description: Click Type
+    type: integer
+    enum:
+      - 1 => Non-Clickable
+      - 2 => Clickable (details unknown)
+      - 3 => Clickable (embedded browser/webview)
+      - 4 => Clickable (native browser) 
+required:
+  - ClickType

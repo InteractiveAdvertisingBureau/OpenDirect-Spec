@@ -1,0 +1,15 @@
+description: |
+  Defines a country that the API supports.
+
+  The API may support all or a subset of the countries specified in ISO 3166-1 alpha 3.
+externalDocs:
+  description: International Organization for Standardization
+  url: https://www.iso.org/iso-3166-country-codes.html
+required:
+  - IsoCode
+properties:
+  IsoCode:
+    description: The country’s three-character ISO code (ISO 3166-1).
+    type: string
+    minLength: 3
+    maxLength: 3

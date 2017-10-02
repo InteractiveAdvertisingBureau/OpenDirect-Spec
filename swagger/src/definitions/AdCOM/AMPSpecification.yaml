@@ -1,0 +1,16 @@
+description: AMP creatives allowed in this impression
+properties:
+  rend:
+    type: integer
+    description: |
+      AMP ad requirements and rendering behavior.
+      
+      1 = AMP ad requirements are unknown,
+      2 = AMP ads are not allowed,
+      3 = Either AMP ads or non-AMP ads are allowed; AMP ads are not early rendered,
+      4 = Either AMP ads or non-AMP ads are allowed, and AMP ads are early rendered,
+      5 = AMP ads are required. Ads that are non-AMP may be rejected by the publisher.
+      500+ = Exchange-specific values; should be communicated to bidders a priori
+  ver:
+    type: string
+    description: Version of amp ads that can be rendered [for future use]

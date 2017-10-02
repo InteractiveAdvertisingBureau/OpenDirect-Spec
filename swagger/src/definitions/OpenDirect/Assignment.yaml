@@ -1,0 +1,42 @@
+description: |
+  Defines an Assignment resource. An Assignment associates a creative with a line of the order. A creative may be assigned to one or more lines and a line may be assigned one or more creative.
+
+  Notes: The assignment must fail if the following are true.
+  - The language property for the creative does not match any of the languages in the language property for the product (products are defined in the LINE resource for an Order).
+  - The specified maturity level property for the creative does not match the maturity level property for the product specified in the LINE resource.
+properties:
+  creativeid:
+    description: The ID of the creative to display when the line runs.
+    allOf:
+      - $ref: "#/definitions/id"
+  placementid:
+    description: The ID of the placement that will display the creative.
+    allOf:
+      - $ref: "#/definitions/id"
+  status:
+    description: |
+      A value that determines whether the creative serves.
+      The status may not transition from Inactive to Active.
+    type: string
+    enum:
+      - Active
+      - Inactive
+    readOnly: true
+  weight:
+    description: |
+      Determines how much the creative is displayed relative to the other creative assigned to the same line.
+      
+      To provide even rotation, do not specify a weight.
+      
+      If weight is specified, all assignments that specify the same line must specify a weight and the weight of all the assignments must add up to 100. If the weight of all assignments does not add up to 100, even rotation is applied.
+      
+      Assignments with heavier weight get proportionally more rotation compared to those with lesser weight.
+      
+      For example, if the line has 2 creative, A and B, assigned with the same dates, and A has weight 25 and B has weight 75, B will serve three times as often as A.
+    type: integer
+    minimum: 1
+    maximum: 100
+required:
+    - creativeid
+    - placementid
+    - status

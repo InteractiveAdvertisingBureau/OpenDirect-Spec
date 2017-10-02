@@ -1,0 +1,37 @@
+description: Collection of Accounts
+headers:
+  X-Total-Count:
+    description: Total number of results
+    type: integer
+schema:  
+  properties:
+    Accounts:
+      type: array
+      items:
+        allOf:
+          - properties:
+              id:
+                $ref: "#/definitions/id"
+          - $ref: "#/definitions/OpenDirect.Account"
+          - required:
+            - id
+examples:
+  application/json:
+    {
+      "Accounts": [
+        {
+          "AdvertiserId": "1234987",
+          "BuyerId": "1234987",
+          "Id": "9876542",
+          "Name": "Brand B",
+          "ProviderData": "cid=8934579"
+        },
+        {
+          "AdvertiserId": "1234987",
+          "BuyerId": "34587",
+          "Id": "23873345",
+          "Name": "Brand A",
+          "ProviderData": "cid=934759"
+        }
+      ]
+    }

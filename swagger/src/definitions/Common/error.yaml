@@ -1,0 +1,13 @@
+type: object
+required:
+  - ErrorCode
+  - ErrorMessage
+properties:
+  ErrorCode:
+    type: string
+  ErrorMessage:
+    type: string
+  Context:
+    type: object
+  Link:
+    type: string

@@ -1,0 +1,12 @@
+description: Defines the possible types of delivery.
+properties:
+  DeliveryType:
+    type: string
+    enum:
+      - Exclusive
+      - Guaranteed
+      - PMP - Prioritized
+      - PMP - Non-prioritized
+      - PMP = First Look      
+required:
+  - DeliveryType

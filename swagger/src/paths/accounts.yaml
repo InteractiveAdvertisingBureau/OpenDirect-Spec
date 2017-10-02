@@ -1,0 +1,48 @@
+get:
+  tags: ["Accounts"]
+  operationId: getAccounts
+  description: |
+    Gets a list of all accounts.
+    For an advertiser, the list of accounts will include only accounts that they own. However, for an agency, the list of accounts will include the accounts that they own and the accounts that they manage on behalf of advertisers.
+    User should be able to filter the accounts by any of the fields or field values of the owned account. Logical AND/OR condition of the fields shall be allowed.
+  parameters:
+    - $ref: "#/parameters/count"
+    - $ref: "#/parameters/offset"
+    - name: $filter
+      in: query
+      type: string
+      description: |
+        Allows to get a list of accounts that match the specified filter criteria. The user may use OData expressions with the following Account properties:
+        - AdvertiserId
+        - BuyerId
+        May also support getting a list of IDs.
+  responses:
+    200:
+      $ref: "#/responses/AccountsResponse"
+    401:
+      $ref: "#/responses/Standard401ErrorResponse"
+    500:
+      $ref: "#/responses/Standard500ErrorResponse"
+
+post:
+  tags: ["Accounts"]
+  operationId: addAccount
+  description: |
+    Adds an account.
+    An advertiser or agency may add accounts to only the organization they own; an agency may not add accounts to an advertiser’s organization. If an advertiser wants an agency to manage an account on their behalf, the advertiser must add the account and set the account’s BuyerId to the agency’s organization ID.
+    An organization may add as many accounts as needed to create a buying structure that supports their needs. For example, the organization may create a single account, an account for each region, an account for each brand, and so on.
+  parameters:
+    - name: Account
+      in: body
+      required: true
+      schema:
+        $ref: "#/definitions/OpenDirect.Account"
+  responses:
+    201:
+      $ref: "#/responses/AccountResponse"
+    400:
+      $ref: "#/responses/Standard400ErrorResponse"
+    401:
+      $ref: "#/responses/Standard401ErrorResponse"
+    500:
+      $ref: "#/responses/Standard500ErrorResponse"

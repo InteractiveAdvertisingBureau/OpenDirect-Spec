@@ -1,0 +1,87 @@
+count:
+  name: count
+  in: query
+  description: Indicates the number of desired records to be returned in the response.
+  type: integer
+  minimum: 1
+  default: 250
+
+offset:
+  name: offset
+  in: query
+  description: Indicates the starting point from which the number of records should be returned in the response.
+  type: integer
+  minimum: 0
+  default: 0
+
+accountId:
+  name: accountId
+  in: path
+  type: string
+  maxLength: 36
+  required: true
+  x-example: "23873345"
+
+assignmentId:
+  name: assignmentId
+  in: path
+  type: string
+  maxLength: 36
+  required: true
+  x-example: "453365"
+
+creativeId:
+  name: creativeId
+  in: path
+  type: string
+  maxLength: 36
+  required: true
+  x-example: "53444"
+
+orderId:
+  name: orderId
+  in: path
+  type: string
+  maxLength: 36
+  required: true
+  x-example: "1235872"
+
+lineId:
+  name: lineId
+  in: path
+  type: string
+  maxLength: 36
+  required: true
+  x-example: "345233"
+
+organizationId:
+  name: organizationId
+  in: path
+  type: string
+  maxLength: 36
+  required: true
+  x-example: "12345678"
+
+productId:
+  name: productId
+  in: path
+  type: string
+  maxLength: 36
+  required: true
+  x-example: "456366"
+
+changerequestId:
+  name: changerequestId
+  in: path
+  type: string
+  maxLength: 36
+  required: true
+  x-example: "398421"
+
+messageId:
+  name: messageId
+  in: path
+  type: string
+  maxLength: 36
+  required: true
+  x-example: "111999444"

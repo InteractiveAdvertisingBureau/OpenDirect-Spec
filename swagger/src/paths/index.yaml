@@ -1,0 +1,6 @@
+/accounts:
+  $ref: ./accounts.yaml
+
+/accounts/{accountId}:
+  $ref: ./accountById.yaml
+  

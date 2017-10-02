@@ -1,0 +1,12 @@
+properties:
+  RateType:
+    description: Defines a unit of measure that a cost (i.e. BasePrice) is expressed in. The API may support all or a subset of the specified values.
+    type: string
+    enum:
+      - CPM
+      - CPMV
+      - CPC
+      - CPD
+      - FlatRate    
+required:
+  - RateType

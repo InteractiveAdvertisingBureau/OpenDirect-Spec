@@ -1,0 +1,29 @@
+description: This	identifies	the	pre-defined	age	ranges
+type: integer
+enum:
+  - 1 => Female All
+  - 2 => Female 15-17
+  - 3 => Female 18-24
+  - 4 => Female 25-34
+  - 5 => Female 35-44
+  - 6 => Female 45-49
+  - 7 => Female 50-54
+  - 8 => Female 55-64
+  - 9 => Female 65+
+  - 10 => Male All
+  - 11 => Male 15-17
+  - 12 => Male 18-24
+  - 13 => Male 25-34
+  - 14 => Male 35-44
+  - 15 => Male 45-49
+  - 16 => Male 50-54
+  - 17 => Male 55-64
+  - 18 => Male 65+
+  - 19 => Persons 15-17
+  - 20 => Persons 18-24
+  - 21 => Persons 25-34
+  - 22 => Persons 35-44
+  - 23 => Persons 45-49
+  - 24 => Persons 50-54
+  - 25 => Persons 55-64
+  - 26 => Persons 65+

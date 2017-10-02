@@ -1,0 +1,10 @@
+description: The	Impression	object	will	need	to	account	for	the	updated	impression	value	as	the	actuals	viewers	are	typically	going	to	be	greater	than	1	impression.
+properties:
+  impmultiply:
+    description: |
+      Adjustment	to	represent	the	number	of	expected	viewers	(delivered	imps)	expected	to	see	the ad.	
+      
+      Note:	the	source	of	this	value	is	declared	in	3.2.16
+    type: number
+required:
+  - impmultiply

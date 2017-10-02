@@ -1,0 +1,18 @@
+description: Account resource
+schema:
+  allOf:
+    - properties:
+        id:
+          $ref: "#/definitions/id"
+    - $ref: "#/definitions/OpenDirect.Account"
+    - required:
+      - id
+examples:
+  application/json:
+    {
+      "AdvertiserId": "1234987",
+      "BuyerId": "34587",
+      "Id": "23873345",
+      "Name": "Brand A",
+      "ProviderData": "cid=934759"
+    }
