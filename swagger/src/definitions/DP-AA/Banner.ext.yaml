@@ -1,0 +1,19 @@
+description: While	the	creative	sizes	will	account	for	the	unique	specs	the	text	based	resolution	will	need	to	be	clarified.
+properties:
+  dpi:
+    description: This	identifies	if	there	is	a	minimum	DPI	for	any	text-based	elements	of	the	creative	to	ensure	it	is	clearly	legible	and	clear	on	the	display.
+    type: integer
+  exposetime:
+    description: This	identifies	the	exposure	time	per	view	that	the	creative	will	be	displayed	before	refreshing	to	the	next	creative.	Value	will	be	represented	in	seconds
+    type: integer
+  width:
+    description: This	identifies	the	actual	physical	dimension	width	(inches)	of	the	ad	creative’s	display	size	measured	in	inches.	As	the	defined	pixel	sizes	identify	the	standards,	dependencies	and	considerations	may	vary	based	on	whether	the	display	will	be	on	a	tablet	sized	screen	vs	posters	vs	billboards
+    type: integer
+  height:
+    description: This	identifies	the	actual	physical	dimension length (inches)	of	the	ad	creative’s	display	size	measured	in	inches.	As	the	defined	pixel	sizes	identify	the	standards,	dependencies	and	considerations	may	vary	based	on	whether	the	display	will	be	on	a	tablet	sized	screen	vs	posters	vs	billboards
+    type: integer
+required:
+  - dpi
+  - exposetime
+  - width
+  - height

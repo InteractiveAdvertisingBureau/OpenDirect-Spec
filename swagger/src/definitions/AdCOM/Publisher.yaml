@@ -1,0 +1,19 @@
+decription: Publisher object copied over from OpenRTB 2.5
+properties:
+  id:
+    type: string
+    description: |
+      Exchange-specific publisher ID. (This is the publisher ID listed in ads.txt files.)
+
+      *OpenDirect:* Publisher Id is the Organization Id
+  name:
+    type: string
+    description: Publisher name (may be aliased at the publisher’s request).
+  cat:
+    description: Array of IAB content categories of the site. Refer to List 5.1.
+    type: array
+    items:
+      $ref: ../IAB/ContentTaxonomy.yaml
+  domain:
+    type: string
+    description: Highest level domain of the publisher (e.g., “publisher.com”).

@@ -1,0 +1,3 @@
+description: A system-generated opaque ID that uniquely identifies this resource.
+type: string
+maxLength: 36

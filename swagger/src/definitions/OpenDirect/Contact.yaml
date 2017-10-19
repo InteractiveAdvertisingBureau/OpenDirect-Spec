@@ -1,0 +1,45 @@
+description: Defines an agency or advertiser contact.
+required:
+  - firstname
+  - lastname
+  - type
+properties:
+  address:
+    description: Required if TYPE is Billing and the preferred billing method for the organization or order is paper.
+    $ref: "#/definitions/OpenDirect.Address"
+  email:
+    description: |
+      The contact’s email address.
+      Required if TYPE is Billing and the preferred billing method for the organization or order is electronic.
+    type: string
+    maxLength: 254
+    x-publisher-support-required: true
+  honorific:
+    description: Honorific such as Mr. or Ms.
+    type: string
+    maxLength: 20
+  fax:
+    description: The contact’s fax number.
+    type: string
+    maxLength: 20
+  firstname:
+    description: The contact’s first name.
+    type: string
+    maxLength: 20
+  lastname:
+    description: The contact’s last name.
+    type: string
+    maxLength: 20
+  phone:
+    description: The contact’s phone number
+    type: string
+    maxLength: 20
+    x-publisher-support-required: true
+  title:
+    description: The contact’s job title.
+    type: string
+    maxLength: 30
+    x-publisher-support-required: true
+  type:
+    $ref: ./List-ContactTypes.yaml
+    readOnly: true

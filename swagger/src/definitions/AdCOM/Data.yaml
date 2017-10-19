@@ -1,0 +1,20 @@
+description: App object copied over from OpenRTB 2.5
+properties:
+  id: 
+    type: string
+    description: Supply partner-specific ID for the data provider.
+  name:
+    type: string
+    description: Supply partner-specific name for the data provider.
+  segment:
+    description: Array of Segment (Section 3.2.22) objects that contain the actual data values.
+    type: array
+    items:
+      $ref: "#/definitions/AdCOM.Segment"
+  ext:
+    allOf:
+      - $ref: "#/definitions/ext"
+      - type: object
+        properties:
+          DOOH:
+            $ref: "#/definitions/DP-AA.Data.ext"

@@ -1,0 +1,9 @@
+description: Unauthorized
+schema:
+  $ref: "#/definitions/errors"
+examples:
+  application/json:
+    {
+      "ErrorCode": "unauthorized",
+      "ErrorMessage": "You are not authorized to use this service"
+    }

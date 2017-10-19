@@ -1,0 +1,40 @@
+swagger: '2.0'
+info:
+  $ref: ./info/draft.yaml
+#   $ref: ./info/release.yaml
+
+schemes:
+   - https
+host: opendirect.example.com
+basePath: /v2.0
+
+consumes:
+  - application/json
+produces:
+  - application/json
+
+# securityDefinitions:
+#   OauthSecurity:
+#     type: oauth2
+#     description: Example of one of OAuth 2.0 authorization flow that can be used according to specification.
+#     flow: implicit
+#     authorizationUrl: https://opendirect.example.com/connect/authorize
+#     scopes:
+#       https://opendirect.example.com/scope/example: Example scope
+
+# security:
+#   - OauthSecurity:
+#     - https://opendirect.example.com/scope/example
+
+
+definitions:
+  $ref: ./definitions/index.yaml
+
+# parameters:
+#   $ref: ./parameters/index.yaml
+
+# responses:
+#   $ref: ./responses/index.yaml
+
+paths: {}
+  # $ref: ./paths/index.yaml

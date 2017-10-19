@@ -1,0 +1,9 @@
+description: Bad request
+schema:
+  $ref: "#/definitions/errors"
+examples:
+  application/json:
+    {
+      "ErrorCode": "badRequest",
+      "ErrorMessage": "Request contains invalid data"
+    }

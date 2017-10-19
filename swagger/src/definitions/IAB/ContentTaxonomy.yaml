@@ -1,0 +1,13 @@
+description: Defines the cateogory the organization belongs to. Uses “IAB Tech Lab Content Taxonomy”.
+properties:
+  IABCategoryCode:
+    description: IAB Codes from “IAB Tech Lab Content Taxonomy”.
+    type: string
+    enum:
+      - IAB1
+      - IAB1-1
+      - IAB1-2
+      - ...
+      - IAB12-6
+required:
+  - IABCategoryCode

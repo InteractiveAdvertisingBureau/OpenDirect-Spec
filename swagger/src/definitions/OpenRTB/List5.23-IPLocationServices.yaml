@@ -1,0 +1,12 @@
+description: The following table lists the services and/or vendors used for resolving IP addresses to geolocations.
+properties:
+  Service:
+    description: IP Location Service
+    type: integer
+    enum:
+      - 1 => ip2location
+      - 2 => Neustar (Quova)
+      - 3 => MaxMind
+      - 4 => NetAcuity (Digital Element)    
+required:
+  - Service

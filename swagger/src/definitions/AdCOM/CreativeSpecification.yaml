@@ -1,0 +1,33 @@
+description: |
+  A creative characteristics object describes the desired technical characteristics of creatives. An object array of creative characteristics objects is found as a child of the ad characteristics object.
+properties:
+  battr:
+    description: Blocked creative attributes.
+    type: array
+    items:
+      $ref: ./List5-CreativeAttributes.yaml
+  video:
+    $ref: "#/definitions/AdCOM.VideoSpec"
+    description: Video creatives allowed in this impression
+  display:
+    $ref: "#/definitions/AdCOM.DisplaySpec"
+    description: Display creatives allowed in this impression
+  audio:
+    $ref: "#/definitions/AdCOM.AudioSpec"
+    type: object
+  dspmgr:
+    description: |
+      Name of ad mediation partner, SDK technology, or player responsible for rendering ad (typically video or mobile). Used by some ad servers to customize ad code by partner.
+      
+      Recommended for video and/or apps.
+    type: string
+  dspmgrver:
+    description: |
+      Version of ad mediation partner, SDK technology, or player responsible for rendering ad (typically video or mobile). Used  by some ad servers to customize ad code by partner.
+      
+      Recommended for video and/or apps.
+    type: string
+  clktype:
+    description: Indicates the click type of the creative. In the absence of a value, the creative can be assumed to be clickable with unknown details. See list 7. Subsumes previous clickbrowser field.
+    type: integer
+  

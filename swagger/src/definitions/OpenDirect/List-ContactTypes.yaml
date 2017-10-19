@@ -1,0 +1,13 @@
+description:
+  Defines the possible types of Contacts.
+properties:
+  ContactType:
+    description: The type’s display name.
+    type: string
+    enum:
+      - Billing
+      - Buyer
+      - Creative
+      - Sales
+required:
+  - ContactType

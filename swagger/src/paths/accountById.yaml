@@ -1,0 +1,17 @@
+get:
+  tags: ["Accounts"]
+  operationId: getAccountById
+  description: |
+    Gets the specified account.
+    The user must have permissions to perform the requested action. For example, advertisers and agencies may get the accounts that they own. In addition, an agency may get the accounts that they manage on behalf of advertisers.
+  parameters:
+    - $ref: "#/parameters/accountId"
+  responses:
+    200:
+      $ref: "#/responses/AccountResponse"
+    401:
+      $ref: "#/responses/Standard401ErrorResponse"
+    404:
+      $ref: "#/responses/Standard404ErrorResponse"
+    500:
+      $ref: "#/responses/Standard500ErrorResponse"

@@ -1,0 +1,9 @@
+description: Not found
+schema:
+  $ref: "#/definitions/errors"
+examples:
+  application/json:
+    {
+      "ErrorCode": "notFound",
+      "ErrorMessage": "Requested resource is not found"
+    }

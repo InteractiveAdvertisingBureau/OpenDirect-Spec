@@ -1,0 +1,31 @@
+description: The address object is used to provide values for the ORGANIZAION resource.
+required:
+  - city
+  - country
+  - addressline1
+properties:
+  city:
+    description: The city name of an organization or contact for which this address is associated.
+    type: string
+    maxLength: 35
+  country:
+    $ref: "#/definitions/ISO-3166-1-a2"
+  addressline1:
+    description: The first line of the address of an organization or contact for which this address is associated.
+    type: string
+    maxLength: 255
+  addressline2:
+    description: The optional second line of the address.
+    type: string
+    maxLength: 255
+    x-publisher-support-required: true
+  postalcode:
+    description: The postal or ZIP code for the address.
+    type: string
+    maxLength: 15
+    x-publisher-support-required: true
+  state:
+    description: The state or province for the address.
+    type: string
+    maxLength: 35
+    x-publisher-support-required: true

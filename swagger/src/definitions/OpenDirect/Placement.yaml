@@ -1,0 +1,21 @@
+description:
+properties:
+  lineid:
+    description: The Id of the line the placement belongs to
+    allOf:
+      - $ref: "#/definitions/id"
+  adunitid:
+    description: The Id of the Ad unit this placement is for
+    allOf:
+      - $ref: "#/definitions/id"
+  creativespec:
+    description: |
+      The technical specifications for this line.
+
+      If empty, the technical specifications for the Ad Unit are used
+    allOf:
+      - $ref: "#/definitions/AdCOM.CreativeSpec"
+required:
+  - lineid
+  - adunitid
+

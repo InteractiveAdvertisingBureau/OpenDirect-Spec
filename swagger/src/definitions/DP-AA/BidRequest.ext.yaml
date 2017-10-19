@@ -1,0 +1,7 @@
+description: Modifiers	are	needed	to	account	for	latency	(delayed	ad	delivery).
+properties:
+  displaytime:
+    description: Expected	time	in	epoch	seconds	 UTC	the	ad	will	be	shown.	This	is	an	estimated	display	time	used	for	day & time	targeting.
+    type: int64
+required:
+  - displaytime

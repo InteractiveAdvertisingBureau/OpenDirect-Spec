@@ -1,0 +1,16 @@
+description: |
+  Defines the frequency cap intervals that the API supports.
+
+  The frequency interval specifies the units in which the frequency count is expressed. For example, if a line’s frequency count is 2 and interval is Day, display the ad to the same user a Max 2 times in the same calendar day.
+properties:
+  Interval:
+    description: The name of the interval.
+    type: string
+    enum:
+      - Day
+      - Month
+      - Week
+      - Hour
+      - LineDuration
+required:
+  Interval

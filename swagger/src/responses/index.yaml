@@ -1,0 +1,17 @@
+AccountResponse:
+  $ref: ./AccountResponse.yaml
+
+AccountsResponse:
+  $ref: ./AccountsResponse.yaml
+
+Standard400ErrorResponse:
+  $ref: ./Standard400ErrorResponse.yaml
+
+Standard401ErrorResponse:
+  $ref: ./Standard401ErrorResponse.yaml
+
+Standard404ErrorResponse:
+  $ref: ./Standard404ErrorResponse.yaml
+
+Standard500ErrorResponse:
+  $ref: ./Standard500ErrorResponse.yaml

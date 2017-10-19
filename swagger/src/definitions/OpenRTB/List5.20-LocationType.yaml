@@ -1,0 +1,11 @@
+description: The following table lists the options to indicate how the geographic information was determined. 
+properties:
+  Type:
+    description: Location Type
+    type: integer
+    enum:
+      - 1 => GPS/Location Services
+      - 2 => IP Address
+      - 3 => User provided (e.g., registration data
+required:
+  - Type

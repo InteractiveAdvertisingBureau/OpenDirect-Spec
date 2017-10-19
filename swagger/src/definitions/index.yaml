@@ -1,0 +1,183 @@
+OpenDirect.Account:
+  $ref: ./OpenDirect/Account.yaml
+
+OpenDirect.AdUnit:
+  $ref: ./OpenDirect/AdUnit.yaml
+
+OpenDirect.Address:
+  $ref: ./OpenDirect/Address.yaml
+
+OpenDirect.Assignment:
+  $ref: ./OpenDirect/Assignment.yaml
+  
+OpenDirect.ChangeRequest:
+  $ref: ./OpenDirect/changeRequest.yaml
+
+OpenDirect.Contact:
+  $ref: ./OpenDirect/Contact.yaml
+
+OpenDirect.Creative:
+  $ref: ./OpenDirect/Creative.yaml
+
+OpenDirect.Line:
+  $ref: ./OpenDirect/Line.yaml
+
+OpenDirect.Message:
+  $ref: ./OpenDirect/Message.yaml
+
+OpenDirect.Order:
+  $ref: ./OpenDirect/Order.yaml
+
+OpenDirect.Organization:
+  $ref: ./OpenDirect/Organization.yaml
+
+OpenDirect.Placement:
+  $ref: ./OpenDirect/Placement.yaml
+
+OpenDirect.Product:
+  $ref: ./OpenDirect/Product.yaml
+
+# Common Definitions
+id:
+  $ref: ./Common/id.yaml
+
+# domain:
+#   $ref: ./Common/domain.yaml  
+
+ext:
+  $ref: ./Common/ext.yaml
+
+error:
+  $ref: ./Common/error.yaml
+
+errors:
+  required:
+    - Errors
+  properties:
+    errors:
+      type: array
+      items:
+        $ref: "#/definitions/error"
+
+
+# External References
+# AdCOM
+AdCOM.AdSpec:
+  $ref: ./AdCOM/AdSpecification.yaml
+
+AdCOM.AdResp:
+  $ref: ./AdCOM/AdResponse.yaml
+
+AdCOM.AMPSpec:
+  $ref: ./AdCOM/AMPSpecification.yaml
+
+AdCOM.App:
+  $ref: ./AdCOM/App.yaml
+
+AdCOM.AudioSpec:
+  $ref: ./AdCOM/AudioSpecification.yaml
+
+AdCOM.AudioResp:
+  $ref: ./AdCOM/AudioResponse.yaml
+
+AdCOM.BannerSpec:
+  $ref: ./AdCOM/BannerSpecification.yaml
+
+AdCOM.Content:
+  $ref: ./AdCOM/Content.yaml
+
+AdCOM.CreativeSpec:
+  $ref: ./AdCOM/CreativeSpecification.yaml
+
+AdCOM.CreativeResp:
+  $ref: ./AdCOM/CreativeResponse.yaml
+
+AdCOM.Data:
+  $ref: ./AdCOM/Data.yaml
+
+AdCOM.DCSpec:
+  $ref: ./AdCOM/DCSpecification.yaml
+
+AdCOM.Device:
+  $ref: ./AdCOM/Device.yaml
+
+AdCOM.DisplaySpec:
+  $ref: ./AdCOM/DisplaySpecification.yaml
+
+AdCOM.DisplayResp:
+  $ref: ./AdCOM/DisplayResponse.yaml
+
+AdCOM.Geo:
+  $ref: ./AdCOM/Geo.yaml
+
+AdCOM.NativeSpec:
+  $ref: ./AdCOM/NativeSpecification.yaml
+
+AdCOM.Producer:
+  $ref: ./AdCOM/Producer.yaml
+
+AdCOM.Publisher:
+  $ref: ./AdCOM/Publisher.yaml
+
+AdCOM.Segment:
+  $ref: ./AdCOM/Segment.yaml
+
+AdCOM.Site:
+  $ref: ./AdCOM/Site.yaml
+
+AdCOM.User:
+  $ref: ./AdCOM/User.yaml
+
+AdCOM.VideoSpec:
+  $ref: ./AdCOM/VideoSpecification.yaml
+
+AdCOM.VideoResp:
+  $ref: ./AdCOM/VideoResponse.yaml
+
+# OpenRTB
+OpenRTB.Deal:
+  $ref: ./OpenRTB/Deal.yaml
+
+OpenRTB.PMP:
+  $ref: ./OpenRTB/PMP.yaml
+
+OpenRTB.Regs:
+  $ref: ./OpenRTB/Regs.yaml
+
+OpenRTB.Source:
+  $ref: ./OpenRTB/Source.yaml
+
+# DP-AA
+DP-AA.Banner.ext:
+  $ref: ./DP-AA/Banner.ext.yaml
+
+DP-AA.BidRequest.ext:
+  $ref: ./DP-AA/BidRequest.ext.yaml
+
+DP-AA.Data.ext:
+  $ref: ./DP-AA/Data.ext.yaml
+
+DP-AA.Device.ext:
+  $ref: ./DP-AA/Device.ext.yaml
+
+DP-AA.Geo.ext:
+  $ref: ./DP-AA/Geo.ext.yaml
+
+DP-AA.Imp.ext:
+  $ref: ./DP-AA/Imp.ext.yaml
+
+#ISO
+ISO-639-1:
+  $ref: ./ISO/ISO-639-1.yaml
+
+ISO-3166-1-a2:
+  $ref: ./ISO/ISO-3166-1-alpha-2.yaml
+
+ISO-3166-1-a3:
+  $ref: ./ISO/ISO-3166-1-alpha-3.yaml
+
+ISO-3166-2:
+  $ref: ./ISO/ISO-3166-2.yaml
+
+ISO-4217:
+  $ref: ./ISO/ISO-4217.yaml

@@ -1,0 +1,75 @@
+description: Video creatives allowed in this impression
+properties:
+  subtype:
+    type: array
+    items:
+      $ref: ./List6-CreativeSubtypes.yaml
+    decsription: The subtype(s) of permitted creatives, if applicable. Refer to list 6.
+  mindur:
+    type: integer
+    description: Minimum video ad duration in seconds.
+  maxdur:
+    type: integer
+    description: Maximum video ad duration in seconds.
+  protocols:
+    type: array
+    description: Array of supported video protocols. Refer to List 5.8. At least one supported protocol must be specified in either the protocol or protocols attribute.
+    $ref: ../OpenRTB/List5.8-Protocols.yaml
+  w:
+    type: integer
+    description: Width of the video player in device independent pixels (DIPS).
+  h:
+    type: integer
+    description: Height of the video player in device independent pixels (DIPS).
+  startdelay:
+    type: integer
+    description: Indicates the start delay in seconds for pre-roll, mid-roll, or post-roll ad placements. Refer to List 5.12 for additional generic values.
+  placement:
+    type: integer
+    description: |
+      Placement type for the impression. Refer to List 5.9. linearity integer Indicates if the impression must be linear, nonlinear, etc. If none specified, assume all are allowed. Refer to List 5.7. skip integer Indicates if the player will allow the video to be skipped, where 0 = no, 1 = yes.
+      
+      If a bidder sends markup/creative that is itself skippable, the Bid object should include the attr array with an element of 16 indicating skippable video. Refer to List 5.3.
+    $ref: ../OpenRTB/List5.9-VideoPlacementTypes.yaml
+  skipmin:
+    type: integer
+    default: 0
+    description: Videos of total duration greater than this number of seconds can be skippable; only applicable if the ad is skippable.
+  skipafter:
+    type: integer
+    default: 0
+    description: Number of seconds a video must play before skipping is enabled; only applicable if the ad is skippable. maxextended integer Maximum extended ad duration if extension is allowed. If blank or 0, extension is not allowed. If -1, extension is allowed, and there is no time limit imposed. If greater than 0, then the value represents the number of seconds of extended play supported beyond the maxduration value.
+  minbitrate:
+    type: integer
+    description: Minimum bitrate in Kbps.
+  maxbitrate:
+    type: integer
+    description: Maximum bitrate in Kbps.
+  boxingallowed:
+    type: integer
+    default: 1
+    description: Indicates if letterboxing of 4:3 content into a 16:9 window is allowed, where 0 = no, 1 = yes.
+  playbackmethod:
+    type: array
+    description: Playback methods that may be in use. If none are specified, any method may be used. Refer to List 5.10. Only one method is typically used in practice. As a result, this array may be converted to an integer in a future version of the specification. It is strongly advised to use only the first element of this array in preparation for this change. playbackend integer The event that causes playback to end. Refer to List 5.11.
+    items:
+      $ref: ../OpenRTB/List5.10-PlaybackMethods.yaml
+  delivery:
+    type: array
+    description: Supported delivery methods (e.g., streaming, progressive). If none specified, assume all are supported. Refer to List 5.15.
+    items:
+      $ref: ../OpenRTB/List5.15-ContentDeliveryMethods.yaml
+  pos:
+    type: integer
+    description: Ad position on screen. Refer to List 5.4.
+    $ref: ../OpenRTB/List5.4-AdPosition.yaml
+  companiontype:
+    type: array
+    description: Supported VAST companion ad types. Refer to List 5.14. Recommended if companion Banner objects are included via the companionad array. If one of these banners will be rendered as an end-card, this can be specified using the vcm attribute with the particular banner (Section 3.2.6).
+    items:
+      $ref: ../OpenRTB/List5.14-CompanionTypes.yaml
+  apis:
+    type: array
+    items:
+      $ref: ./List3-APIFrameworks.yaml
+    description: APIs permitted to be used in the creative, if applicable. Refer to list 3. mimes string array MIME types permitted, if applicable. For example, “video/mp4”, “application/javascript”.

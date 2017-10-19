@@ -1,0 +1,13 @@
+description: The following table lists the directions in which an expandable ad may expand, given the positioning of the ad unit on the page and constraints imposed by the content.
+properties:
+  Direction:
+    description: Expandable Direction
+    type: integer
+    enum:
+      - 1 => Left
+      - 2 => Right
+      - 3 => Up
+      - 4 => Down
+      - 5 => Full Screen
+required:
+  - Direction    

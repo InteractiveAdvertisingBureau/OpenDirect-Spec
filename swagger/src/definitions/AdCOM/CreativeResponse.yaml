@@ -1,0 +1,21 @@
+properties:
+  display:
+    type: object
+    description: Display creative object to serve, corresponding to allowed specifications from request.
+    $ref: "#/definitions/AdCOM.DisplayResp"
+  video:
+    type: object
+    description: Video creative object to serve, corresponding to allowed specifications from request.
+    $ref: "#/definitions/AdCOM.VideoResp"
+  audio:
+    type: object
+    description: Audio creative object to serve, corresponding to allowed specifications from request.
+    $ref: "#/definitions/AdCOM.AudioResp"
+  iurl:
+    type: string
+    description: URL without cache-busting to an image that is representative of the content of the campaign for ad quality / safety checking
+  attr:
+    description: Set of attributes describing the creative. Refer to list 5.
+    type: array
+    items:
+      $ref: ./List5-CreativeAttributes.yaml

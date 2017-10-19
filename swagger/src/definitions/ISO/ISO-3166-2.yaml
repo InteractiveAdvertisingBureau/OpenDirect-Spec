@@ -1,0 +1,13 @@
+description: |
+  Defines a region.
+
+  The API may support all or a subset of the countries specified in ISO 3166-2.
+externalDocs:
+  description: International Organization for Standardization
+  url: https://www.iso.org/iso-3166-country-codes.html
+required:
+  - IsoCode
+properties:
+  IsoCode:
+    description: The regions’s ISO code (ISO 3166-2).
+    type: string

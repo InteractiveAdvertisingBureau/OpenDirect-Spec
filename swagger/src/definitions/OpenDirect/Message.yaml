@@ -1,0 +1,50 @@
+description: |
+  Mesages are used for communication between a buyer are a seller around an Order or Change request
+properties:
+  sender:
+    description: The sender of the message
+    allOf:
+      - $ref: "#/definitions/OpenDirect.Contact"
+  recipient:
+    description: The intended recipient of the message
+    allOf:
+      - $ref: "#/definitions/OpenDirect.Contact"
+  messagedate:
+    description: Time and date the mesage was sent
+    type: string
+    format: date-time
+  status:
+    description: The status of the message
+    type: string
+    enum:
+      - New
+      - Read
+      - Deleted
+  orderid:
+    description: The Id to the Order that this message is in relation to
+    allOf:
+      - $ref: "#/definitions/id"
+  changerequestid:
+    description: The Id to the Change Request that this message is in relation to
+    allOf:
+      - $ref: "#/definitions/id"
+  message:
+    description: The text of the message
+    type: string     
+    maxLength: 1024    
+  replytomessageid:
+    description: Id of the message that this message is in reply to
+    allOf:
+      - $ref: "#/definitions/id"
+  replywebhook:
+    description: |
+      URI which is called when there is a reply to this message.
+      
+      URI is called with a PUT request containing the new MessageId in a JSON object.
+    type: string
+    maxLength: 1024    
+required:
+  - massagedate
+  - status
+  - orderid
+  

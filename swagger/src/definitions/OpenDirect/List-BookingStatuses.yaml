@@ -1,0 +1,21 @@
+properties:
+  BookingStatus:
+    description: A value that determines whether the line is booked and is capable of delivering ads. If the line is reset, the StateChangeReason should be cleared.
+    type: string
+    enum:
+      - Draft
+      - PendingReservation
+      - Reserved
+      - PendingBooking
+      - Booked
+      - InFlight
+      - Finished
+      - Stopped
+      - Canceled
+      - Pause
+      - Expired
+      - Declined
+      - ChangePending
+    readOnly: true
+required:
+  - BookingStatus

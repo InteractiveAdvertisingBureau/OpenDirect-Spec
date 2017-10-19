@@ -1,0 +1,11 @@
+description: The following table lists the various options for the delivery of video or audio conten
+properties:
+  Method:
+    description: Content Delivery Method
+    type: integer
+    enum:
+      - 1 => Streaming
+      - 2 => Progressive
+      - 3 => Download
+required:
+  - Method

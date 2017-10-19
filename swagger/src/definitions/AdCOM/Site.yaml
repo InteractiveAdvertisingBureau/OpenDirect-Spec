@@ -1,0 +1,55 @@
+description: Site object copied over from OpenRTB 2.5
+properties:
+  id:
+    type: string
+    description: Exchange-specific site ID.
+  name:
+    type: string
+    description: Site name (may be aliased at the publisher’s request).
+  domain:
+    type: string
+    description: Domain of the site (e.g., “mysite.foo.com”).
+  cat:
+    description: Array of IAB content categories of the site. Refer to List 5.1.
+    type: array
+    items:
+      $ref: ../IAB/ContentTaxonomy.yaml
+  sectioncat:
+    description: Array of IAB content categories that describe the current section of the site. Refer to List 5.1.
+    type: array
+    items:
+      $ref: ../IAB/ContentTaxonomy.yaml
+  pagecat:
+    description: Array of IAB content categories that describe the current page or view of the site. Refer to List 5.1.
+    type: array
+    items:
+      $ref: ../IAB/ContentTaxonomy.yaml
+  page:
+    type: string
+    description: URL of the page where the impression will be shown.
+  ref:
+    type: string
+    description: Referrer URL that caused navigation to the current page.
+  search:
+    type: string
+    description: Search string that caused navigation to the current page.
+  mobile:
+    type: integer
+    description: Indicates if the site has been programmed to optimize layout when viewed on mobile devices, where 0 = no, 1 = yes.
+  amp:
+    type: integer
+    description: Indicates if the page is rendered in AMP. 0 = page is non-AMP, 1 = page is built with AMP HTML. AMP status unknown if omitted.
+  privacypolicy:
+    type: integer
+    description: Indicates if the site has a privacy policy, where 0 = no, 1 = yes.
+  publisher:
+    type: object
+    description: Details about the Publisher (Section 3.2.15) of the site.
+    $ref: "#/definitions/AdCOM.Publisher"
+  content:
+    type: object
+    description: Details about the Content (Section 3.2.16) within the site.
+    $ref: "#/definitions/AdCOM.Content"
+  keywords:
+    type: string
+    description: Comma separated list of keywords about the site.

@@ -1,0 +1,7 @@
+description: Common definition for a domain name.
+required:
+  - domain
+properties:
+  domain:
+    description: A domain name
+    type: string

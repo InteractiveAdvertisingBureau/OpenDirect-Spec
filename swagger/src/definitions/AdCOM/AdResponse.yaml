@@ -1,0 +1,46 @@
+description: An ad object and its children describe a particular instance of an advertising creative and related metadata. They contain everything necessary to render the ad. This object is defined by the demand partner, with the exception of the “sadid” field which would be set by the supply partner on creation of the object.
+properties:
+  dadid|sadid:
+    type: string
+    description: A unique identifier for each ad. When the ID is native to the demand partner, “dadid” is used. “sadid” is used when the ID is native to the supply partner.
+  creative:
+    type: object
+    description: Creative to serve (see creative objective)
+    $ref: "#/definitions/AdCOM.CreativeResp"
+  secure:
+    type: integer
+    description: |
+      Flag to indicate that the creative is fully secure (uses HTTPS for all assets and markup), where 0 = non-secure, 1 = secure.
+      
+      If omitted, the secure state is unknown, but https is strongly recommended for user privacy.
+  audit:
+    type: object
+    description: An audit object
+  events:
+    type: array
+    description: Events to be tracked
+  adomain:
+    type: array
+    items:
+      $ref: ../Common/domain.yaml
+    description: |
+      Advertiser domain for block list checking (e.g., “ford.com”).
+      
+      This can be an array of for the case of rotating creatives.
+      
+      Suppliers can mandate that only one domain is allowed.
+  bundle:
+    type: array
+    items:
+      properties:
+        AppId:
+          description: Application Id
+    description: For app ads, a platform-specific application identifier intended to be unique to the app for block list checking. On Android, this should be a bundle or package name (e.g., com.foo.mygame). On iOS, it is a numeric ID. This can be an array of for the case of rotating creatives. Suppliers can mandate that only one bundle is allowed.
+  cat:
+    type: array
+    items:
+      $ref: ../IAB/ContentTaxonomy.yaml
+    description: Content categories of the ad, optionally, but typically described using the IAB Content Taxonomy. Refer to list 1.
+  lang:
+    $ref:  "#/definitions/ISO-639-1"
+    description: Language of the creative. Unless otherwise specified, ISO-639-1-alpha-2 is used, but BCP 47 or others may be used. If not ISO-639-1-alpha-2, this should be communicated in implementation guidelines. The non-standard code “xx” may also be used if the creative has no linguistic content (e.g., a banner with just a company logo).

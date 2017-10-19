@@ -1,0 +1,5 @@
+description: |
+  An opaque blob of provider-defined data. Providers may use this field as needed (for example, to store an ID that correlates this object with resources within their system).
+  
+  Note that any provider that edits this object may override the data in this field. The data should include a marker that you can identify to ensure the data is yours.
+type: object
