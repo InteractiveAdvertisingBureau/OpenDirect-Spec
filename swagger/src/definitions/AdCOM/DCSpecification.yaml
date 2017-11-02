@@ -1,2 +1,4 @@
 description: Dynamic Creatives allowed in this impression
-properties: To Be Determined
+properties:
+  TBD:
+    description: To Be Determined
