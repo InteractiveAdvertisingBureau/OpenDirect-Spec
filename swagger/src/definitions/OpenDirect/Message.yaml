@@ -24,6 +24,11 @@ properties:
     description: The Id to the Order that this message is in relation to
     allOf:
       - $ref: "#/definitions/id"
+  lineids:
+    description: Array of LineIds that this message is in relation to
+    type: array
+    items:
+      $ref: "#/definitions/id"    
   changerequestid:
     description: The Id to the Change Request that this message is in relation to
     allOf:
@@ -44,7 +49,7 @@ properties:
     type: string
     maxLength: 1024    
 required:
-  - massagedate
+  - messagedate
   - status
   - orderid
   
