@@ -7,6 +7,8 @@ properties:
       - Guaranteed
       - PMP - Prioritized
       - PMP - Non-prioritized
-      - PMP = First Look      
+      - PMP - First Look
+      - OpenRTB - Deal
+      - OpenRTB - Guaranteed Deal     
 required:
   - DeliveryType
