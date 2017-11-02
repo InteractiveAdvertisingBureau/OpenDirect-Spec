@@ -36,6 +36,8 @@ properties:
     type: integer
     minimum: 1
     maximum: 100
+  ext:
+    $ref: "#/definitions/ext"
 required:
     - creativeid
     - placementid
