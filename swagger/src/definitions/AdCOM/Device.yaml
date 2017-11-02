@@ -33,7 +33,7 @@ properties:
     description: Device operating system (e.g., “iOS”).
   osv:
     type: string
-    decription: Device operating system version (e.g., “3.1.2”).
+    description: Device operating system version (e.g., “3.1.2”).
   hwv:
     type: string
     description: Hardware version of the device (e.g., “5S” for iPhone 5S).
