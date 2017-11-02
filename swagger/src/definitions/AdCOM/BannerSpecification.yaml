@@ -35,15 +35,19 @@ properties:
     description: Indicates if the banner is in the top frame as opposed to an iframe, where 0 = no, 1 = yes.
   expdir:
     type: array
-    desxcription: Directions in which the banner may expand. Refer to List 5.5.
+    description: Directions in which the banner may expand. Refer to List 5.5.
     items:
       $ref: ../OpenRTB/List5.5-ExpandableDirection.yaml
   iframebuster:
     type: array
     description: Array of supported IFRAME busters. The meaning of strings in this field must be coordinated a priori between partners.
     items:
-      Buster:
-        type: string
+      description: iframe buster
+      required:
+        - buster
+      properties:
+        buster:
+          type: string
   ext:
     allOf:
       - $ref: "#/definitions/ext"
