@@ -70,7 +70,7 @@ properties:
       The quantity requested for the specified date range. This value will differ based on various cost types. For CPM, for examples, the value would be impressions.
       
       The line must contain a quantity before the user may reserve or book it. If the requested quantity is not available, reserving or booking the line must fail and bookingStatus must be set to Declined.
-    type: int64
+    type: integer
   cost:
     description: |
       The projected cost of the line is based on the specified quantity, rate and targeting. The actual cost (the amount billed) is based on the actual number of impressions.
@@ -101,8 +101,6 @@ properties:
     description: The creative assigned to the LINE resource is display when the line includes user segments and the delivery engine can determine whether the user matches the specified segments.
     allOf:
       - $ref: "#/definitions/AdCOM.Segment"
-  source:
-    $ref: "#/definitions/OpenRTB.Source"
   pmp:
     $ref: "#/definitions/OpenRTB.PMP"
   ext:
