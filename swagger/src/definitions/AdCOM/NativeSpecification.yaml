@@ -2,9 +2,9 @@ description: Native creatives allowed in this impression
 properties:
   request:
     type: string
-    required: true
     description: Request payload complying with the Native Ad Specification.
   ver:
     type: string
-    recommended: true
     description: Version of the Dynamic Native Ads API to which request complies; highly recommended for efficient parsing.
+required:
+  - request
