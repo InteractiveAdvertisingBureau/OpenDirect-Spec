@@ -4,7 +4,7 @@ properties:
     type: array
     items:
       $ref: ./List6-CreativeSubtypes.yaml
-    decsription: The subtype(s) of permitted creatives, if applicable. Refer to list 6.
+    description: The subtype(s) of permitted creatives, if applicable. Refer to list 6.
   mindur:
     type: integer
     description: Minimum video ad duration in seconds.
