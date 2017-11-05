@@ -24,3 +24,5 @@ properties:
   data:
     type: array
     description: Additional user data. Each Data object (Section 3.2.21) represents a different data source.
+    items:
+      $ref: "#/definitions/AdCOM.Data"
