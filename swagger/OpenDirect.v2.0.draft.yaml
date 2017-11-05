@@ -71,6 +71,10 @@ definitions:
         description: An Id to uniquely identify this Ad Unit within the product
         allOf:
           - $ref: '#/definitions/id'
+      name:
+        description: A name to identify this Ad Unit
+        type: string
+        maxLength: 255
       creativespec:
         description: The technical specifications of this Ad Unit
         allOf:
@@ -173,6 +177,8 @@ definitions:
         type: integer
         minimum: 1
         maximum: 100
+      ext:
+        $ref: '#/definitions/ext'
     required:
       - creativeid
       - placementid
@@ -316,6 +322,14 @@ definitions:
         description: The ID of the account that owns the creative.
         allOf:
           - $ref: '#/definitions/id'
+      name:
+        description: Name used to identify this Creative
+        type: string
+        maxLength: 255
+      language:
+        description: Language used by this Creative
+        allOf:
+          - $ref: '#/definitions/ISO-639-1'
       creativeresp:
         $ref: '#/definitions/AdCOM.CreativeResp'
       creativeasset:
@@ -361,7 +375,7 @@ definitions:
               - 3 => Mature Audiences
         required:
           - Rating
-      publisherapprovals:
+      creativeapprovals:
         description: Any array of pairs describing the approval status for each publisher.
         type: array
         items:
@@ -517,7 +531,7 @@ definitions:
           The line must contain a quantity before the user may reserve or book
           it. If the requested quantity is not available, reserving or booking
           the line must fail and bookingStatus must be set to Declined.
-        type: int64
+        type: integer
       cost:
         description: >
           The projected cost of the line is based on the specified quantity,
@@ -562,7 +576,8 @@ definitions:
               - Week
               - Hour
               - LineDuration
-        required: Interval
+        required:
+          - Interval
       reservedexpirydate:
         description: |
           The date and time that the reserved inventory will expire.
@@ -578,8 +593,6 @@ definitions:
           the user matches the specified segments.
         allOf:
           - $ref: '#/definitions/AdCOM.Segment'
-      source:
-        $ref: '#/definitions/OpenRTB.Source'
       pmp:
         $ref: '#/definitions/OpenRTB.PMP'
       ext:
@@ -623,6 +636,11 @@ definitions:
         description: The Id to the Order that this message is in relation to
         allOf:
           - $ref: '#/definitions/id'
+      lineids:
+        description: Array of LineIds that this message is in relation to
+        type: array
+        items:
+          $ref: '#/definitions/id'
       changerequestid:
         description: The Id to the Change Request that this message is in relation to
         allOf:
@@ -645,7 +663,7 @@ definitions:
         type: string
         maxLength: 1024
     required:
-      - massagedate
+      - messagedate
       - status
       - orderid
   OpenDirect.Order:
@@ -888,7 +906,9 @@ definitions:
       - name
       - status
   OpenDirect.Placement:
-    description: null
+    description: >-
+      The Placement resource is usd to store the specifications for an
+      individual AdUnit for a Line
     properties:
       lineid:
         description: The Id of the line the placement belongs to
@@ -963,7 +983,9 @@ definitions:
               - Guaranteed
               - PMP - Prioritized
               - PMP - Non-prioritized
-              - PMP = First Look
+              - PMP - First Look
+              - OpenRTB - Deal
+              - OpenRTB - Guaranteed Deal
         required:
           - DeliveryType
       estdailyavails:
@@ -1000,6 +1022,9 @@ definitions:
           product can begin running; the line’s start date must be equal to or
           later than today + n.
         type: integer
+      minspend:
+        description: The minimum order value of this Product in the specified currency
+        type: number
       minflight:
         description: >-
           The minimum number of days that the product must be booked for. The
@@ -1159,8 +1184,12 @@ definitions:
           numeric IDs.
         type: array
         items:
-          AppId:
-            $ref: '#/definitions/id'
+          description: Application Id
+          required:
+            - appid
+          properties:
+            appid:
+              $ref: '#/definitions/id'
       creative:
         $ref: '#/definitions/AdCOM.CreativeSpec'
       wlang:
@@ -1230,6 +1259,11 @@ definitions:
       events:
         type: array
         description: Events to be tracked
+        items:
+          properties:
+            event:
+              description: To be defined
+              type: object
       adomain:
         type: array
         items:
@@ -1419,7 +1453,7 @@ definitions:
         type: string
         description: Comma separated list of keywords about the app.
   AdCOM.AudioSpec:
-    decription: Audio creatives allowed in this impression
+    description: Audio creatives allowed in this impression
     properties:
       minduration:
         type: integer
@@ -1753,7 +1787,7 @@ definitions:
           where 0 = no, 1 = yes.
       expdir:
         type: array
-        desxcription: Directions in which the banner may expand. Refer to List 5.5.
+        description: Directions in which the banner may expand. Refer to List 5.5.
         items:
           description: >-
             The following table lists the directions in which an expandable ad
@@ -1777,8 +1811,12 @@ definitions:
           Array of supported IFRAME busters. The meaning of strings in this
           field must be coordinated a priori between partners.
         items:
-          Buster:
-            type: string
+          description: iframe buster
+          required:
+            - buster
+          properties:
+            buster:
+              type: string
       ext:
         allOf:
           - $ref: '#/definitions/ext'
@@ -2115,7 +2153,9 @@ definitions:
                 $ref: '#/definitions/DP-AA.Data.ext'
   AdCOM.DCSpec:
     description: Dynamic Creatives allowed in this impression
-    properties: To Be Determined
+    properties:
+      TBD:
+        description: To Be Determined
   AdCOM.Device:
     description: Device object copied over from OpenRTB 2.5
     properties:
@@ -2183,7 +2223,7 @@ definitions:
         description: 'Device operating system (e.g., “iOS”).'
       osv:
         type: string
-        decription: 'Device operating system version (e.g., “3.1.2”).'
+        description: 'Device operating system version (e.g., “3.1.2”).'
       hwv:
         type: string
         description: 'Hardware version of the device (e.g., “5S” for iPhone 5S).'
@@ -2301,7 +2341,7 @@ definitions:
                 - 500+ => Implementation-specific values.
           required:
             - Subtype
-        decsription: 'The subtype(s) of permitted creatives, if applicable. Refer to list 6.'
+        description: 'The subtype(s) of permitted creatives, if applicable. Refer to list 6.'
       bannerformat:
         type: array
         description: >-
@@ -2524,16 +2564,16 @@ definitions:
     properties:
       request:
         type: string
-        required: true
         description: Request payload complying with the Native Ad Specification.
       ver:
         type: string
-        recommended: true
         description: >-
           Version of the Dynamic Native Ads API to which request complies;
           highly recommended for efficient parsing.
+    required:
+      - request
   AdCOM.Producer:
-    decription: Producer object copied over from OpenRTB 2.5
+    description: Producer object copied over from OpenRTB 2.5
     properties:
       id:
         type: string
@@ -2568,7 +2608,7 @@ definitions:
         type: string
         description: 'Highest level domain of the content producer (e.g., “producer.com”).'
   AdCOM.Publisher:
-    decription: Publisher object copied over from OpenRTB 2.5
+    description: Publisher object copied over from OpenRTB 2.5
     properties:
       id:
         type: string
@@ -2762,6 +2802,8 @@ definitions:
         description: >-
           Additional user data. Each Data object (Section 3.2.21) represents a
           different data source.
+        items:
+          $ref: '#/definitions/AdCOM.Data'
   AdCOM.VideoSpec:
     description: Video creatives allowed in this impression
     properties:
@@ -2791,7 +2833,7 @@ definitions:
                 - 500+ => Implementation-specific values.
           required:
             - Subtype
-        decsription: 'The subtype(s) of permitted creatives, if applicable. Refer to list 6.'
+        description: 'The subtype(s) of permitted creatives, if applicable. Refer to list 6.'
       mindur:
         type: integer
         description: Minimum video ad duration in seconds.
@@ -3227,7 +3269,7 @@ definitions:
     properties:
       displaytime:
         description: "Expected\ttime\tin\tepoch\tseconds\t UTC\tthe\tad\twill\tbe\tshown.\tThis\tis\tan\testimated\tdisplay\ttime\tused\tfor\tday & time\ttargeting."
-        type: int64
+        type: integer
     required:
       - displaytime
   DP-AA.Data.ext:
@@ -3294,7 +3336,7 @@ definitions:
     description: "The\tdevice\tattributes\tneed to\tbe\tappended\twith\tthe\tdevice\tvenue to\taccurately\tidentify\tthe\topportunity"
     properties:
       devicevenue:
-        descrption: "This\tidentifies\tthe\tvenue\tof\tthe\tconsole."
+        description: "This\tidentifies\tthe\tvenue\tof\tthe\tconsole."
         type: integer
         enum:
           - 1 =>  AIRBORNE
