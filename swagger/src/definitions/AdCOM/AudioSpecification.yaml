@@ -1,4 +1,4 @@
-decription: Audio creatives allowed in this impression
+description: Audio creatives allowed in this impression
 properties:
   minduration:
     type: integer

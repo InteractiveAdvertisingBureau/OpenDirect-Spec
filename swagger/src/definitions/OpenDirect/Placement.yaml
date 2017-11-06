@@ -1,4 +1,4 @@
-description:
+description: The Placement resource is usd to store the specifications for an individual AdUnit for a Line
 properties:
   lineid:
     description: The Id of the line the placement belongs to

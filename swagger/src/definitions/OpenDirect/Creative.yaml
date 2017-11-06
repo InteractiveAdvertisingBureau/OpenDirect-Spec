@@ -7,6 +7,14 @@ properties:
     description: The ID of the account that owns the creative.
     allOf:
       - $ref: "#/definitions/id"
+  name:
+    description: Name used to identify this Creative
+    type: string
+    maxLength: 255
+  language:
+    description: Language used by this Creative
+    allOf:
+      - $ref: "#/definitions/ISO-639-1" 
   creativeresp:
     $ref: "#/definitions/AdCOM.CreativeResp"
   creativeasset:
@@ -25,7 +33,7 @@ properties:
     type: string
   iqgmediarating:
     $ref: ../OpenRTB/List5.19-IQGMediaRatings.yaml
-  publisherapprovals:
+  creativeapprovals:
     description: Any array of pairs describing the approval status for each publisher.
     type: array
     items:

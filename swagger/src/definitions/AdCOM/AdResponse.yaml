@@ -19,6 +19,11 @@ properties:
   events:
     type: array
     description: Events to be tracked
+    items:
+      properties:
+        event:
+          description: To be defined
+          type: object
   adomain:
     type: array
     items:

@@ -52,6 +52,9 @@ properties:
   leadtime:
     description: The number of days (n) from today that a line that reference this product can begin running; the line’s start date must be equal to or later than today + n.
     type: integer
+  minspend:
+    description: The minimum order value of this Product in the specified currency
+    type: number
   minflight:
     description: The minimum number of days that the product must be booked for. The line must enforce the duration.
     type: integer    

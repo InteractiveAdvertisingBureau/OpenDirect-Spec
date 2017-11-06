@@ -1,4 +1,4 @@
-descrption: This	identifies	the	venue	of	the	console.
+description: This	identifies	the	venue	of	the	console.
 type: integer
 enum:
   - 1 =>  AIRBORNE

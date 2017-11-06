@@ -4,6 +4,10 @@ properties:
     description: An Id to uniquely identify this Ad Unit within the product
     allOf:
       - $ref: "#/definitions/id"
+  name:
+    description: A name to identify this Ad Unit
+    type: string
+    maxLength: 255
   creativespec:
     description: The technical specifications of this Ad Unit
     allOf:

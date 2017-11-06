@@ -13,4 +13,4 @@ properties:
       - Hour
       - LineDuration
 required:
-  Interval
+  - Interval
