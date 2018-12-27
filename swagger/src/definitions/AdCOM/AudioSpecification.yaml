@@ -37,7 +37,7 @@ properties:
   nvol:
     type: integer
     description: Volume normalization mode. Refer to List 5.17.
-    $ref: ../OpenRTB/List5.17-VolumeNormalizationModes.yaml
+    $ref: ../AdCOM/List-VolumeNormalizationModes.yaml
   apis:
     type: array
     items:
