@@ -27,5 +27,5 @@ properties:
   apis:
     type: array
     items:
-      $ref: ./List3-APIFrameworks.yaml
+      $ref: ./List-APIFrameworks.yaml
     description: APIs permitted to be used in the creative, if applicable. Refer to list 3. mimes string array MIME types permitted, if applicable. For example, “video/mp4”, “application/javascript”.

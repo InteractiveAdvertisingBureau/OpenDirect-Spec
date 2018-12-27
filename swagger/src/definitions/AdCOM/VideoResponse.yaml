@@ -19,7 +19,7 @@ properties:
       
       Normally only one of adm or curl is valid in a given ad.
   api:
-    $ref: ./List3-APIFrameworks.yaml
+    $ref: ./List-APIFrameworks.yaml
     description: API required by the ad, if applicable. Refer to list 3.
   mimes:
     type: array

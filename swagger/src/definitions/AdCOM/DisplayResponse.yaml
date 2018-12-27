@@ -27,7 +27,7 @@ properties:
     type: integer
     description: The width of the creative expressed as a ratio.
   api:
-    $ref: ./List3-APIFrameworks.yaml
+    $ref: ./List-APIFrameworks.yaml
     description: API required by the ad, if applicable. Refer to list 3.
   mimes:
     type: array

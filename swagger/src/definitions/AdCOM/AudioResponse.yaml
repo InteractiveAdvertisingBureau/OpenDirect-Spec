@@ -20,5 +20,5 @@ properties:
       $ref: ../OpenRTB/List5.14-CompanionTypes.yaml
     description: Array of Display Specification objects if companion ads are available.
   api:
-    $ref: ./List3-APIFrameworks.yaml
+    $ref: ./List-APIFrameworks.yaml
     description: API required by the ad, if applicable. Refer to list 3.

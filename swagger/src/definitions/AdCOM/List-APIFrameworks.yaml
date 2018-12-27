@@ -1,4 +1,4 @@
-description: List 3 - API Frameworks
+description: The following table is a list of API frameworks either supported by a placement or required by an ad.
 properties:
   Framework:
     description: API Frameworks
@@ -10,7 +10,7 @@ properties:
       - 4 => ORMMA
       - 5 => MRAID 2.0
       - 6 => MRAID 3.0
-      - 7 => OMSDK (Open Measurement SDK) JS API 1.0
+      - 7 => OMID 1.0
       - 500+ => Implementation-specific values
 required:
   - Framework
