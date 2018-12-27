@@ -1,0 +1,75 @@
+type: object
+description: This object provides additional detail about an ad specifically for display ads. There are multiple attributes for specifying creative details: banner for simple banner images native for native ads, adm for including general markup, and curl for referencing general markup via URL. In any given Display object, only one of these attributes should be used to avoid confusion. To the extent feasible, structured objects should be favored over general markup for quality and safety issues.
+properties:
+  mime:
+    description: Mime type of the ad (e.g., “image/jpeg”).
+    type: string
+  api:
+    description: API required by the ad if applicable. Refer to List  API Frameworks.
+    type: array
+    items:
+      - $ref: "#definitions/AdCOM.List-APIFrameworks"
+  ctype:
+    description: Subtype of display creative. Refer to List  Creative Subtypes - Display.
+    type: integer
+    oneOf:
+      - $ref: "#definitions/AdCOM.List-CreativeSubtypesDisplay"
+  w:
+    description: |
+      Absolute width of the creative in device independent pixels (DIPS), typically for non-native ads.
+
+      Note that mixing absolute and relative sizes is not recommended.
+    type: integer
+  h:
+    description: |
+      Absolute height of the creative in device independent pixels (DIPS), typically for non-native ads.
+
+      Note that mixing absolute and relative sizes is not recommended
+    type: integer
+  wratio:
+    description: |
+      Relative width of the creative when expressing size as a ratio, typically for non-native ads.
+
+      Note that mixing absolute and relative sizes is not recommended
+    type: integer
+  hratio:
+    description: |
+      Relative height of the creative when expressing size as a ratio, typically for non-native ads.
+
+      Note that mixing absolute and relative sizes is not recommended.
+    type: integer
+  priv:
+    description: URL of a page informing the user about a buyer's targeting activity.
+    type: string
+  adm:
+    description: |
+      General display markup (e.g., HTML, AMPHTML) if not using a structured alternative (e.g., banner, native).
+
+      Note that including both adm and curl is not recommended.
+    type: string
+  curl:
+    description: |
+      Optional means of retrieving display markup by reference; a URL that can return HTML, AMPHTML, or a collection native Asset object and their subordinates). If this ad is matched to a Placement specification, the Placement.curlx attribute indicates if this markup retrieval option is supported.
+      
+      Note that including both adm and curl is not recommended.
+    type: string
+  banner:
+    description: Structured banner image object, recommended for simple banner creatives. Refer to Object  Banner.
+    type: object
+    oneOf:
+      - $ref: "#definitions/AdCOM.Banner"
+  native:
+    description: Structured native object, recommended for native ads. Refer to Object  Native.
+    type: object
+    oneOf:
+      = $ref: "#definitions/AdCOM.Native"
+  event:
+    description: Array of events that the advertiser or buying platform wants to track. Refer toObject  Event.
+    type: array
+    items:
+      - $ref: "definitions/AdCOM.Event"
+  ext:
+    description: Optional vendor-specific extensions.
+    type: object
+    oneOf:
+      - $ref: "#definitions/ext"
