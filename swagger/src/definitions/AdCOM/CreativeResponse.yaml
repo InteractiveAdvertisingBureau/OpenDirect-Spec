@@ -18,4 +18,4 @@ properties:
     description: Set of attributes describing the creative. Refer to list 5.
     type: array
     items:
-      $ref: ./List5-CreativeAttributes.yaml
+      $ref: ./List-CreativeAttributes.yaml

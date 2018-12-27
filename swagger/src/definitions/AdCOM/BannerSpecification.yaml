@@ -25,7 +25,7 @@ properties:
     description: Blocked creative attributes.
     type: array
     items:
-      $ref: ./List5-CreativeAttributes.yaml
+      $ref: ./List-CreativeAttributes.yaml
   pos:
     type: integer
     description: Ad position on screen. Refer to List 5.4.

@@ -5,7 +5,7 @@ properties:
     description: Blocked creative attributes.
     type: array
     items:
-      $ref: ./List5-CreativeAttributes.yaml
+      $ref: ./List-CreativeAttributes.yaml
   video:
     $ref: "#/definitions/AdCOM.VideoSpec"
     description: Video creatives allowed in this impression
