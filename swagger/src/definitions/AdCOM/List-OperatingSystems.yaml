@@ -1,0 +1,38 @@
+description: The following table lists the options for device operating system.
+properties:
+  OS:
+    description: Operating Systems
+    type: integer
+    enum: 
+      - 0 =>	Other Not Listed
+      - 1 =>	3DS System Software
+      - 2 =>	Android
+      - 3 =>	Apple TV Software
+      - 4 =>	Asha
+      - 5 =>	Bada
+      - 6 =>	BlackBerry
+      - 7 =>	BREW
+      - 8 =>	ChromeOS
+      - 9 =>	Darwin
+      - 10 =>	FireOS
+      - 11 =>	FirefoxOS
+      - 12 =>	HelenOS
+      - 13 =>	iOS
+      - 14 =>	Linux
+      - 15 =>	MacOS
+      - 16 =>	MeeGo
+      - 17 =>	MorphOS
+      - 18 =>	NetBSD
+      - 19 =>	NucleusPLUS
+      - 20 =>	PS Vita System Software
+      - 21 =>	PS3 System Software
+      - 22 =>	PS4 Software
+      - 23 =>	PSP System Software
+      - 24 =>	Symbian
+      - 25 =>	Tizen
+      - 26 =>	WatchOS
+      - 27 =>	WebOS
+      - 28 =>	Windows
+      - 500+ =>	Vendor-specific codes.       
+required:
+  - OS
