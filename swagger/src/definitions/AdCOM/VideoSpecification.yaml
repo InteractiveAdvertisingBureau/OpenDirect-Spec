@@ -53,7 +53,7 @@ properties:
     type: array
     description: Playback methods that may be in use. If none are specified, any method may be used. Refer to List 5.10. Only one method is typically used in practice. As a result, this array may be converted to an integer in a future version of the specification. It is strongly advised to use only the first element of this array in preparation for this change. playbackend integer The event that causes playback to end. Refer to List 5.11.
     items:
-      $ref: ../OpenRTB/List5.10-PlaybackMethods.yaml
+      $ref: ../AdCOM/List-PlaybackMethods.yaml
   delivery:
     type: array
     description: Supported delivery methods (e.g., streaming, progressive). If none specified, assume all are supported. Refer to List 5.15.
