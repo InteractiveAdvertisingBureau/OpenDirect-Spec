@@ -1,0 +1,12 @@
+description: The following table lists the types of creative activation (i.e., click) behavior types.
+properties:
+  ClickType:
+    description: Click Type
+    type: integer
+    enum:
+      - 1 => Non-Clickable
+      - 2 => Clickable - Details Unknown
+      - 3 => Clickable - Embedded Browser/Webview
+      - 4 => Clickable - Native Browser
+required:
+  - ClickType
