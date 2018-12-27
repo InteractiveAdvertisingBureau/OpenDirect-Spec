@@ -58,7 +58,7 @@ properties:
     type: array
     description: Supported delivery methods (e.g., streaming, progressive). If none specified, assume all are supported. Refer to List 5.15.
     items:
-      $ref: ../OpenRTB/List5.15-ContentDeliveryMethods.yaml
+      $ref: ../AdCOM/List-DeliveryMethods.yaml
   pos:
     type: integer
     description: Ad position on screen. Refer to List 5.4.

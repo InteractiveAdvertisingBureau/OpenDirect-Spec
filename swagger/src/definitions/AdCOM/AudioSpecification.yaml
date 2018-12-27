@@ -25,7 +25,7 @@ properties:
     type: array
     description: Supported delivery methods (e.g., streaming, progressive). If none specified, assume all are supported. Refer to List 5.15.
     items:
-      $ref: ../OpenRTB/List5.15-ContentDeliveryMethods.yaml
+      $ref: ../AdCOM/List-DeliveryMethods.yaml
   companiontype:
     type: array
     description: Supported DAAST companion ad types. Refer to List 5.14. Recommended if companion ads are included via the companionad array.
