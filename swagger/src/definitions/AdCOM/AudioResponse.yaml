@@ -1,6 +1,6 @@
 properties:
   subtype:
-    $ref: ./List6-CreativeSubtypes.yaml
+    $ref: ./List-CreativeSubtypesAudioVideo.yaml
     description: The sub-type of video creative. Refer to list 6.
   adm:
     type: string

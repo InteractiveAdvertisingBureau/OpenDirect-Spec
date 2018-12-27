@@ -1,4 +1,4 @@
-description: List 6 - List of Creative Subtypes
+description: The following table lists the various subtypes of audio and video ad creatives.
 properties:
   Subtype:
     description: Creative Subtype
@@ -14,10 +14,7 @@ properties:
       - 8 => VAST 4.0 Wrapper
       - 9 => DAAST 1.0
       - 10 => DAAST 1.0 Wrapper
-      - 11 => HTML
-      - 12 => AMP HTML
-      - 13 => Native
-      - 14 => Dynamic creative
-      - 500+ => Implementation-specific values.
+      - 11 => VAST 4.1
+      - 12 => VAST 4.1 Wrapper
 required:
   - Subtype

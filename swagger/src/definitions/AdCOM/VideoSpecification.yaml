@@ -3,7 +3,7 @@ properties:
   subtype:
     type: array
     items:
-      $ref: ./List6-CreativeSubtypes.yaml
+      $ref: ./List-CreativeSubtypesAudioVideo.yaml
     description: The subtype(s) of permitted creatives, if applicable. Refer to list 6.
   mindur:
     type: integer
