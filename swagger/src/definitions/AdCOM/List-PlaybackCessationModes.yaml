@@ -1,0 +1,11 @@
+description: The following table lists the various modes for when playback terminates.
+properties:
+  Mode:
+    description: Playback Cessation Mode
+    type: integer
+    enum:
+      - 1 => On Video Completion or when Terminated by User
+      - 2 => On Leaving Viewport or when Terminated by User
+      - 3 => On Leaving Viewport Continues as a Floating/Slider Unit until Video Completion or when Terminated by User
+required:
+  - Mode
