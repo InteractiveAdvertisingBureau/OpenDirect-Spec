@@ -67,7 +67,7 @@ properties:
     type: array
     description: Supported VAST companion ad types. Refer to List 5.14. Recommended if companion Banner objects are included via the companionad array. If one of these banners will be rendered as an end-card, this can be specified using the vcm attribute with the particular banner (Section 3.2.6).
     items:
-      $ref: ../OpenRTB/List5.14-CompanionTypes.yaml
+      $ref: ../AdCOM/List-CompanionTypes.yaml
   apis:
     type: array
     items:

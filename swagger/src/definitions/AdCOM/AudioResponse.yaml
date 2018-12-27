@@ -17,7 +17,7 @@ properties:
   companionad:
     type: array
     items:
-      $ref: ../OpenRTB/List5.14-CompanionTypes.yaml
+      $ref: ../AdCOM/List-CompanionTypes.yaml
     description: Array of Display Specification objects if companion ads are available.
   api:
     $ref: ./List-APIFrameworks.yaml

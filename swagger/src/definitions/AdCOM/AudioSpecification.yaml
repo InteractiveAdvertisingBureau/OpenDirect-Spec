@@ -30,7 +30,7 @@ properties:
     type: array
     description: Supported DAAST companion ad types. Refer to List 5.14. Recommended if companion ads are included via the companionad array.
     items:
-      $ref: ../OpenRTB/List5.14-CompanionTypes.yaml
+      $ref: ../AdCOM/List-CompanionTypes.yaml
   maxseq:
     type: integer
     description: The maximum number of ads that can be played in an ad pod. feed integer Type of audio feed. Refer to List FIXME. stitched integer Indicates if the ad is stitched with audio content or delivered independently, where 0 = no, 1 = yes.
