@@ -1,0 +1,11 @@
+description: |
+  The following table indicates the options for media linearity, typically for video.
+properties:
+  Linearity:
+    description: Video Linearity
+    type: integer
+    enum:
+      - 1 => Linear (i.e., In-Stream such as Pre-Roll, Mid-Roll, Post-Roll)
+      - 2 => Non-Linear (i.e., Overlay)
+required:
+  - Linearity    
