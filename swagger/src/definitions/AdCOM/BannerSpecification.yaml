@@ -37,7 +37,7 @@ properties:
     type: array
     description: Directions in which the banner may expand. Refer to List 5.5.
     items:
-      $ref: ../OpenRTB/List5.5-ExpandableDirection.yaml
+      $ref: ../AdCOM/List-ExpandableDirection.yaml
   iframebuster:
     type: array
     description: Array of supported IFRAME busters. The meaning of strings in this field must be coordinated a priori between partners.
