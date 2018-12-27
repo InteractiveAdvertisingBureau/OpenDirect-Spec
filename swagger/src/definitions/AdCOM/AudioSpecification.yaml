@@ -14,7 +14,7 @@ properties:
   startdelay:
     type: integer
     description: Indicates the start delay in seconds for pre-roll, mid-roll, or post-roll ad placements. Refer to List 5.12. maxextended integer Maximum extended ad duration if extension is allowed. If blank or 0, extension is not allowed. If -1, extension is allowed, and there is no time limit imposed. If greater than 0, then the value represents the number of seconds of extended play supported beyond the maxduration value.
-    $ref: ../OpenRTB/List5.12-StartDelay.yaml
+    $ref: ../AdCOM/List-StartDelayModes.yaml
   minbitrate:
     type: integer
     description: Minimum bitrate in Kbps.
