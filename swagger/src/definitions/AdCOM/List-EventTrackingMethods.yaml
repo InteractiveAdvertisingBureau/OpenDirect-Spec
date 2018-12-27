@@ -1,0 +1,12 @@
+description: |
+  The following table lists the available methods of tracking of ad events. Vendor specific codes may include custom measurement companies (e.g., Moat, Doubleverify, IAS, etc.).
+properties:
+  TMethod:
+    description: Tracking Method
+    type: integer
+    enum:
+      - 1	=> Image-Pixel - URL provided will be inserted as a 1x1 pixel at the time of the event.
+      - 2	=> JavaScript -  URL provided will be inserted as a JavaScript tag at the time of the event.
+      - 500+ => Vendor-specific codes.
+required:
+  - TMethod
