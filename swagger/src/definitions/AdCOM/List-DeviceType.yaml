@@ -1,0 +1,16 @@
+description: |
+  The following table lists the types of devices. This table has values derived from the TAG Inventory Quality Guidelines (IQG).
+properties:
+  Device:
+    description: Device Type
+    type: integer
+    enum:
+      - 1 => Mobile/Tablet - General
+      - 2 => Personal Computer
+      - 3 => Connected TV
+      - 4 => Phone
+      - 5 => Tablet
+      - 6 => Connected Device
+      - 7 => Set Top Box
+required:
+  - Device
