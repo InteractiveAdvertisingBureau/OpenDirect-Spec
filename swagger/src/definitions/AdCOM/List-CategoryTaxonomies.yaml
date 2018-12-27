@@ -1,0 +1,11 @@
+description: This list identifies the taxonomy in effect when content categories are listed.
+  Taxonomy:
+    description: Category Taxonomies
+    type: integer
+    enum:
+    - 1 => IAB Content Category Taxonomy 1.0.
+    - 2 => IAB Content Category Taxonomy 2.0 www.iab.com/guidelines/taxonomy
+    - 3 => IAB Ad Product Taxonomy 1.0.
+    - 500+ => Vendor-specific codes.
+required:
+  - Taxonomy
