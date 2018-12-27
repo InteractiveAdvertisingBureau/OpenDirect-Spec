@@ -55,7 +55,7 @@ properties:
   context:
     type: integer
     description: Type of content (game, video, text, etc.). Refer to List 5.18.
-    $ref: ../OpenRTB/List5.18-ContentContext.yaml
+    $ref: ../AdCOM/List-ContentContext.yaml
   contentrating:
     type: string
     description: Content rating (e.g., MPAA).
