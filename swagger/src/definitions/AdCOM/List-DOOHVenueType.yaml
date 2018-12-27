@@ -1,4 +1,4 @@
-description: This	identifies	the	venue	of	the	console.
+description: This list presents the digital out-of-home venue types and is derived from DPAA Programmatic Standards.
 type: integer
 enum:
   - 1 =>  AIRBORNE
@@ -58,3 +58,4 @@ enum:
   - 55 => VETERINARIAN_OFFICES
   - 56 => WALLS_SPECTACULARS
   - 57 => OTHER
+  - 500+ => Vendor-specific codes
