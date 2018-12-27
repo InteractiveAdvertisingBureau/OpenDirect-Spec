@@ -65,7 +65,7 @@ properties:
   qagmediarating:
     type: integer
     description: Media rating per IQG guidelines. Refer to List 5.19.
-    $ref: ../OpenRTB/List5.19-IQGMediaRatings.yaml
+    $ref: ../AdCOM/List-MediaRatings.yaml
   keywords:
     type: string
     description: Comma separated list of keywords describing the content.

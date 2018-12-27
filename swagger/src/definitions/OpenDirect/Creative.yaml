@@ -32,7 +32,7 @@ properties:
     description: The URL of a webpage that the user is taken to if they click the ad. The URL may be specified if AdFormatType is set to Flash, FlashExpandable, or Image.
     type: string
   iqgmediarating:
-    $ref: ../OpenRTB/List5.19-IQGMediaRatings.yaml
+    $ref: ../AdCOM/List-MediaRatings.yaml
   creativeapprovals:
     description: Any array of pairs describing the approval status for each publisher.
     type: array

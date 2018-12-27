@@ -5,7 +5,7 @@ properties:
   qagmediarating:
     type: integer
     description: Creative media rating per IQG guidelines. Refer to List 5.19.
-    $ref: ../OpenRTB/List5.19-IQGMediaRatings.yaml
+    $ref: ../AdCOM/List-MediaRatings.yaml
   adm:
     type: string
     description: |
