@@ -70,7 +70,7 @@ properties:
   conntype:
     type: integer
     description: Network connection type. Refer to List 5.22.
-    $ref: ../OpenRTB/List5.22-ConnectionType.yaml
+    $ref: ../AdCOM/List-ConnectionType.yaml
   ifa:
     type: string
     description: ID sanctioned for advertiser use in the clear (i.e., not hashed).
