@@ -19,7 +19,7 @@ properties:
   ipservice:
     type: integer
     description: Service or provider used to determine geolocation from IP address if applicable (i.e., type = 2). Refer to List 5.23.
-    $ref: ../OpenRTB/List5.23-IPLocationServices.yaml
+    $ref: ../AdCOM/List-IPLocationServices.yaml
   country:
     $ref: "#/definitions/ISO-3166-1-a3"
     description: Country code using ISO-3166-1-alpha-3.
