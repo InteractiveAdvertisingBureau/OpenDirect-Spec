@@ -4,7 +4,6 @@ properties:
     description: Production Quality
     type: integer
     enum:
-      - 0 => Unknown
       - 1 => Professionally Produced
       - 2 => Prosumer
       - 3 => User Generated (UGC)

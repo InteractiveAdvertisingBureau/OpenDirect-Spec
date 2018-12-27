@@ -51,7 +51,7 @@ properties:
   prodq:
     type: integer
     description: Production quality. Refer to List 5.13.
-    $ref: ../OpenRTB/List5.13-ProductionQuality.yaml
+    $ref: ../AdCOM/List-ProductionQuality.yaml
   context:
     type: integer
     description: Type of content (game, video, text, etc.). Refer to List 5.18.
