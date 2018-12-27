@@ -6,6 +6,6 @@ properties:
     enum:
       - 1 => GPS/Location Services
       - 2 => IP Address
-      - 3 => User provided (e.g., registration data
+      - 3 => User provided (e.g., registration data)
 required:
   - Type
