@@ -1,0 +1,15 @@
+type: object
+description: This object refines a display placement to be specifically a native display placement. It serves as the root of a structure that includes the specifications for each of the assets that comprise the native placement.
+properties:
+  asset:
+    description: Array of objects that specify the set of native assets and their permitted formats. Refer to Object AssetFormat.
+    type: array
+    items:
+      - $ref: "#definitions/AdCOM.AssetFormat"
+  ext:
+    description: Optional vendor-specific extensions.
+    type: object
+    anyOf:
+      - $ref: "#definitions/ext"
+required:
+  - asset
