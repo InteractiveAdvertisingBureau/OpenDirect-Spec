@@ -1,0 +1,27 @@
+type: object
+description: This object defines the producer of the content in which ad will be displayed. This is particularly useful when the content is syndicated and may be distributed through different publishers and thus when the producer and publisher are not necessarily the same entity.
+properties:
+  id:
+    description: Vendor-specific unique producer identifier. Useful if content is syndicated and may be posted on a site using embed tags.
+    type: string
+  name:
+    description: Displayable name of the producer.
+    type: string
+  domain:
+    description: Highest level domain of the producer (e.g., “producer.com”).
+    type: string
+  cat:
+    description: Array of content categories that describe the producer using IDs from the taxonomy indicated in cattax.
+    type: array
+    items:
+      - type: string
+  cattax:
+    description: The taxonomy in use for the cat attribute. Refer to List Category Taxonomies.
+    type: integer
+    oneOf:
+      - $ref: "#definitions/AdCOM.List-CategoryTaxonomies"
+  ext:
+    description: Optional vendor-specific extensions.
+    type: object
+    anyOf:
+      - $ref: "#definitions/ext"

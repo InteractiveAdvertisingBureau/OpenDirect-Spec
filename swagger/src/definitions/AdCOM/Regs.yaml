@@ -1,0 +1,14 @@
+type: object
+description: This object contains any known legal, governmental, or industry regulations that are in effect.
+properties:
+  coppa:
+    description: Flag indicating if COPPA regulations apply, where 0 = no, 1 = yes. The Children's Online Privacy Protection Act (COPPA) was established by the U.S. Federal Trade Commission.
+    type: integer
+  gdpr:
+    description: Flag indicating if GDPR regulations apply, where 0 = no, 1 = yes. The General Data Protection Regulation (GDPR) is a regulation of the European Union.
+    type: integer
+  ext:
+    description: Optional vendor-specific extensions.
+    type: object
+    anyOf:
+      - $ref: "#definitions/ext"
