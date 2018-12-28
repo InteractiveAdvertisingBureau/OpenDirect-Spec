@@ -1,0 +1,67 @@
+type: object
+description: |
+  This object represents the properties of a placement and the characteristics of ads permitted to be rendering within them. Placements of all types begin with this object as their root. It contains one or more subtype objects (i.e., display, video, audio) that define the kinds of media permitted as well as media specific placement behaviors.
+
+  The other attributes in this object apply to all aspects and substructures of the placement (i.e., the same language, secure status, etc. apply to all media types and native assets as applicable).
+properties:
+  tagid:
+    description: Identifier for specific ad placement or ad tag; unique within a distribution channel.
+    type: string
+  ssai:
+    description: Indicates if server-side ad insertion (e.g., stitching an ad into an audio or video stream) is in use and the impact of this on asset and tracker retrieval, where 0 = status unknown, 1 = all client-side (i.e., not server-side), 2 = assets stitched server-side but tracking pixels fired client-side, 3 = all server-side.
+    type: Integer;
+    default: 0
+  sdk:
+    description: Name of ad mediation partner, SDK technology, or player responsible for rendering ad (typically video, audio, or mobile); used by some ad servers to customize ad code by partner.
+    type: string
+  sdkver:
+    description: Version of the SDK specified in the sdk attribute.
+    type: string
+  reward:
+    description: Indicates if this is a rewarded placement, where 0 = no, 1 = yes.
+    type: integer;
+    default: 0
+  wlang:
+    description: Whitelist of permitted languages of the creative using ISO-639-1-alpha-2. In practice, vendors using this object may elect an alternate standard (e.g., BCP-47) in which case this must be communicated a priori. Omission of this attribute indicates there are no restrictions.
+    type: array
+    items:
+      - $ref: "#definitions/ISO-639-1"
+  secure:
+    description: Flag to indicate if the creative is secure (i.e., uses HTTPS for all assets and markup), where 0 = no, 1 = yes. There is no default and thus if omitted, the secure state is unknown. However, as a practical matter, the safe assumption is to treat unknown as non-secure.
+    type: integer
+  admx:
+    description: Indicates if including markup is supported (i.e., the various adm attributes throughout the Placement structure), where 0 = no, 1 = yes.
+    type: integer
+  curlx:
+    description: Indicates if retrieving markup via URL reference is supported (i.e., the various curl attributes throughout the Placement structure), where 0 = no, 1 = yes.
+    type: integer
+  display:
+    description: |
+      Placement Subtype Object that indicates that this may be a display placement and provides additional detail related thereto. Refer to Object DisplayPlacement.
+      
+      * At least one placement subtype object is required.
+    type: object
+    oneOf:
+      - $ref: "#definitions/AdCOM.DisplayPlacement"
+  video:
+    description: |
+      Placement Subtype Object that indicates that this may be a video placement and provides additional detail related thereto. Refer to Object VideoPlacement.
+      
+      * At least one placement subtype object is required.
+    type: object
+    oneOf:
+      - $ref: "#definitions/AdCOM.VideoPlacement"
+  audio:
+    description: |
+      Placement Subtype Object that indicates that this may be an audio placement and provides additional detail related thereto. Refer to Object AudioPlacement.
+      
+      * At least one placement subtype object is required.
+    type: object; required *
+    oneOf:
+      - $ref: "#definitions/AdCOM.AudioPlacement"
+  ext:
+    description: Optional vendor-specific extensions.
+    type: object
+    anyOf:
+      - $ref: "#definitions/ext"
+required:
