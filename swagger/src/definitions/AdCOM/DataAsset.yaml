@@ -1,0 +1,21 @@
+type: object
+description: This object identifies the native asset as a data asset. A data asset is used for all miscellaneous elements such as brand name, ratings, stars, review count, downloads, price, counts, etc. It is purposefully generic to support native elements not currently contemplated by this specification.
+properties:
+  value:
+    description: A formatted string of data to be displayed (e.g., “5 stars”, “3.4 stars out of 5”, “$10”, etc.).
+    type: string
+  len:
+    description: The length of the value contents. This length should conform to recommendations provided in List  Native Data Asset Types
+    type: integer
+  type:
+    description: The type of data represented by this asset. Refer to List  Native Data Asset Types.
+    type: integer
+    oneOf:
+      - $ref: "#definitions/AdCOM.List-NativeDataAssetTypes"
+  ext:
+    description: Optional vendor-specific extensions.
+    type: object
+    anyOf:
+      - $ref: "#definitions/ext"
+required:
+  - value
