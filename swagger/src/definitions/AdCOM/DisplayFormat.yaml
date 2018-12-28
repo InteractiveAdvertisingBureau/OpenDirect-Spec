@@ -1,0 +1,25 @@
+type: object
+description: This object represents an allowed set of parameters for a banner display ad and often appears as an array when multiple sizes are permitted.
+properties:
+  w:
+    description: Absolute width of the creative in units specified by DisplayPlacement.unit. Note that mixing absolute and relative sizes is not recommended.
+    type: integer
+  h:
+    description: Absolute height of the creative in units specified by DisplayPlacement.unit. Note that mixing absolute and relative sizes is not recommended.
+    type: integer
+  wratio:
+    description: Relative width of the creative when expressing size as a ratio. Note that mixing absolute and relative sizes is not recommended.
+    type: integer
+  hratio:
+    description: Relative height of the creative when expressing size as a ratio. Note that mixing absolute and relative sizes is not recommended.
+    type: integer
+  expdir:
+    description: Directions in which the creative is permitted to expand. Refer to List Expandable Directions.
+    type: array
+    items:
+      - $ref: "#definitions/AdCOM.List-ExpandableDirection"
+  ext:
+    description: Optional vendor-specific extensions.
+    type: object
+    anyOf:
+      - $ref: "#definitions/ext"
