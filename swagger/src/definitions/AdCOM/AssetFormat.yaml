@@ -1,0 +1,49 @@
+type: object
+description:
+properties:
+  id:
+    description: Asset ID, unique within the scope of this placement specification.
+    type: integer
+  req:
+    description: Indicator of whether or not this asset is required, where 0 = no, 1 = yes.
+    type: integer
+    default: 0
+  title:
+    description: |
+      Asset Format Subtype Object that indicates this is specifying a title asset and provides additional detail as such. Refer to Object TitleAssetFormat.
+      
+      * Required if no other asset format subtype object is specified.t
+    type: object
+    oneOf:
+      - $ref: "#definitions/AdCOM.TitleAssetFormat"
+  img:
+    description: |
+      Asset Format Subtype Object that indicates this is specifying an image asset and provides additional detail as such. Refer to Object ImageAssetFormat.
+      
+      * Required if no other asset format subtype object is specified.
+    type: object
+    oneOf:
+      - $ref: "#definitions/AdCOM.ImageAssetFormat"
+  video:
+    description: |
+      Asset Format Subtype Object, which leverages the VideoPlacement object, that indicates this is specifying a video asset and provides additional detail as such. Refer to Object VideoPlacement.
+      
+      * Required if no other asset format subtype object is specified.
+    type: object
+    oneOf:
+      - $ref: "#definitions/AdCOM.VideoAssetFormat"
+  data:
+    description: |
+      Asset Format Subtype Object that indicates this is specifying a data asset and provides additional detail as such. Refer to Object DataAssetFormat.
+      
+      * Required if no other asset format subtype object is specified.
+    type: object
+    oneOf:
+      - $ref: "#definitions/AdCOM.DataAssetFormat"
+  ext:
+    description: Optional vendor-specific extensions.
+    type: object
+    anyOf:
+      - $ref: "#definitions/ext"
+required:
+  - id
