@@ -1,0 +1,24 @@
+type: object
+description: |
+  A distribution channel is an abstraction of the various types of entities or channels through which ads are distributed. Examples include websites, mobile apps, and digital out-of-home (DOOH) systems. This generalized class contains those attributes and relationships that are common to all distribution channels and as such, all of its attributes and relationships are inherited by each of its derived classes.
+
+  Note, As an abstract class, a DistributionChannel is never instantiated on its own. Only objects of its derived classes are actually realized.
+properties:
+  id:
+    description: Vendor-specific unique identifier of the distribution channel.
+    type: string
+  name:
+    description: Displayable name of the distribution channel.
+    type: string
+  pub:
+    description: Details about the publisher of the distribution channel. Refer to Object Publisher.
+    type: object
+    oneOf:
+      - $ref: "#definitions/AdCOM.Publsiher"
+  content:
+    description: Details about the content within the distribution channel. Refer to Object Content.
+    type: object
+    oneOf:
+      - $ref: "#definitions/AdCOM.Content"
+required:
+  - id

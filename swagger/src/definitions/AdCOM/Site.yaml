@@ -1,0 +1,58 @@
+type: object
+description: |
+  Derived from DistributionChannel
+
+  This object is used to define an ad supported website, in contrast to a non-browser application, for example. As a derived class, a Site object inherits all DistributionChannel attributes and adds those defined below.
+allOf:
+  - $ref: "#definitions/AdCOM.DistributionChannel"
+  - type: object
+    properties:
+      domain:
+        description: Domain of the site (e.g., “mysite.foo.com”).
+        type: string
+      cat:
+        description: Array of content categories describing the site using IDs from the taxonomy indicated in cattax.
+        type: array
+        items:
+          - type: string
+      sectcat:
+        description: Array of content categories describing the current section of the site using IDs from the taxonomy indicated in cattax.
+        type: array
+        items:
+          - type: string
+      pagecat:
+        description: Array of content categories describing the current page or view of the site using IDs from the taxonomy indicated in cattax.
+        type: array
+        items:
+          - type: string
+      cattax:
+        description: The taxonomy in use for the cat, sectcat and pagecat attributes. Refer to List Category Taxonomies.
+        type: integer
+        oneOf:
+          - $ref: "#definitions/AdCOM.List-CategoryTaxonomies"
+      privpolicy:
+        description: Indicates if the site has a privacy policy, where 0 = no, 1 = yes.
+        type: integer
+      keywords:
+        description: Comma separated list of keywords about the site.
+        type: string
+      page:
+        description: URL of the page within the site.
+        type: string
+      ref:
+        description: Referrer URL that caused navigation to the current page.
+        type: string
+      search:
+        description: Search string that caused navigation to the current page.
+        type: string
+      mobile:
+        description: Indicates if the site has been programmed to optimize layout when viewed on mobile devices, where 0 = no, 1 = yes.
+        type: integer
+      amp:
+        description: Indicates if the page is built with AMP HTML, where 0 = no, 1 = yes.
+        type: integer    
+      ext:
+        description: Optional vendor-specific extensions.
+        type: object
+        anyOf:
+          - $ref: "#definitions/ext"
