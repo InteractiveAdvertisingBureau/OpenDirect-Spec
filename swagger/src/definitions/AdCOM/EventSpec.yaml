@@ -1,0 +1,43 @@
+type: object
+description: This object specifies a type of ad tracking event and which methods of tracking are available for it. This object may appear as an array for a given placement indicating various types of available tracking events.
+properties:
+  type:
+    description: Type of supported ad tracking event. Refer to List Event Types.
+    type: integer
+    oneOf:
+      - $ref: "#definitions/AdCOM.List-EventType"
+  method:
+    description: Array of supported event tracking methods for this event type. Refer to List Event Tracking Methods.
+    type: array
+    items:
+      - $ref: "#definitions/AdCOM.List-EventTrackingMethods"
+  api:
+    description: Event tracking APIs available for use; only relevant for JavaScript method trackers. Refer to List API Frameworks.
+    type: array
+    items:
+      - $ref: "#definitions/AdCOM.List-APIFrameworks"
+  jstrk:
+    description: Array of domains, top two levels only (e.g., “tracker.com”), that constitute a restriction list of JavaScript trackers. The sense of the restrictions is determined by wjs.
+    type: array
+    items:
+      - type: string
+  wjs:
+    description: Sense of the jstrk restriction list, where 0 = block list, 1 = whitelist.
+    type: integer;
+    default: 1
+  pxtrk:
+    description: Array of domains, top two levels only (e.g., “tracker.com”), that constitute a restriction list of pixel image trackers. The sense of the restrictions is determined by wpx.
+    type: array
+    items:
+      - type: string
+  wpx:
+    description: Sense of the pxtrk restriction list, where 0 = block list, 1 = whitelist.
+    type: integer;
+    default: 1
+  ext:
+    description: Optional vendor-specific extensions.
+    type: object
+    anyOf:
+      - $ref: "#definitions/ext"
+required:
+  - type
