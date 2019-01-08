@@ -11,28 +11,8 @@ properties:
     description: Name used to identify this Creative
     type: string
     maxLength: 255
-  language:
-    description: Language used by this Creative
-    allOf:
-      - $ref: "#/definitions/ISO-639-1" 
-  creativeresp:
-    $ref: "#/definitions/AdCOM.CreativeResp"
-  creativeasset:
-    description: |
-      A string that contains the creative. The AdFormatType determines whether the string is a character string or a base64 string. Image and Flash creatives, must use base64 strings and all others (tags, text, and video) use character strings.
-      
-      If the creative is an image, it must be of one of the following mime types.
-      - GIF
-      - JPEG
-      - PNG
-      
-      The publisher’s documentation should indicate any size constraints. If the asset exceeds the constraint, the publisher must return error code, CreativeTooLarge.
-    type: string
-  clickurl:
-    description: The URL of a webpage that the user is taken to if they click the ad. The URL may be specified if AdFormatType is set to Flash, FlashExpandable, or Image.
-    type: string
-  iqgmediarating:
-    $ref: ../AdCOM/List-MediaRatings.yaml
+  ad:
+    $ref: "#/definitions/AdCOM.Ad"
   creativeapprovals:
     description: Any array of pairs describing the approval status for each publisher.
     type: array
@@ -53,4 +33,4 @@ properties:
     $ref: "#/definitions/ext"
 required:
     - accountid
-    - creativeresp
+    - ad
