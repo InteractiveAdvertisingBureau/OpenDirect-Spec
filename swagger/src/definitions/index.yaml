@@ -204,7 +204,7 @@ List-NativeDataAssetTypes:
   $ref: ./AdCOM/List-NativeDataAssetTypes.yaml
 
 List-NativeImageAssetTypes:
-$ref: ./AdCOM/List-NativeImageAssetTypes.yaml
+  $ref: ./AdCOM/List-NativeImageAssetTypes.yaml
 
 List-OperatingSystems:
   $ref: ./AdCOM/List-OperatingSystems.yaml

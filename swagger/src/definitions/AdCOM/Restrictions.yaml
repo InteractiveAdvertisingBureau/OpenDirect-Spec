@@ -11,7 +11,7 @@ properties:
     type: integer
     default: 2
     oneOf:
-      - $ref: "#definitions/AdCOM.List-CategoryTaxonomy"
+      - $ref: "#/definitions/AdCOM.List-CategoryTaxonomy"
   badv:
     description: Block list of advertisers by their domains (e.g., “ford.com”).
     type: array
@@ -26,9 +26,9 @@ properties:
     description: Block list of creative attributes. Refer to List Creative Attributes.
     type: array
     items:
-      - $ref: "#definitions/AdCOM.CreativeAttributes"
+      - $ref: "#/definitions/AdCOM.CreativeAttributes"
   ext:
     description: Optional vendor-specific extensions.
     type: object
     anyOf:
-      - $ref: "#definitions/ext"
+      - $ref: "#/definitions/ext"

@@ -5,7 +5,7 @@ properties:
     description: Placement position on screen. Refer to List Placement Positions.
     type: integer
     oneOf:
-      -$ref: "#definitions/AdCOM.List-PlacementPosition"
+      -$ref: "#/definitions/AdCOM.List-PlacementPosition"
   instl:
     description: Indicates if this is an interstitial placement, where 0 = no, 1 = yes.
     type: integer
@@ -23,7 +23,7 @@ properties:
     type: integer
     default: 1
     oneOf:
-      - $ref: "#definitions/AdCOM.List-ClickTypes"
+      - $ref: "#/definitions/AdCOM.List-ClickTypes"
   ampren:
     description: AMPHTML rendering treatment for AMP ads in this placement, where 1 = early loading, 2 = standard loading.
     type: integer
@@ -31,12 +31,12 @@ properties:
     description: The display placement type. Refer to List Display Placement Types.
     type: integer
     oneOf:
-      - $ref: "#definitions/AdCOM.List-DisplayPlacementType"
+      - $ref: "#/definitions/AdCOM.List-DisplayPlacementType"
   context:
     description: The context of the placement. Refer to List Display Context Types.
     type: integer
     oneOf:
-      - $ref: "#definitions/AdCOM.List-DisplayContextType"
+      - $ref: "#/definitions/AdCOM.List-DisplayContextType"
   mime:
     description: Array of supported mime types (e.g., “image/jpeg”, “image/gif”). If omitted, all types are assumed.
     type: array
@@ -46,7 +46,7 @@ properties:
     description: List of supported APIs. If an API is not explicitly listed, it is assumed to be unsupported. Refer to List API Frameworks.
     type: array
     items:
-      - $ref: "#definitions/AdCOM.List-APIFrameworks"
+      - $ref: "#/definitions/AdCOM.List-APIFrameworks"
   ctype:
     description: Creative subtypes permitted. Refer to List Creative Subtypes - Display.
     type: array
@@ -63,7 +63,7 @@ properties:
     type: integer
     default: 1
     oneOf:
-      - $ref: "#definitions/AdCOM.List-SizeUnits"
+      - $ref: "#/definitions/AdCOM.List-SizeUnits"
   priv:
     description: Indicator of whether or not the placement supports a buyer-specific privacy notice URL, where 0 = no, 1 = yes.
     type: integer
@@ -72,19 +72,19 @@ properties:
     description: Array of objects that govern the attributes (e.g., sizes) of a banner display placement. Refer to Object DisplayFormat.
     type: array
     items:
-      - $ref: "#definitions/AdCOM.DisplayFormat"
+      - $ref: "#/definitions/AdCOM.DisplayFormat"
   nativefmt:
     description: This object specified the required and permitted assets and attributes of a native display placement. Refer to Object NativeFormat.
     type: object
     oneOf:
-      - $ref: "#definitions/AdCOM.NativeFormat"
+      - $ref: "#/definitions/AdCOM.NativeFormat"
   event:
     description: Array of supported ad tracking events. Refer to Object EventSpec.
     type: array
     items:
-      - $ref: "#definitions/AdCOM.EventSpec"
+      - $ref: "#/definitions/AdCOM.EventSpec"
   ext:
     description: Optional vendor-specific extensions.
     type: object
     anyOf:
-      - $ref: "#definitions/ext"
+      - $ref: "#/definitions/ext"

@@ -8,7 +8,7 @@ properties:
     description: The general type of device. Refer to List Device Types.
     type: integer
     oneOf:
-      - $ref: "#definitions/AdCOM.List-DeviceTypes"
+      - $ref: "#/definitions/AdCOM.List-DeviceTypes"
   ua:
     description: Browser user agent string.
     type: string
@@ -31,7 +31,7 @@ properties:
     description: Device operating system. Refer to List Operating Systems.
     type: integer
     oneOf:
-      - $ref "#definitions.AdCOM.List-OperatingSystems"
+      - $ref "#/definitions.AdCOM.List-OperatingSystems"
   osv:
     description: Device operating system version (e.g., “3.1.2”).
     type: string
@@ -57,7 +57,7 @@ properties:
     description: Browser language using ISO-639-1-alpha-2.
     type: string
     oneOf:
-      - $ref: "#definitions/ISO-639-1"
+      - $ref: "#/definitions/ISO-639-1"
   ip:
     description: IPv4 address closest to device.
     type: string
@@ -83,7 +83,7 @@ properties:
     description: Network connection type. Refer to List Connection Types.
     type: integer
     oneOf:
-      - $ref: "#definitions/AdCOM.List-ConnectionType"
+      - $ref: "#/definitions/AdCOM.List-ConnectionType"
   geofetch:
     description: Indicates if the geolocation API will be available to JavaScript code running in display ad, where 0 = no, 1 = yes.
     type: integer
@@ -91,9 +91,9 @@ properties:
     description: Location of the device (i.e., typically the user's current location). Refer to Object Geo.
     type: object
     oneOf:
-      - $ref: "#definitions/AdCOM.Geo"
+      - $ref: "#/definitions/AdCOM.Geo"
   ext:
     description: Optional vendor-specific extensions.
     type: object
     anyOf:
-      - $ref: "#definitions/ext"
+      - $ref: "#/definitions/ext"

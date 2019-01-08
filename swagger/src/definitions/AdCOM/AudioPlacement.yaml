@@ -5,7 +5,7 @@ properties:
     description: Indicates the start delay in seconds for pre-roll, mid-roll, or post-roll placements. For additional generic values, refer to List Start Delay Modes.
     type: integer
     oneOf:
-      - $ref: "#definitions/AdCOM.List-StartDelayModes"
+      - $ref: "#/definitions/AdCOM.List-StartDelayModes"
   skip:
     description: Indicates if the placement imposes ad skippability, where 0 = no, 1 = yes.
     type: integer
@@ -21,22 +21,22 @@ properties:
     description: Playback method in use for this placement. Refer to List Playback Methods.
     type: integer
     oneOf:
-      - $ref: "#definitions/List-PlaybackMethods"  
+      - $ref: "#/definitions/List-PlaybackMethods"  
   playend:
     description: The event that causes playback to end for this placement. Refer to List Playback Cessation Modes.
     type: integer
     oneOf:
-      - $ref: "#definitions/AdCOM.List-PlaybackCessationModes"
+      - $ref: "#/definitions/AdCOM.List-PlaybackCessationModes"
   feed:
     description: Type of audio feed of this placement. Refer to List Feed Types.
     type: integer
     oneOf:
-      - $ref: "#definitions/AdCOM.List-FeedType"
+      - $ref: "#/definitions/AdCOM.List-FeedType"
   nvol:
     description: Volume normalization mode of this placement. Refer to List Volume Normalization Modes.
     type: integer
     oneOf:
-      - $ref: "#definitions/AdCOM.List-VolumeNormalizationModes"
+      - $ref: "#/definitions/AdCOM.List-VolumeNormalizationModes"
   mime:
     description: Array of supported mime types (e.g., “audio/mp4”). If omitted, all types are assumed.
     type: array
@@ -46,12 +46,12 @@ properties:
     description: List of supported APIs for this placement. If an API is not explicitly listed, it is assumed to be unsupported. Refer to List API Frameworks.
     type: array
     items:
-      - $ref: "#definitions/AdCOM.List-APIFrameworks"    
+      - $ref: "#/definitions/AdCOM.List-APIFrameworks"    
   ctype:
     description: Creative subtypes permitted for this placement. Refer to List Creative Subtypes - Audio/Video.
     type: array
     items:
-      - $ref: "#definitions/AdCOM.List-CreativeSubtypesAudioVideo"
+      - $ref: "#/definitions/AdCOM.List-CreativeSubtypesAudioVideo"
   mindur:
     description: Minimum creative duration in seconds.
     type: integer
@@ -71,7 +71,7 @@ properties:
     description: Array of supported creative delivery methods. If omitted, all can be assumed. Refer to List Delivery Methods.
     type: array
     items:
-      - $ref: "#definitions/AdCOM.List-DeliveryMethods"
+      - $ref: "#/definitions/AdCOM.List-DeliveryMethods"
   maxseq:
     description: The maximum number of ads that can be played in an ad pod.
     type: integer
@@ -79,16 +79,16 @@ properties:
     description: Array of objects indicating that companion ads are available and providing the specifications thereof. Refer to Object Companion.
     type: array
     items:
-      - $ref: "#definitions/AdCOM.Companion"
+      - $ref: "#/definitions/AdCOM.Companion"
   comptype:
     description: Supported companion ad types; recommended if companion ads are specified in comp. Refer to List Companion Types.
     type: array
     items:
-      - $ref: "#definitions/AdCOM.List-CompanionTypes"
+      - $ref: "#/definitions/AdCOM.List-CompanionTypes"
   ext:
     description: Optional vendor-specific extensions.
     type: object
     anyOf:
-      - $ref: "#definitions/ext"
+      - $ref: "#/definitions/ext"
 required:
   - mime

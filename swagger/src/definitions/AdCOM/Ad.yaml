@@ -26,23 +26,23 @@ properties:
     description: The taxonomy in use for the cat attribute. Refer to List Category Taxonomies.
     default: 2
     oneOf:
-      - $ref "#definitions/AdCOM.List-CategoryTaxonomies"
+      - $ref "#/definitions/AdCOM.List-CategoryTaxonomies"
   lang:
   	description: Language of the creative using ISO-639-1-alpha-2. In practice, vendors using this object may elect an alternate standard (e.g., BCP-47) in which case this must be communicated a priori. The non-standard code “xx” may also be used if the creative has no linguistic content (e.g., a banner with just a company logo).
     oneOf:
-      - $ref "#definitions/ISO-639-1"
+      - $ref "#/definitions/ISO-639-1"
   attr:
     description: Set of attributes describing the creative. Refer to List Creative Attributes.
     type: array
     items:
-      - $ref: "#definitions/AdCOM.List-CreativeAttributes"
+      - $ref: "#/definitions/AdCOM.List-CreativeAttributes"
   secure:
     description: Flag to indicate if the creative is secure (i.e., uses HTTPS for all assets and markup), where 0 = no, 1 = yes. There is no default and thus if omitted, the secure state is unknown. However, as a practical matter, the safe assumption is to treat unknown as non-secure.
     type: integer
   mrating:
     description: Media rating per IQG guidelines. Refer to List Media Ratings.
     oneOf:
-      - $ref: "#definitions/AdCOM.List-MediaRatings"
+      - $ref: "#/definitions/AdCOM.List-MediaRatings"
   init:
     description: Timestamp of the original instantiation of this ad (i.e., this object or any of its children) in Unix format (i.e., milliseconds since the epoch).
     type: integer
@@ -54,30 +54,30 @@ properties:
       
       * Required if no other media subtype object is specified.
     oneOf:  
-      - $ref: "#definitions/AdCOM.Display"
+      - $ref: "#/definitions/AdCOM.Display"
   video:
     description: |
       Media Subtype Object that indicates this is a video ad and provides additional detail as such. Refer to Object Video.
       
       * Required if no other media subtype object is specified.
     oneOf:
-      - $ref: "#definitions/AdCOM.Video"
+      - $ref: "#/definitions/AdCOM.Video"
   audio:
     description: |
       Media Subtype Object that indicates this is an audio ad and provides additional detail as such. Refer to Object Audio.
       
       * Required if no other media subtype object is specified.
     oneOf:
-      - $ref: "#definitions/AdCOM.Audio"
+      - $ref: "#/definitions/AdCOM.Audio"
   audit:    
     description: An object depicting the audit status of the ad; typically part of a quality/safety review process. Refer to Object Audit.
     type: object
     oneOf:
-      - $ref: "#definitions/AdCOM.Audit"
+      - $ref: "#/definitions/AdCOM.Audit"
   ext:
     description: Optional vendor-specific extensions.
     type: object
     anyOf:
-      - $ref: "#definitions/ext"
+      - $ref: "#/definitions/ext"
 required:
   - id

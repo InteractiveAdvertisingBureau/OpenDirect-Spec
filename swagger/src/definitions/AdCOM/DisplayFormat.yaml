@@ -17,9 +17,9 @@ properties:
     description: Directions in which the creative is permitted to expand. Refer to List Expandable Directions.
     type: array
     items:
-      - $ref: "#definitions/AdCOM.List-ExpandableDirection"
+      - $ref: "#/definitions/AdCOM.List-ExpandableDirection"
   ext:
     description: Optional vendor-specific extensions.
     type: object
     anyOf:
-      - $ref: "#definitions/ext"
+      - $ref: "#/definitions/ext"

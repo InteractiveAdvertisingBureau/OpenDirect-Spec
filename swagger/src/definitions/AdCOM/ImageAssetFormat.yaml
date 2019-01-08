@@ -5,7 +5,7 @@ properties:
     description: The type of image asset supported. Refer to List Native Image Asset Types.
     type: integer
     oneOf:
-      - $ref: "#definitions/AdCOM.List-NativeImageAssetTypes"
+      - $ref: "#/definitions/AdCOM.List-NativeImageAssetTypes"
   mime:
     description: Array of supported mime types (e.g., “image/jpeg”, “image/gif”). If omitted, all types are assumed.
     type: array
@@ -45,5 +45,5 @@ properties:
     description: Optional vendor-specific extensions.
     type: object
     anyOf:
-      - $ref: "#definitions/ext"
+      - $ref: "#/definitions/ext"
 required:

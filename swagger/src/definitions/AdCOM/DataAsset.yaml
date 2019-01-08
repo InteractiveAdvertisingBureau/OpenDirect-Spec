@@ -11,11 +11,11 @@ properties:
     description: The type of data represented by this asset. Refer to List  Native Data Asset Types.
     type: integer
     oneOf:
-      - $ref: "#definitions/AdCOM.List-NativeDataAssetTypes"
+      - $ref: "#/definitions/AdCOM.List-NativeDataAssetTypes"
   ext:
     description: Optional vendor-specific extensions.
     type: object
     anyOf:
-      - $ref: "#definitions/ext"
+      - $ref: "#/definitions/ext"
 required:
   - value

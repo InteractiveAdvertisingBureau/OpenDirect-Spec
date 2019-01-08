@@ -8,11 +8,11 @@ properties:
     description: Destination link if the image is activated (e.g., clicked); not applicable in some contexts (e.g., DOOH) and its inclusion does not guarantee it will be supported. Refer to Object LinkAsset.
     type: object
     oneOf:
-      - $ref: "#definitions/AdCOM.LinkAsset"
+      - $ref: "#/definitions/AdCOM.LinkAsset"
   ext:
     description: Optional vendor-specific extensions.
     type: object
     oneOf:
-      - $ref: "#definitions/ext"
+      - $ref: "#/definitions/ext"
 required:
   - img

@@ -14,11 +14,11 @@ properties:
     description: Details about the publisher of the distribution channel. Refer to Object Publisher.
     type: object
     oneOf:
-      - $ref: "#definitions/AdCOM.Publsiher"
+      - $ref: "#/definitions/AdCOM.Publsiher"
   content:
     description: Details about the content within the distribution channel. Refer to Object Content.
     type: object
     oneOf:
-      - $ref: "#definitions/AdCOM.Content"
+      - $ref: "#/definitions/AdCOM.Content"
 required:
   - id

@@ -15,7 +15,7 @@ properties:
       * Required if no other asset format subtype object is specified.t
     type: object
     oneOf:
-      - $ref: "#definitions/AdCOM.TitleAssetFormat"
+      - $ref: "#/definitions/AdCOM.TitleAssetFormat"
   img:
     description: |
       Asset Format Subtype Object that indicates this is specifying an image asset and provides additional detail as such. Refer to Object ImageAssetFormat.
@@ -23,7 +23,7 @@ properties:
       * Required if no other asset format subtype object is specified.
     type: object
     oneOf:
-      - $ref: "#definitions/AdCOM.ImageAssetFormat"
+      - $ref: "#/definitions/AdCOM.ImageAssetFormat"
   video:
     description: |
       Asset Format Subtype Object, which leverages the VideoPlacement object, that indicates this is specifying a video asset and provides additional detail as such. Refer to Object VideoPlacement.
@@ -31,7 +31,7 @@ properties:
       * Required if no other asset format subtype object is specified.
     type: object
     oneOf:
-      - $ref: "#definitions/AdCOM.VideoAssetFormat"
+      - $ref: "#/definitions/AdCOM.VideoAssetFormat"
   data:
     description: |
       Asset Format Subtype Object that indicates this is specifying a data asset and provides additional detail as such. Refer to Object DataAssetFormat.
@@ -39,11 +39,11 @@ properties:
       * Required if no other asset format subtype object is specified.
     type: object
     oneOf:
-      - $ref: "#definitions/AdCOM.DataAssetFormat"
+      - $ref: "#/definitions/AdCOM.DataAssetFormat"
   ext:
     description: Optional vendor-specific extensions.
     type: object
     anyOf:
-      - $ref: "#definitions/ext"
+      - $ref: "#/definitions/ext"
 required:
   - id

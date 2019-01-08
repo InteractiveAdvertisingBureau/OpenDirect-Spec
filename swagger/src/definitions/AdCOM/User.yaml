@@ -23,14 +23,14 @@ properties:
     description: Location of the user's home base (i.e., not necessarily their current location). Refer to Object Geo.
     type: object
     oneOf:
-      - $ref: "#definitions/AdCOM.Geo"
+      - $ref: "#/definitions/AdCOM.Geo"
   data:
     description: Additional user data. Each Data object represents a different data source. Refer to Object Data.
     type: array
     items:
-      - $ref: "#definitions/AdCOM.Data"
+      - $ref: "#/definitions/AdCOM.Data"
   ext:
     description: Optional vendor-specific extensions.
     type: object
     anyOf:
-      - $ref: "#definitions/ext"
+      - $ref: "#/definitions/ext"

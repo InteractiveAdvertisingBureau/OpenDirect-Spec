@@ -50,17 +50,17 @@ properties:
     description: The taxonomy in use for the cat attribute. Refer to List Category Taxonomies.
     type: integer
     oneOf:
-      - $ref: "#definitions/AdCOM.List-CategoryTaxonomies"
+      - $ref: "#/definitions/AdCOM.List-CategoryTaxonomies"
   prodq:
     description: Production quality. Refer to List Production Qualities.
     type: integer
     oneOf:
-      - $ref: "#definitions/AdCOM.List-ProductionQuality"
+      - $ref: "#/definitions/AdCOM.List-ProductionQuality"
   context:
     description: Type of content (game, video, text, etc.). Refer to List Content Contexts.
     type: integer
     oneOf:
-      - $ref: "#definitions/AdCOM.List-ContentContext"
+      - $ref: "#/definitions/AdCOM.List-ContentContext"
   rating:
     description: Content rating (e.g., MPAA).
     type: string
@@ -71,7 +71,7 @@ properties:
     description: Media rating per IQG guidelines. Refer to List Media Ratings.
     type: integer
     oneOf:
-      - $ref: "#definitions/AdCOM.List-MediaRatings"
+      - $ref: "#/definitions/AdCOM.List-MediaRatings"
   keywords:
     description: Comma separated list of keywords describing the content.
     type: string
@@ -88,7 +88,7 @@ properties:
     description: Content language using ISO-639-1-alpha-2.
     type: string
     oneOf:
-      - $ref: "#definitions/ISO-639-1"
+      - $ref: "#/definitions/ISO-639-1"
   embed:
     description: Indicator of whether or not the content is embedded off-site from the the site or app described in those objects (e.g., an embedded video player), where 0 = no, 1 = yes.
     type: integer
@@ -96,15 +96,15 @@ properties:
     description: Details about the content producer. Refer to Object Producer.
     type: object
     oneOf:
-      - $ref: "#definitions/AdCOM.Producer"
+      - $ref: "#/definitions/AdCOM.Producer"
   data:
     description: Additional user data. Each Data object represents a different data source. Refer to Object Data.
     type: array
     items:
-      - $ref: "#definitions/AdCOM.Data"
+      - $ref: "#/definitions/AdCOM.Data"
   ext:
     description: Optional vendor-specific extensions.
     type: object
     anyOf:
-      - $ref: "#definitions/ext"
+      - $ref: "#/definitions/ext"
 required:

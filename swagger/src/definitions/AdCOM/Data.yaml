@@ -11,9 +11,9 @@ properties:
     description: Array of Segment objects that contain the actual data values. Refer to Object Segment.
     type: array
     items:
-      - $ref: "#definitions/AdCOM.Segment"
+      - $ref: "#/definitions/AdCOM.Segment"
   ext:
     description: Optional vendor-specific extensions.
     type: object
     anyOf:
-      - $ref: "#definitions/ext"
+      - $ref: "#/definitions/ext"

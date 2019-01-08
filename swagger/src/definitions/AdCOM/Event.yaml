@@ -5,17 +5,17 @@ properties:
     description: Type of event to track. Refer to List Event Types.
     type: integer
     oneOf:
-      - $ref: "#definitions/AdCOM.List-EventType"
+      - $ref: "#/definitions/AdCOM.List-EventType"
   method:
     description: Method of tracking requested. Refer to List Event Tracking Methods.
     type: integer
     oneOf:
-      - $ref: "#definitions/AdCOM.List-EventTrackingMethods"
+      - $ref: "#/definitions/AdCOM.List-EventTrackingMethods"
   api:
     description: The APIs being used by the tracker; only relevant when the tracking method is JavaScript. Refer to List API Frameworks.
     type: array
     items:
-      - $ref: "#definitions/AdCOM.List-APIFrameworks"
+      - $ref: "#/definitions/AdCOM.List-APIFrameworks"
   url:
     description: |
       The URL of the tracking pixel or JavaScript tag, respectively.
@@ -34,7 +34,7 @@ properties:
     description: Optional vendor-specific extensions.
     type: object
     anyOf:
-      - $ref: "#definitions/ext"
+      - $ref: "#/definitions/ext"
 required:
   - type
   - method

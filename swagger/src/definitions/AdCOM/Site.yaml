@@ -4,7 +4,7 @@ description: |
 
   This object is used to define an ad supported website, in contrast to a non-browser application, for example. As a derived class, a Site object inherits all DistributionChannel attributes and adds those defined below.
 allOf:
-  - $ref: "#definitions/AdCOM.DistributionChannel"
+  - $ref: "#/definitions/AdCOM.DistributionChannel"
   - type: object
     properties:
       domain:
@@ -29,7 +29,7 @@ allOf:
         description: The taxonomy in use for the cat, sectcat and pagecat attributes. Refer to List Category Taxonomies.
         type: integer
         oneOf:
-          - $ref: "#definitions/AdCOM.List-CategoryTaxonomies"
+          - $ref: "#/definitions/AdCOM.List-CategoryTaxonomies"
       privpolicy:
         description: Indicates if the site has a privacy policy, where 0 = no, 1 = yes.
         type: integer
@@ -55,4 +55,4 @@ allOf:
         description: Optional vendor-specific extensions.
         type: object
         anyOf:
-          - $ref: "#definitions/ext"
+          - $ref: "#/definitions/ext"

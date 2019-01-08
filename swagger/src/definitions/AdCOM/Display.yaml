@@ -8,12 +8,12 @@ properties:
     description: API required by the ad if applicable. Refer to List  API Frameworks.
     type: array
     items:
-      - $ref: "#definitions/AdCOM.List-APIFrameworks"
+      - $ref: "#/definitions/AdCOM.List-APIFrameworks"
   ctype:
     description: Subtype of display creative. Refer to List  Creative Subtypes - Display.
     type: integer
     oneOf:
-      - $ref: "#definitions/AdCOM.List-CreativeSubtypesDisplay"
+      - $ref: "#/definitions/AdCOM.List-CreativeSubtypesDisplay"
   w:
     description: |
       Absolute width of the creative in device independent pixels (DIPS), typically for non-native ads.
@@ -57,12 +57,12 @@ properties:
     description: Structured banner image object, recommended for simple banner creatives. Refer to Object  Banner.
     type: object
     oneOf:
-      - $ref: "#definitions/AdCOM.Banner"
+      - $ref: "#/definitions/AdCOM.Banner"
   native:
     description: Structured native object, recommended for native ads. Refer to Object  Native.
     type: object
     oneOf:
-      = $ref: "#definitions/AdCOM.Native"
+      = $ref: "#/definitions/AdCOM.Native"
   event:
     description: Array of events that the advertiser or buying platform wants to track. Refer toObject  Event.
     type: array
@@ -72,4 +72,4 @@ properties:
     description: Optional vendor-specific extensions.
     type: object
     oneOf:
-      - $ref: "#definitions/ext"
+      - $ref: "#/definitions/ext"

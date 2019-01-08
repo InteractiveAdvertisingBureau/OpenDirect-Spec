@@ -25,7 +25,7 @@ properties:
     description: Whitelist of permitted languages of the creative using ISO-639-1-alpha-2. In practice, vendors using this object may elect an alternate standard (e.g., BCP-47) in which case this must be communicated a priori. Omission of this attribute indicates there are no restrictions.
     type: array
     items:
-      - $ref: "#definitions/ISO-639-1"
+      - $ref: "#/definitions/ISO-639-1"
   secure:
     description: Flag to indicate if the creative is secure (i.e., uses HTTPS for all assets and markup), where 0 = no, 1 = yes. There is no default and thus if omitted, the secure state is unknown. However, as a practical matter, the safe assumption is to treat unknown as non-secure.
     type: integer
@@ -42,7 +42,7 @@ properties:
       * At least one placement subtype object is required.
     type: object
     oneOf:
-      - $ref: "#definitions/AdCOM.DisplayPlacement"
+      - $ref: "#/definitions/AdCOM.DisplayPlacement"
   video:
     description: |
       Placement Subtype Object that indicates that this may be a video placement and provides additional detail related thereto. Refer to Object VideoPlacement.
@@ -50,7 +50,7 @@ properties:
       * At least one placement subtype object is required.
     type: object
     oneOf:
-      - $ref: "#definitions/AdCOM.VideoPlacement"
+      - $ref: "#/definitions/AdCOM.VideoPlacement"
   audio:
     description: |
       Placement Subtype Object that indicates that this may be an audio placement and provides additional detail related thereto. Refer to Object AudioPlacement.
@@ -58,10 +58,10 @@ properties:
       * At least one placement subtype object is required.
     type: object; required *
     oneOf:
-      - $ref: "#definitions/AdCOM.AudioPlacement"
+      - $ref: "#/definitions/AdCOM.AudioPlacement"
   ext:
     description: Optional vendor-specific extensions.
     type: object
     anyOf:
-      - $ref: "#definitions/ext"
+      - $ref: "#/definitions/ext"
 required:

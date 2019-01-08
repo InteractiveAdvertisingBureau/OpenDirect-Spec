@@ -9,13 +9,13 @@ properties:
   api:
     description: API required by the ad if applicable. Refer to List API Frameworks.
     type: array
-    Items:
-      - $ref: "#definitions/AdCOM.List-APIFrameworks"
+    items:
+      - $ref: "#/definitions/AdCOM.List-APIFrameworks"
   ctype:
     description: Subtype of audio creative. Refer to List Creative Subtypes - Audio/Video.
     type: integer
     oneOf:
-      - $ref: "#deinitions/AdCOM.List-CreativeSybtypesAudioVideo"
+      - $ref: "#/definitions/AdCOM.List-CreativeSybtypesAudioVideo"
   dur:
     description: Duration of the audio creative in seconds.
     type: integer
@@ -35,4 +35,4 @@ properties:
     description: Optional vendor-specific extensions.
     type: object
     anyOf:
-      - $ref: "#definitions/ext"
+      - $ref: "#/definitions/ext"

@@ -15,7 +15,7 @@ properties:
       * Required if no other asset subtype object is specified.
     type: object
     oneOf:
-      - $ref: "#definitions/AdCOM.TitleAsset"
+      - $ref: "#/definitions/AdCOM.TitleAsset"
   image:
     description: |
       Asset Subtype Object that indicates this is an image asset and provides additional detail as such. Refer to Object ImageAsset.
@@ -23,7 +23,7 @@ properties:
       * Required if no other asset subtype object is specified.
     type: object
     oneOf:
-      - $ref: "#definitions/AdCOM.ImageAsset"
+      - $ref: "#/definitions/AdCOM.ImageAsset"
   video:
     description: |
       Asset Subtype Object that indicates this is a video asset and provides additional detail as such. Refer to Object VideoAsset.
@@ -31,7 +31,7 @@ properties:
       * Required if no other asset subtype object is specified.
     type: object
     oneOf:
-      - $ref: "#definitions/AdCOM.VideoAsset"
+      - $ref: "#/definitions/AdCOM.VideoAsset"
   data:
     description: |
       Asset Subtype Object that indicates this is a data asset and provides additional detail as such. Refer to Object DataAsset.
@@ -39,7 +39,7 @@ properties:
       * Required if no other asset subtype object is specified.
     type: object
     oneOf:
-      - $ref: "#definitions/AdCOM.DataAsset"
+      - $ref: "#/definitions/AdCOM.DataAsset"
   link:
     description: |
       Asset Subtype Object that indicates this is a link asset and provides additional detail as such. Refer to Object LinkAsset.
@@ -47,9 +47,9 @@ properties:
       * Required if no other asset subtype object is specified.
     type: object
     oneOf:
-      - $ref: "#definitions/AdCOM.LinkAsset"
+      - $ref: "#/definitions/AdCOM.LinkAsset"
   ext:
     description: Optional vendor-specific extensions.
     type: object
     anyOf:
-      - $ref: "#definitions/ext"
+      - $ref: "#/definitions/ext"

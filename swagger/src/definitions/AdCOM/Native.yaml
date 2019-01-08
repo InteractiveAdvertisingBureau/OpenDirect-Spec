@@ -5,14 +5,14 @@ properties:
     description: Default destination link for the native ad overall; used if an asset is activated (e.g., clicked) that doesn't specify it's own destination link. Refer to Object  LinkAsset.
     type: object
     oneOf:
-      - $ref: "#definitions/AdCOM.LinkAsset"
+      - $ref: "#/definitions/AdCOM.LinkAsset"
   asset:
     description: Array of assets that comprise the native ad. Refer to Object  Asset.
     type: array
     items:
-      - $ref: "#definitions/AdCOM.Asset"
+      - $ref: "#/definitions/AdCOM.Asset"
   ext:
     description: Optional vendor-specific extensions.
     type: object
     oneOf:
-      - $ref: "#definitions/ext"
+      - $ref: "#/definitions/ext"

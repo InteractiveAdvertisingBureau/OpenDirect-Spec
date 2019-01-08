@@ -14,11 +14,11 @@ properties:
     description: The type of image represented by this asset. Refer to List Native Image Asset Types.
     type: integer
     oneOf:
-      - $ref: "#definitions/AdCOM.NativeImageAssetType"
+      - $ref: "#/definitions/AdCOM.NativeImageAssetType"
   ext:
     description: Optional vendor-specific extensions.
     type: object
     anyOf:
-      - $ref: "#definitions/ext"
+      - $ref: "#/definitions/ext"
 required:
   - url

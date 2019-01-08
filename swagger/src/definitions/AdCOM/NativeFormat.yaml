@@ -5,11 +5,11 @@ properties:
     description: Array of objects that specify the set of native assets and their permitted formats. Refer to Object AssetFormat.
     type: array
     items:
-      - $ref: "#definitions/AdCOM.AssetFormat"
+      - $ref: "#/definitions/AdCOM.AssetFormat"
   ext:
     description: Optional vendor-specific extensions.
     type: object
     anyOf:
-      - $ref: "#definitions/ext"
+      - $ref: "#/definitions/ext"
 required:
   - asset

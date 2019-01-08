@@ -4,14 +4,14 @@ description: |
 
   This object is used to define an ad supported digital out-of-home (DOOH) experience such as a public kiosk or digital billboard. As a derived class, a Dooh object inherits all DistributionChannel attributes and adds those defined below.
 allOf:
-  - $ref: "#definitions/AdCOM.DistributionChannel"
+  - $ref: "#/definitions/AdCOM.DistributionChannel"
   - type: object
     properties:
       venue:
         description: The type of out-of-home venue. Refer to List DOOH Venue TypesList DOOH Venue Types.
         type: integer
         oneOf:
-          - $ref: "#definitions/AdCOM.List-DOOHVenueType"
+          - $ref: "#/definitions/AdCOM.List-DOOHVenueType"
       fixed:
         description: Indicates whether the DOOH placement is in a fixed location (e.g., kiosk, billboard, elevator) or is movable (e.g., taxi), where 1 = fixed, 2 = movable.
         type: integer
@@ -25,4 +25,4 @@ allOf:
         description: Optional vendor-specific extensions.
         type: object
         anyOf:
-          - $ref: "#definitions/ext"
+          - $ref: "#/definitions/ext"

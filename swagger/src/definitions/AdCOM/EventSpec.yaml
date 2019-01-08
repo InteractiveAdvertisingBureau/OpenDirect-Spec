@@ -5,17 +5,17 @@ properties:
     description: Type of supported ad tracking event. Refer to List Event Types.
     type: integer
     oneOf:
-      - $ref: "#definitions/AdCOM.List-EventType"
+      - $ref: "#/definitions/AdCOM.List-EventType"
   method:
     description: Array of supported event tracking methods for this event type. Refer to List Event Tracking Methods.
     type: array
     items:
-      - $ref: "#definitions/AdCOM.List-EventTrackingMethods"
+      - $ref: "#/definitions/AdCOM.List-EventTrackingMethods"
   api:
     description: Event tracking APIs available for use; only relevant for JavaScript method trackers. Refer to List API Frameworks.
     type: array
     items:
-      - $ref: "#definitions/AdCOM.List-APIFrameworks"
+      - $ref: "#/definitions/AdCOM.List-APIFrameworks"
   jstrk:
     description: Array of domains, top two levels only (e.g., “tracker.com”), that constitute a restriction list of JavaScript trackers. The sense of the restrictions is determined by wjs.
     type: array
@@ -38,6 +38,6 @@ properties:
     description: Optional vendor-specific extensions.
     type: object
     anyOf:
-      - $ref: "#definitions/ext"
+      - $ref: "#/definitions/ext"
 required:
   - type

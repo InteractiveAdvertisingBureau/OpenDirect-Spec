@@ -19,9 +19,9 @@ properties:
     description: The taxonomy in use for the cat attribute. Refer to List Category Taxonomies.
     type: integer
     oneOf:
-      - $ref: "#definitions/AdCOM.List-CategoryTaxonomies"
+      - $ref: "#/definitions/AdCOM.List-CategoryTaxonomies"
   ext:
     description: Optional vendor-specific extensions.
     type: object
     anyOf:
-      - $ref: "#definitions/ext"
+      - $ref: "#/definitions/ext"
