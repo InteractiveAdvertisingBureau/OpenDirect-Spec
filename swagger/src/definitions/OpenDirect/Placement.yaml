@@ -8,13 +8,13 @@ properties:
     description: The Id of the Ad unit this placement is for
     allOf:
       - $ref: "#/definitions/id"
-  creativespec:
+  spec:
     description: |
       The technical specifications for this line.
 
       If empty, the technical specifications for the Ad Unit are used
     allOf:
-      - $ref: "#/definitions/AdCOM.CreativeSpec"
+      - $ref: "#/definitions/AdCOM.Placement"
 required:
   - lineid
   - adunitid
