@@ -71,7 +71,10 @@ properties:
   ratetype:
     $ref: ./List-RateTypes.yaml
   adunit:
-    $ref: "#/definitions/OpenDirect.AdUnit"
+    description: Details of the Ad Units comprising this Product
+    type: array
+    items:
+      - $ref: "#/definitions/OpenDirect.AdUnit"
   alladunits:
     description: |
       Describes whether all child Ad Units are severed together as a group or just one of the Ad Units is served
@@ -89,14 +92,8 @@ properties:
   url:
     description: A URL to the specification that describes the creative requirements.
     type: string
-  regs:
-    $ref: "#/definitions/OpenRTB.Regs"
-  device:
-    $ref: "#/definitions/AdCOM.Device"
-  geo:
-    $ref: "#/definitions/AdCOM.Geo"
-  data:
-    $ref: "#/definitions/AdCOM.Data"
+  context:
+    $ref: "#/definitions/AdCOM.Context"
   source:
     $ref: "#/definitions/OpenRTB.Source"
   pmp:
