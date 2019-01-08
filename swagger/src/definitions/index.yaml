@@ -62,56 +62,89 @@ errors:
 
 # External References
 # AdCOM
-AdCOM.AdSpec:
-  $ref: ./AdCOM/AdSpecification.yaml
-
-AdCOM.AdResp:
-  $ref: ./AdCOM/AdResponse.yaml
-
-AdCOM.AMPSpec:
-  $ref: ./AdCOM/AMPSpecification.yaml
+AdCOM.Ad:
+  $ref: ./AdCOM/Ad.yaml
 
 AdCOM.App:
   $ref: ./AdCOM/App.yaml
 
-AdCOM.AudioSpec:
-  $ref: ./AdCOM/AudioSpecification.yaml
+AdCOM.Asset:
+  $ref: ./AdCOM/Asset.yaml
 
-AdCOM.AudioResp:
-  $ref: ./AdCOM/AudioResponse.yaml
+AdCOM.AssetFormat:
+  $ref: ./AdCOM/AssetFormat.yaml
 
-AdCOM.BannerSpec:
-  $ref: ./AdCOM/BannerSpecification.yaml
+AdCOM.Audio:
+  $ref: ./AdCOM/Audio.yaml
+
+AdCOM.AudioPlacement:
+  $ref: ./AdCOM/AudioPlacement.yaml
+
+AdCOM.Audit:
+  $ref: ./AdCOM/Audit.yaml
+
+AdCOM.Banner:
+  $ref: ./AdCOM/Banner.yaml
+
+AdCOM.Companion:
+  $ref: ./AdCOM/Companion.yaml
 
 AdCOM.Content:
   $ref: ./AdCOM/Content.yaml
 
-AdCOM.CreativeSpec:
-  $ref: ./AdCOM/CreativeSpecification.yaml
-
-AdCOM.CreativeResp:
-  $ref: ./AdCOM/CreativeResponse.yaml
-
 AdCOM.Data:
   $ref: ./AdCOM/Data.yaml
 
-AdCOM.DCSpec:
-  $ref: ./AdCOM/DCSpecification.yaml
+AdCOM.DataAsset:
+  $ref: ./AdCOM/DataAsset.yaml
+
+AdCOM.DataAssetFormat:
+  $ref: ./AdCOM/DataAssetFormat.yaml
 
 AdCOM.Device:
   $ref: ./AdCOM/Device.yaml
 
-AdCOM.DisplaySpec:
-  $ref: ./AdCOM/DisplaySpecification.yaml
+AdCOM.Display:
+  $ref: ./AdCOM/Display.yaml
 
-AdCOM.DisplayResp:
-  $ref: ./AdCOM/DisplayResponse.yaml
+AdCOM.DisplayFormat:
+  $ref: ./AdCOM/DisplayFormat.yaml
+
+AdCOM.DisplayPlacement:
+  $ref: ./AdCOM/DisplayPlacement.yaml
+
+AdCOM.DistributionChannel:
+  $ref: ./AdCOM/DistributionChannel.yaml
+
+AdCOM.Dooh:
+  $ref: ./AdCOM/Dooh.yaml
+
+AdCOM.Event:
+  $ref: ./AdCOM/Event.yaml
+
+AdCOM.EventSpec:
+  $ref: ./AdCOM/EventSpec.yaml
 
 AdCOM.Geo:
   $ref: ./AdCOM/Geo.yaml
 
-AdCOM.NativeSpec:
-  $ref: ./AdCOM/NativeSpecification.yaml
+AdCOM.ImageAsset:
+  $ref: ./AdCOM/ImageAsset.yaml
+
+AdCOM.ImageAssetFormat:
+  $ref: ./AdCOM/ImageAssetFormat.yaml
+
+AdCOM.LinkAsset:
+  $ref: ./AdCOM/LinkAsset.yaml
+
+AdCOM.Native:
+  $ref: ./AdCOM/Native.yaml
+
+AdCOM.NativeFormat:
+  $ref: ./AdCOM/NativeFormat.yaml
+
+AdCOM.Placement:
+  $ref: ./AdCOM/Placement.yaml
 
 AdCOM.Producer:
   $ref: ./AdCOM/Producer.yaml
@@ -119,20 +152,87 @@ AdCOM.Producer:
 AdCOM.Publisher:
   $ref: ./AdCOM/Publisher.yaml
 
+AdCOM.Regs:
+  $ref: ./AdCOM/Regs.yaml
+
+AdCOM.Restrictions:
+  $ref: ./AdCOM/Restrictions.yaml
+
 AdCOM.Segment:
   $ref: ./AdCOM/Segment.yaml
 
 AdCOM.Site:
   $ref: ./AdCOM/Site.yaml
 
+AdCOM.TitleAsset:
+  $ref: ./AdCOM/TitleAsset.yaml
+
+AdCOM.TitleAssetFormat:
+  $ref: ./AdCOM/TitleAssetFormat.yaml
+
 AdCOM.User:
   $ref: ./AdCOM/User.yaml
 
-AdCOM.VideoSpec:
-  $ref: ./AdCOM/VideoSpecification.yaml
+AdCOM.Video:
+  $ref: ./AdCOM/Video.yaml
 
-AdCOM.VideoResp:
-  $ref: ./AdCOM/VideoResponse.yaml
+AdCOM.VideoAsset:
+  $ref: ./AdCOM/VideoAsset.yaml
+
+AdCOM.VideoPlacement:
+  $ref: ./AdCOM/VideoPlacement.yaml
+
+List-ExpandableDirection:
+  $ref: ./AdCOM/List-ExpandableDirection.yaml
+
+List-FeedType:
+  $ref: ./AdCOM/List-FeedType.yaml
+
+List-IPLocationServices:
+  $ref: ./AdCOM/List-IPLocationServices.yaml
+
+List-LinearityMode:
+  $ref: ./AdCOM/List-LinearityMode.yaml
+
+List-LocationType:
+  $ref: ./AdCOM/List-LocationType.yaml
+
+List-MediaRatings:
+  $ref: ./AdCOM/List-MediaRatings.yaml
+
+List-NativeDataAssetTypes:
+  $ref: ./AdCOM/List-NativeDataAssetTypes.yaml
+
+List-NativeImageAssetTypes:
+$ref: ./AdCOM/List-NativeImageAssetTypes.yaml
+
+List-OperatingSystems:
+  $ref: ./AdCOM/List-OperatingSystems.yaml
+
+List-PlacementPosition:
+  $ref: ./AdCOM/List-PlacementPosition.yaml
+
+List-PlacementSubtypesVideo:
+  $ref: ./AdCOM/List-PlacementSubtypesVideo.yaml
+
+List-PlaybackCessationModes:
+  $ref: ./AdCOM/List-PlaybackCessationModes.yaml
+
+List-PlaybackMethods:
+  $ref: ./AdCOM/List-PlaybackMethods.yaml
+
+List-ProductionQuality:
+  $ref: ./AdCOM/List-ProductionQuality.yaml
+
+List-SizeUnits:
+  $ref: ./AdCOM/List-SizeUnits.yaml
+
+List-StartDelayModes:
+  $ref: ./AdCOM/List-StartDelayModes.yaml
+
+List-VolumeNormalizationModes:
+  $ref: ./AdCOM/List-VolumeNormalizationModes.yaml
+
 
 # OpenRTB
 OpenRTB.Deal:
@@ -140,9 +240,6 @@ OpenRTB.Deal:
 
 OpenRTB.PMP:
   $ref: ./OpenRTB/PMP.yaml
-
-OpenRTB.Regs:
-  $ref: ./OpenRTB/Regs.yaml
 
 OpenRTB.Source:
   $ref: ./OpenRTB/Source.yaml
