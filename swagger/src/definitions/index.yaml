@@ -92,6 +92,9 @@ AdCOM.Companion:
 AdCOM.Content:
   $ref: ./AdCOM/Content.yaml
 
+AdCOM.Context:
+  $ref: ./AdCOM/Context.yaml
+
 AdCOM.Data:
   $ref: ./AdCOM/Data.yaml
 
