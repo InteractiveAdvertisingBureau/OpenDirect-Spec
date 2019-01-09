@@ -182,6 +182,57 @@ AdCOM.VideoAsset:
 AdCOM.VideoPlacement:
   $ref: ./AdCOM/VideoPlacement.yaml
 
+List-APIFrameworks:
+  $ref: ./AdCOM/List-APIFrameworks.yaml
+
+List-AuditStatusCodes:
+  $ref: ./AdCOM/List-AuditStatusCodes.yaml
+
+List-CategoryTaxonomies:
+  $ref: ./AdCOM/List-CategoryTaxonomies.yaml
+
+List-ClickTypes:
+  $ref: ./AdCOM/List-ClickTypes.yaml
+
+List-CompanionTypes:
+  $ref: ./AdCOM/List-CompanionTypes.yaml
+
+List-ConnectionType:
+  $ref: ./AdCOM/List-ConnectionType.yaml
+
+List-ContentContext:
+  $ref: ./AdCOM/List-ContentContext.yaml
+
+List-CreativeAttributes:
+  $ref: ./AdCOM/List-CreativeAttributes.yaml
+
+List-CreativeSubtypesAudioVideo:
+  $ref: ./AdCOM/List-CreativeSubtypesAudioVideo.yaml
+
+List-CreativeSubtypesDisplay:
+  $ref: ./AdCOM/List-CreativeSubtypesDisplay.yaml
+
+List-DOOHVenueType:
+  $ref: ./AdCOM/List-DOOHVenueType.yaml
+
+List-DeliveryMethods:
+  $ref: ./AdCOM/List-DeliveryMethods.yaml
+
+List-DeviceType:
+  $ref: ./AdCOM/List-DeviceType.yaml
+
+List-DisplayContextType:
+  $ref: ./AdCOM/List-DisplayContextType.yaml
+
+List-DisplayPlacementType:
+  $ref: ./AdCOM/List-DisplayPlacementType.yaml
+
+List-EventTrackingMethods:
+  $ref: ./AdCOM/List-EventTrackingMethods.yaml
+
+List-EventType:
+  $ref: ./AdCOM/List-EventType.yaml
+
 List-ExpandableDirection:
   $ref: ./AdCOM/List-ExpandableDirection.yaml
 
