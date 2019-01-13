@@ -1,0 +1,20 @@
+description: |
+  The Order resource specifies the plan’s start and end dates, estimated budget, currency, and preferred billing method for all line items in the order.
+  
+  To specify the individual line item details of the order, use the LINE resource.
+properties:
+  reportdate:
+    description: The data and time of the report. The date and time is reported in the order’s time zone.
+    type: string
+  impressions:
+    description: The number of impressions served to date.<p />The value must be zero if no impressions have been served.
+    type: integer
+  clicks:
+    description: The number of clicks to date. The value must be zero if no clicks have occurred.
+    type: integer
+  ctr:
+    description: The click through rate to date. The formula to calculate CTR is (clicks / impressions) * 100
+    type: number
+  spend:
+    description: The amount spent to date.
+    type: number

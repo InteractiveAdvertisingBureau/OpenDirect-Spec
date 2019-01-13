@@ -37,6 +37,9 @@ OpenDirect.Placement:
 OpenDirect.Product:
   $ref: ./OpenDirect/Product.yaml
 
+OpenDirect.Stats:
+  $ref: ./OpenDirect/Stats.yaml
+
 # Common Definitions
 id:
   $ref: ./Common/id.yaml
@@ -91,9 +94,6 @@ AdCOM.Companion:
 
 AdCOM.Content:
   $ref: ./AdCOM/Content.yaml
-
-AdCOM.Context:
-  $ref: ./AdCOM/Context.yaml
 
 AdCOM.Data:
   $ref: ./AdCOM/Data.yaml
