@@ -1,7 +1,5 @@
 description: |
-  The Order resource specifies the plan’s start and end dates, estimated budget, currency, and preferred billing method for all line items in the order.
-  
-  To specify the individual line item details of the order, use the LINE resource.
+  The Stats resource contains reporting data about a Line.
 properties:
   reportdate:
     description: The data and time of the report. The date and time is reported in the order’s time zone.
