@@ -1,0 +1,38 @@
+type: object
+description: This object provides additional detail about an ad specifically for video ads.
+properties:
+  mime:
+    description: Mime type(s) of the ad creative(s) (e.g., “video/mp4”).
+    type: array
+    items:
+      type: string
+  api:
+    description: API required by the ad if applicable. Refer to List API Frameworks.
+    type: array
+    items:
+      - $ref: "#/definitions.AdCOM.List-APIFrameworks"
+  ctype:
+    description: Subtype of video creative. Refer to List Creative Subtypes - Audio/Video.
+    type: integer
+    oneOf:
+      - $ref: "#/definitions/AdCOM.List-CreativeSubtypesAudioVideo"
+  dur:
+    description: Duration of the video creative in seconds.
+    type: integer
+  adm:
+    description: | 
+      Video markup (e.g., VAST).
+
+      Note that including both adm and curl is not recommended.
+    type: string
+  curl:
+    description: |
+      Optional means of retrieving markup by reference; a URL that returns video markup (e.g., VAST). If this ad is matched to a Placement specification, the Placement.curlx attribute indicates if this markup retrieval option is supported.
+      
+      Note that including both adm and curl is not recommended.
+    type: string
+  ext:
+    description: Optional vendor-specific extensions.
+    type: object
+    anyOf:
+      - $ref: "#/definitions/ext"

@@ -1,28 +1,36 @@
-description: User object copied over from OpenRTB 2.5
+type: object
+description: This object contains information known or derived about the human user of the device (i.e., the audience for advertising). The user ID is a vendor-specific artifact and may be subject to rotation or other privacy policies. However, this user ID must be stable long enough to serve reasonably as the basis for frequency capping and retargeting.
 properties:
   id:
+    description: Vendor-specific ID for the user. At least one of id or buyeruid is strongly recommended.
     type: string
-    description: Supply partner-specific ID for the user. At least one of id or buyeruid is recommended.
   buyeruid:
+    description: Buyer-specific ID for the user as mapped by an exchange for the buyer. At least one of id or buyeruid is strongly recommended.
     type: string
-    description: Demand partner-specific ID for the user as mapped by the exchange for the buyer. At least one of buyeruid or id is recommended.
   yob:
-    type: integer
     description: Year of birth as a 4-digit integer.
+    type: integer
   gender:
+    description: Gender, where “M” = male, “F” = female, “O” = known to be other (i.e., omitted is unknown).
     type: string
-    description: Gender, where “M” = male, “F” = female, “O” = known to be  other (i.e., omitted is unknown).
   keywords:
-    type: string
     description: Comma separated list of keywords, interests, or intent.
-  customdata:
     type: string
-    description: Optional feature to pass bidder data that was set in the exchange’s cookie. The string must be in base85 cookie safe characters and be in any format. Proper JSON encoding must be used to include “escaped” quotation marks.
+  consent:
+    description: GDPR consent string if applicable, complying with the comply with the IAB standard Consent String Format in the Transparency and Consent Frameworktechnical specifications.
+    type: string
   geo:
-    $ref: "#/definitions/AdCOM.Geo"
-    description: Location of the user’s home base defined by a Geo object (Section 3.2.19). This is not necessarily their current location.
+    description: Location of the user's home base (i.e., not necessarily their current location). Refer to Object Geo.
+    type: object
+    oneOf:
+      - $ref: "#/definitions/AdCOM.Geo"
   data:
+    description: Additional user data. Each Data object represents a different data source. Refer to Object Data.
     type: array
-    description: Additional user data. Each Data object (Section 3.2.21) represents a different data source.
     items:
-      $ref: "#/definitions/AdCOM.Data"
+      - $ref: "#/definitions/AdCOM.Data"
+  ext:
+    description: Optional vendor-specific extensions.
+    type: object
+    anyOf:
+      - $ref: "#/definitions/ext"

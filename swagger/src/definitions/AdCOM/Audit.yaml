@@ -1,0 +1,31 @@
+type: object
+description: This objects represents the outcome of some form of review of the ad. This is typical, for example, when scanning for malware or otherwise performing ad quality reviews.
+properties:
+  status:
+    description: The audit status of the ad. Refer to List Audit Status Codes.
+    type: integer
+    oneOf:
+      - $ref: "#/definitions/AdCOM.List-AuditStatusCodes"
+  feedback:
+    description: One or more human-readable explanations as to reasons for rejection or any changes to fields for ad quality reasons (e.g., adomain, cat, attr, etc.).
+    type: array
+    items:
+      type: string
+  init:
+    description: Timestamp of the original instantiation of this object in Unix format (i.e., milliseconds since the epoch).
+    type: integer
+  lastmod:
+    description: Timestamp of most recent modification to this object in Unix format (i.e., milliseconds since the epoch).
+    type: integer
+  corr:
+    description: Correction object wherein the auditor can specify changes to attributes of the Ad object or its children they believe to be proper. For example, if the original Ad indicated a category of “IAB3”, but the auditor deems the correct category to be “IAB13”, then corr could include a sparse Ad object including just the cat array indicating “IAB13”.
+    type: object
+    oneOf:
+      - $ref: "#/definitions/AdCOM.Ad"
+  ext:
+    description: Optional vendor-specific extensions.
+    type: object
+    anyOf:
+      - $ref: "#/definitions/ext"
+required:
+  - status

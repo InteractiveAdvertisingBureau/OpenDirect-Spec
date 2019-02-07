@@ -1,0 +1,38 @@
+type: object
+description: This object provides additional detail about an ad specifically for audio ads.
+properties:
+  mime:
+    description: Mime type(s) of the ad creative(s) (e.g., “audio/mp4”).
+    type: array
+    items:
+      type: string
+  api:
+    description: API required by the ad if applicable. Refer to List API Frameworks.
+    type: array
+    items:
+      - $ref: "#/definitions/AdCOM.List-APIFrameworks"
+  ctype:
+    description: Subtype of audio creative. Refer to List Creative Subtypes - Audio/Video.
+    type: integer
+    oneOf:
+      - $ref: "#/definitions/AdCOM.List-CreativeSybtypesAudioVideo"
+  dur:
+    description: Duration of the audio creative in seconds.
+    type: integer
+  adm:
+    description: |
+      Audio markup (e.g., DAAST).
+      
+      Note that including both adm and curl is not recommended
+    type: string
+  curl:
+    description: |
+      Optional means of retrieving markup by reference; a URL that returns audio markup (e.g., DAAST). If this ad is matched to a Placement specification, the Placement.curlx attribute indicates if this markup retrieval option is supported.
+      
+      Note that including both adm and curl is not recommended
+    type: string
+  ext:
+    description: Optional vendor-specific extensions.
+    type: object
+    anyOf:
+      - $ref: "#/definitions/ext"

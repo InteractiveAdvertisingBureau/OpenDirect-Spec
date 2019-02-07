@@ -1,0 +1,21 @@
+type: object
+description: This object identifies the native asset as a link asset and is used to define navigation for call-to-action or other activations (i.e., clicks). A link asset can be independent or associated with the overall native ad (i.e., a default for all assets).
+properties:
+  url:
+    description: Landing URL of the clickable link.
+    type: string
+  urlfb:
+    description: Fallback URL for deep-link to be used if the URL specified in url is not supported by the device.
+    type: string
+  trkr:
+    description: List of third-party tracker URLs to be fired on click.
+    type: array
+    items:
+      type: string
+  ext:
+    description: Optional vendor-specific extensions.
+    type: object
+    anyOf:
+      - $ref: "#/definitions/ext"
+required:
+  - url

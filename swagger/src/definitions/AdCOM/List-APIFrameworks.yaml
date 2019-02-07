@@ -1,0 +1,16 @@
+description: The following table is a list of API frameworks either supported by a placement or required by an ad.
+properties:
+  Framework:
+    description: API Frameworks
+    type: integer
+    enum:
+      - 1 => VPAID 1.0
+      - 2 => VPAID 2.0
+      - 3 => MRAID 1.0
+      - 4 => ORMMA
+      - 5 => MRAID 2.0
+      - 6 => MRAID 3.0
+      - 7 => OMID 1.0
+      - 500+ => Implementation-specific values
+required:
+  - Framework

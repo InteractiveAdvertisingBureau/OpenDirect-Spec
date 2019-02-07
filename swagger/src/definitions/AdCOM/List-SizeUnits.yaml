@@ -1,0 +1,11 @@
+description: The following table lists the units of height and width used by creatives, assets, and placement specifications where noted.
+properties:
+  Size:
+    description: Size Units
+    type: integer
+    enum:
+      - 1 => Device Independent Pixels (DIPS)
+      - 2 => Inches
+      - 3 => Centimeters
+required:
+  - Size

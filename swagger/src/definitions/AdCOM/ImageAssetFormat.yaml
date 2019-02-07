@@ -1,0 +1,49 @@
+type: object
+description: This object is used to provide native asset format specifications for an image element. Image elements are typically used for the actual creative image and icons.
+properties:
+  type:
+    description: The type of image asset supported. Refer to List Native Image Asset Types.
+    type: integer
+    oneOf:
+      - $ref: "#/definitions/AdCOM.List-NativeImageAssetTypes"
+  mime:
+    description: Array of supported mime types (e.g., “image/jpeg”, “image/gif”). If omitted, all types are assumed.
+    type: array
+    items:
+      - type: string
+  w:
+    description: |
+      Absolute width of the image asset in device independent pixels (DIPS).
+
+      Note that mixing absolute and relative sizes is not recommended.
+    type: integer
+  h:
+    description: |
+      Absolute height of the image asset in device independent pixels (DIPS).
+
+      Note that mixing absolute and relative sizes is not recommended.
+    type: integer
+  wmin:
+    description: The minimum requested absolute width of the image in device independent pixels (DIPS). This option should be used for any scaling of images by the client.
+    type: integer
+  hmin:
+    description: The minimum requested absolute height of the image in device independent pixels (DIPS). This option should be used for any scaling of images by the client.
+    type: integer
+  wratio:
+    description: |
+      Relative width of the image asset when expressing size as a ratio.
+      
+      Note that mixing absolute and relative sizes is not recommended.
+    type: integer
+  hratio:
+    description: |
+      Relative height of the image asset when expressing size as a ratio.
+      
+      Note that mixing absolute and relative sizes is not recommended.
+    type: integer
+  ext:
+    description: Optional vendor-specific extensions.
+    type: object
+    anyOf:
+      - $ref: "#/definitions/ext"
+required:

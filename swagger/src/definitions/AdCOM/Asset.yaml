@@ -1,0 +1,55 @@
+type: object
+description: This object is the container for each asset comprising a native ad. Each asset is of a specific type and to reflect this, one and only one of the subtype objects (i.e., title, img, video, data) must be present; all others should be omitted.
+properties:
+  id:
+    description: The value of AssetFormat.id if this ad references a specific native placement defined by a Placement object and its structure.
+    type: integer
+  req:
+    description: Indicates if the asset is required to be displayed, where 0 = no, 1 = yes.
+    type: integer;
+    default: 0
+  title:
+    description: |
+      Asset Subtype Object that indicates this is a title asset and provides additional detail as such. Refer to Object TitleAsset.
+
+      * Required if no other asset subtype object is specified.
+    type: object
+    oneOf:
+      - $ref: "#/definitions/AdCOM.TitleAsset"
+  image:
+    description: |
+      Asset Subtype Object that indicates this is an image asset and provides additional detail as such. Refer to Object ImageAsset.
+
+      * Required if no other asset subtype object is specified.
+    type: object
+    oneOf:
+      - $ref: "#/definitions/AdCOM.ImageAsset"
+  video:
+    description: |
+      Asset Subtype Object that indicates this is a video asset and provides additional detail as such. Refer to Object VideoAsset.
+
+      * Required if no other asset subtype object is specified.
+    type: object
+    oneOf:
+      - $ref: "#/definitions/AdCOM.VideoAsset"
+  data:
+    description: |
+      Asset Subtype Object that indicates this is a data asset and provides additional detail as such. Refer to Object DataAsset.
+
+      * Required if no other asset subtype object is specified.
+    type: object
+    oneOf:
+      - $ref: "#/definitions/AdCOM.DataAsset"
+  link:
+    description: |
+      Asset Subtype Object that indicates this is a link asset and provides additional detail as such. Refer to Object LinkAsset.
+
+      * Required if no other asset subtype object is specified.
+    type: object
+    oneOf:
+      - $ref: "#/definitions/AdCOM.LinkAsset"
+  ext:
+    description: Optional vendor-specific extensions.
+    type: object
+    anyOf:
+      - $ref: "#/definitions/ext"

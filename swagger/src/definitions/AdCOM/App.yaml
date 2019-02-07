@@ -1,53 +1,59 @@
-description: App object copied over from OpenRTB 2.5
-properties:
-  id: 
-    type: string
-    description: Exchange-specific app ID.
-  name:
-    type: string
-    description: App name (may be aliased at the publisher’s request).
-  bundle:
-    type: string
-    description: A platform-specific application identifier intended to be unique to the app and independent of the exchange, i.e. a bundle or package name (e.g., com.foo.mygame).
-  storeid:
-    type: string
-    description: An app store ID, for example iTunes store ID.
-  domain:
-    type: string
-    description: Domain of the app (e.g., “mygame.foo.com”).
-  storeurl:
-    type: string
-    description: App store URL for an installed app; for IQG 2.1 compliance.
-  cat:
-    description: Array of IAB content categories of the app. Refer to List 5.1.
-    type: array
-    items:
-      $ref: ../IAB/ContentTaxonomy.yaml
-  sectioncat:
-    description: Array of IAB content categories that describe the current section of the app. Refer to List 5.1.
-    type: array
-    items:
-      $ref: ../IAB/ContentTaxonomy.yaml
-  pagecat:
-    description: Array of IAB content categories that describe the current page or view of the app. Refer to List 5.1.
-    type: array
-    items:
-      $ref: ../IAB/ContentTaxonomy.yaml
-  ver:
-    type: string
-    description: Application version.
-  privacypolicy:
-    type: integer
-    description: Indicates if the app has a privacy policy, where 0 = no, 1 = yes.
-  paid:
-    type: integer
-    description: 0 = app is free, 1 = the app is a paid version.
-  publisher:
-    type: object
-    description: Details about the Publisher (Section 3.2.15) of the app.
-  content:
-    type: object
-    description: Details about the Content (Section 3.2.16) within the app.
-  keywords:
-    type: string
-    description: Comma separated list of keywords about the app.  
+type: object
+description: |
+  Derived from DistributionChannel
+
+  This object is used to define an ad supported non-browser application, in contrast to a typical website, example. As a derived class, an App object inherits all DistributionChannel attributes and adds those defined below.
+allOf:
+  - $ref: "#/definitions/AdCOM.DistributionChannel"
+  - type: object
+    properties:
+      domain:
+        description: Domain of the app (e.g., “mygame.foo.com”).
+        type: string
+      cat:
+        description: Array of content categories describing the app using IDs from the taxonomy indicated in cattax.
+        type: array
+        items:
+          - type: string
+      sectcat:
+        description: Array of content categories describing the current section of the app using IDs from the taxonomy indicated in cattax.
+        type: array
+        items:
+          - type: string
+      pagecat:
+        description: Array of content categories describing the current page or view of the app using IDs from the taxonomy indicated in cattax.
+        type: array
+        items:
+          - type: string
+      cattax:
+        description: The taxonomy in use for the cat, sectcat and pagecat attributes. Refer to List Category Taxonomies.
+        type: integer
+        oneOf:
+          - $ref: "#/definitions/AdCOM.List-CategoryTaxonomies"
+      privpolicy:
+        description: Indicates if the app has a privacy policy, where 0 = no, 1 = yes.
+        type: integer
+      keywords:
+        description: Comma separated list of keywords about the app.
+        type: string
+      bundle:
+        description: Bundle or package name of the app (e.g., “com.foo.mygame”) and should NOT be app store IDs (e.g., not iTunes store IDs).
+        type: string
+      storeid:
+        description: The ID of the app in an app store (e.g., Apple iTunes, Google Play).
+        type: string
+      storeurl:
+        description: App store URL for an installed app; for IQG 2.1 compliance.
+        type: string
+      ver:
+        description: Application version.
+        type: string
+      paid:
+        description: Indicator of whether or not this is a paid app, where 0 = free, 1 = paid.
+        type: integer
+        default: 0
+      ext:
+        description: Optional vendor-specific extensions.
+        type: object
+        anyOf:
+          - $ref: "#/definitions/ext"

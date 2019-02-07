@@ -1,0 +1,16 @@
+description: The following table lists the placement positions as a relative measure of visibility or prominence. This table has values derived from the TAG Inventory Quality Guidelines (IQG).
+properties:
+  Position:
+    description: Placement Position
+    type: integer
+    enum:
+      - 1 => Above the Fold
+      - 2 => Locked (i.e., fixed position)
+      - 3 => Below the Fold
+      - 4 => Header
+      - 5 => Footer
+      - 6 => Sidebar
+      - 7 => Fullccreen
+required:
+  - Position    
+  

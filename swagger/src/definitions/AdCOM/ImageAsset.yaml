@@ -1,0 +1,24 @@
+type: object
+description: This object identifies the native asset as a image asset. Image assets are use for such elements as the actual creative images and icons.
+properties:
+  url:
+    description: A URL that returns the image for the asset.
+    type: string
+  w:
+    description: Width of the image asset in device independent pixels (DIPS).
+    type: integer
+  h:
+    description: Height of the image asset in device independent pixels (DIPS).
+    type: integer
+  type:
+    description: The type of image represented by this asset. Refer to List Native Image Asset Types.
+    type: integer
+    oneOf:
+      - $ref: "#/definitions/AdCOM.NativeImageAssetType"
+  ext:
+    description: Optional vendor-specific extensions.
+    type: object
+    anyOf:
+      - $ref: "#/definitions/ext"
+required:
+  - url

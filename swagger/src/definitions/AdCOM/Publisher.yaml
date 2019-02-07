@@ -1,19 +1,29 @@
-description: Publisher object copied over from OpenRTB 2.5
+type: object
+description: This object describes the publisher of the media in which ads will be displayed.
 properties:
   id:
+    description: Vendor-specific unique publisher identifier, as used in ads.txt files.
     type: string
-    description: |
-      Exchange-specific publisher ID. (This is the publisher ID listed in ads.txt files.)
-
-      *OpenDirect:* Publisher Id is the Organization Id
   name:
+    description: Displayable name of the publisher.
     type: string
-    description: Publisher name (may be aliased at the publisher’s request).
+  domain:
+    description: Highest level domain of the publisher (e.g., “publisher.com”).
+    type: string
   cat:
-    description: Array of IAB content categories of the site. Refer to List 5.1.
+    description: Array of content categories that describe the publisher using IDs from the taxonomy indicated in cattax.
     type: array
     items:
-      $ref: ../IAB/ContentTaxonomy.yaml
-  domain:
-    type: string
-    description: Highest level domain of the publisher (e.g., “publisher.com”).
+      - type: string
+  cattax:
+    description: The taxonomy in use for the cat attribute. Refer to List Category Taxonomies.
+    type: integer
+    oneOf:
+      - $ref: "#/definitions/AdCOM.List-CategoryTaxonomies"
+  ext:
+    description: Optional vendor-specific extensions.
+    type: object
+    anyOf:
+      - $ref: "#/definitions/ext"
+required:
+  - id

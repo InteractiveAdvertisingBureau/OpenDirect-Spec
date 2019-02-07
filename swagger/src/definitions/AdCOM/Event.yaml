@@ -1,0 +1,41 @@
+type: object
+description: This object specifies a type of event that the advertiser or buying platform wants to track along with the information required to do so.
+properties:
+  type:
+    description: Type of event to track. Refer to List Event Types.
+    type: integer
+    oneOf:
+      - $ref: "#/definitions/AdCOM.List-EventType"
+  method:
+    description: Method of tracking requested. Refer to List Event Tracking Methods.
+    type: integer
+    oneOf:
+      - $ref: "#/definitions/AdCOM.List-EventTrackingMethods"
+  api:
+    description: The APIs being used by the tracker; only relevant when the tracking method is JavaScript. Refer to List API Frameworks.
+    type: array
+    items:
+      - $ref: "#/definitions/AdCOM.List-APIFrameworks"
+  url:
+    description: |
+      The URL of the tracking pixel or JavaScript tag, respectively.
+
+      * Required for Image-Pixel or JavaScript methods
+    type: string
+  cdata:
+    description: An array of key-value pairs to support vendor-specific data required for custom tracking. For example, the account number of a buyer with a tracking company might be represented as {"acct" "123"}.
+    type: array
+    items:
+      type: object
+      properties:
+        key:
+        value:
+  ext:
+    description: Optional vendor-specific extensions.
+    type: object
+    anyOf:
+      - $ref: "#/definitions/ext"
+required:
+  - type
+  - method
+  - url

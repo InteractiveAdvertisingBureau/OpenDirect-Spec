@@ -1,4 +1,4 @@
-description: Ad Unit contains exactly one AdCOM Ad Specification
+description: Ad Unit contains exactly one AdCOM Placement
 properties:
   id:
     description: An Id to uniquely identify this Ad Unit within the product
@@ -8,10 +8,10 @@ properties:
     description: A name to identify this Ad Unit
     type: string
     maxLength: 255
-  creativespec:
+  spec:
     description: The technical specifications of this Ad Unit
     allOf:
-      - $ref: "#/definitions/AdCOM.CreativeSpec"
+      - $ref: "#/definitions/AdCOM.Placement"
 required:
   - id
-  - creativespec
+  - spec

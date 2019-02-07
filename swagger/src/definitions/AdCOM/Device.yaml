@@ -1,101 +1,99 @@
-description: Device object copied over from OpenRTB 2.5
+type: object
+description: |
+  This object encapsulates various methods for specifying a geographic location. When subordinate to a Device object, it indicates the location of the device which can also be interpreted as the user's current location. When subordinate to a User object, it indicates the location of the user's home base (i.e., not necessarily their current location).
+
+  The lat and lon attributes should only be passed if they conform to the accuracy depicted in the type attribute. For example, the centroid of a large region (e.g., postal code) should not be passed.
 properties:
+  type:
+    description: The general type of device. Refer to List Device Types.
+    type: integer
+    oneOf:
+      - $ref: "#/definitions/AdCOM.List-DeviceTypes"
   ua:
-    type: string
     description: Browser user agent string.
-  geo:
-    $ref: "#/definitions/AdCOM.Geo"
-    description: Location of the device assumed to be the user’s current location defined by a Geo object (Section 3.2.19).
-  dnt:
-    type: integer
-    description: Standard “Do Not Track” flag as set in the header by the browser, where 0 = tracking is unrestricted, 1 = do not track.
-  lmt:
-    type: integer
-    description: “Limit Ad Tracking” signal commercially endorsed (e.g., iOS, Android), where 0 = tracking is unrestricted, 1 = tracking must be limited per commercial guidelines.
-  ip:
     type: string
-    description: IPv4 address closest to device.
-  ipv6:
-    type: string
-    description: IP address closest to device as IPv6.
-  devicetype:
-    type: integer
-    description: The general type of device. Refer to List 5.21.
-    $ref: ../OpenRTB/List5.21-DeviceType.yaml
-  make:
-    type: string
-    description: Device make (e.g., “Apple”).
-  model:
-    type: string
-    description: Device model (e.g., “iPhone”).
-  os:
-    type: string
-    description: Device operating system (e.g., “iOS”).
-  osv:
-    type: string
-    description: Device operating system version (e.g., “3.1.2”).
-  hwv:
-    type: string
-    description: Hardware version of the device (e.g., “5S” for iPhone 5S).
-  h:
-    type: integer
-    description: Physical height of the screen in pixels.
-  w:
-    type: integer
-    description: Physical width of the screen in pixels.
-  ppi:
-    type: integer
-    description: Screen size as pixels per linear inch.
-  pxratio:
-    type: number
-    description: The ratio of physical pixels to device independent pixels.
-  js:
-    type: integer
-    description: Support for JavaScript, where 0 = no, 1 = yes.
-  geofetch:
-    type: integer
-    description: Indicates if the geolocation API will be available to JavaScript code running in the banner, where 0 = no, 1 = yes.
-  flashver:
-    type: string
-    description: Version of Flash supported by the browser.
-  language:
-    $ref: "#/definitions/ISO-639-1"
-    description: Browser language using ISO-639-1-alpha-2.
-  carrier:
-    type: string
-    description: Carrier or ISP (e.g., “VERIZON”) using exchange curated string names which should be published to bidders a priori.
-  mccmnc:
-    type: string
-    description: Mobile carrier as the concatenated MCC-MNC code (e.g., “310- 005” identifies Verizon Wireless CDMA in the USA). Refer to https://en.wikipedia.org/wiki/Mobile_country_code for further examples. Note that the dash between the MCC and MNC parts is required to remove parsing ambiguity.
-  conntype:
-    type: integer
-    description: Network connection type. Refer to List 5.22.
-    $ref: ../OpenRTB/List5.22-ConnectionType.yaml
   ifa:
-    type: string
     description: ID sanctioned for advertiser use in the clear (i.e., not hashed).
-  didsha1:
     type: string
-    description: Hardware device ID (e.g., IMEI); hashed via SHA1.
-  didmd5:
+  dnt:
+    description: Standard “Do Not Track” flag as set in the header by the browser, where 0 = tracking is unrestricted, 1 = do not track.
+    type: integer
+  lmt:
+    description: “Limit Ad Tracking” signal commercially endorsed (e.g., iOS, Android), where 0 = tracking is unrestricted, 1 = tracking must be limited per commercial guidelines.
+    type: integer
+  make:
+    description: Device make (e.g., "Apple").
     type: string
-    description: Hardware device ID (e.g., IMEI); hashed via MD5.
-  dpidsha1:
+  model:
+    description: Device model (e.g., “iPhone10,1” when the specific device model is known, “iPhone” otherwise). The value obtained from the device O/S should be used when available.
     type: string
-    description: Platform device ID (e.g., Android ID); hashed via SHA1.
-  dpidmd5:
+  os:
+    description: Device operating system. Refer to List Operating Systems.
+    type: integer
+    oneOf:
+      - $ref "#/definitions.AdCOM.List-OperatingSystems"
+  osv:
+    description: Device operating system version (e.g., “3.1.2”).
     type: string
-    description: Platform device ID (e.g., Android ID); hashed via MD5.
-  macsha1:
+  hwv:
+    description: Hardware version of the device (e.g., “5S” for iPhone 5S).
     type: string
-    description: MAC address of the device; hashed via SHA1.
-  macmd5:
+  h:
+    description: Physical height of the screen in pixels.
+    type: integer
+  w:
+    description: Physical width of the screen in pixels.
+    type: integer
+  ppi:
+    description: Screen size as pixels per linear inch.
+    type: integer
+  pxratio:
+    description: The ratio of physical pixels to device independent pixels.
+    type: float
+  js:
+    description: Support for JavaScript, where 0 = no, 1 = yes.
+    type: integer
+  lang:
+    description: Browser language using ISO-639-1-alpha-2.
     type: string
-    description: MAC address of the device; hashed via MD5.
+    oneOf:
+      - $ref: "#/definitions/ISO-639-1"
+  ip:
+    description: IPv4 address closest to device.
+    type: string
+  ipv6:
+    description: IP address closest to device as IPv6.
+    type: string
+  xff:
+    description: The value of the “x-forwarded-for” header.
+    type: string
+  iptr:
+    description: Indicator of truncation of any of the IP attributes (i.e., ip, ipv6, xff), where 0 = no, 1 = yes (e.g., from 1.2.3.4 to 1.2.3.0). Refer to https//tools.ietf.org/html/rfc6235#section-4.1.1 for more information on IP truncation.
+    type: integer
+  carrier:
+    description: Carrier or ISP (e.g., “VERIZON”) using exchange curated string names which should be published to bidders a priori.
+    type: string
+  mccmnc:
+    description: Mobile carrier as the concatenated MCC-MNC code (e.g., “310-005” identifies Verizon Wireless CDMA in the USA). Refer to https//en.wikipedia.org/wiki/Mobile_country_code for further information and references. Note that the dash between the MCC and MNC parts is required to remove parsing ambiguity.
+    type: string
+  mccmncsim:
+    description: MCC and MNC of the SIM card using the same format as mccmnc. When both values are available, a difference between them reveals that a user is roaming.
+    type: string
+  contype:
+    description: Network connection type. Refer to List Connection Types.
+    type: integer
+    oneOf:
+      - $ref: "#/definitions/AdCOM.List-ConnectionType"
+  geofetch:
+    description: Indicates if the geolocation API will be available to JavaScript code running in display ad, where 0 = no, 1 = yes.
+    type: integer
+  geo:
+    description: Location of the device (i.e., typically the user's current location). Refer to Object Geo.
+    type: object
+    oneOf:
+      - $ref: "#/definitions/AdCOM.Geo"
   ext:
-    allOf:
+    description: Optional vendor-specific extensions.
+    type: object
+    anyOf:
       - $ref: "#/definitions/ext"
-      - type: object
-        properties:
-          DOOH:
-            $ref: "#/definitions/DP-AA.Device.ext"

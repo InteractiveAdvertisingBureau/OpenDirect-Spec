@@ -1,0 +1,12 @@
+description: The following table lists the various subtypes of display ad creatives.
+properties:
+  Subtype:
+    description: Creative Subtype
+    type: integer
+    enum:
+      - 1 => HTML
+      - 2 => VAMPHTML
+      - 3 => Structured Image Object
+      - 4 => Structured Native Object
+required:
+  - Subtype

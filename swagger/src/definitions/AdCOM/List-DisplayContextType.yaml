@@ -1,0 +1,26 @@
+description: |
+  The following table lists the types of context in which a native ad may appear (i.e., the type of content surrounding the ad on the page).
+  
+  This is intended to denote primary content although other content may also appear on the page.
+  
+  Note that there are two levels of detail grouped by 10s (i.e., 12 is a refined case of 100).
+properties:
+  Context:
+    description: Device Type
+    type: integer
+    enum:
+      - 10 => Content-centric context (e.g., newsfeed, article, image gallery, video gallery, etc.).
+      - 11 => - Primarily article content, which could include images, etc. as part of the article.
+      - 12 => - Primarily video content.
+      - 13 => - Primarily audio content.
+      - 14 => - Primarily image content.
+      - 15 => - User-generated content (e.g., forums, comments, etc.).
+      - 20 => Social-centric context (e.g., social network feed, email, chat, etc.).
+      - 21 => - Primarily email content.
+      - 22 => - Primarily chat/IM content.
+      - 30 => Product context (e.g., product listings, details, recommendations, reviews, etc.).
+      - 31 => - App store/marketplace.
+      - 32 => - Product reviews site primarily, which may sell product secondarily.
+      - 500+ => Vendor-specific codes.
+required:
+  - Context

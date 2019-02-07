@@ -1,0 +1,34 @@
+type: object
+description: This object allows lists of restrictions on ad responses to be specified including specific content categories, advertisers, ads pertaining to specific apps, or creative attributes.
+properties:
+  bcat:
+    description: Block list of content categories using IDs from the taxonomy indicated in cattax.
+    type: array
+    items:
+      - type: string
+  cattax:
+    description: The taxonomy in use for the bcat attribute. Refer to List Category Taxonomies.
+    type: integer
+    default: 2
+    oneOf:
+      - $ref: "#/definitions/AdCOM.List-CategoryTaxonomy"
+  badv:
+    description: Block list of advertisers by their domains (e.g., “ford.com”).
+    type: array
+    items:
+      - type: string
+  bapp:
+    description: Block list of apps for which ads are disallowed. These should be bundle or package names (e.g., “com.foo.mygame”) and should NOT be app store IDs (e.g., not iTunes store IDs).
+    type: array
+    items:
+      - type: string
+  battr:
+    description: Block list of creative attributes. Refer to List Creative Attributes.
+    type: array
+    items:
+      - $ref: "#/definitions/AdCOM.CreativeAttributes"
+  ext:
+    description: Optional vendor-specific extensions.
+    type: object
+    anyOf:
+      - $ref: "#/definitions/ext"

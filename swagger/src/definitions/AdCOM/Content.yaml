@@ -1,91 +1,110 @@
-description: Content object copied over from OpenRTB 2.5
+type: object
+description: This object describes the content in which an impression can appear, which may be syndicated or non-syndicated content. This object may be useful when syndicated content contains impressions and does not necessarily match the publisher's general content. An exchange may or may not have knowledge of the page where the content is running as a result of the syndication method (e.g., a video impression embedded in an iframe on an unknown web property or device).
 properties:
   id:
-    type: string
     description: ID uniquely identifying the content.
-  episode:
-    type: integer
-    description: Episode number.
-  title:
     type: string
+  episode:
+    description: Episode number.
+    type: integer
+  title:
     description: |
       Content title.
-      
-      Video Examples: “Search Committee” (television), “A New Hope” (movie), or “Endgame” (made for web).
-      
-      Non-Video Example: “Why an Antarctic Glacier Is Melting So Quickly” (Time magazine article).
-  series:
+
+      Video Examples “Search Committee” (television), “Star Wars, A New Hope” (movie), or “Endgame” (made for web)
+
+      Non-Video Example “Why an Antarctic Glacier Is Melting So Quickly” (Time magazine article)
     type: string
+  series:
     description: |
       Content series.
-      
-      Video Examples: “The Office” (television), “Star Wars” (movie), or “Arby ‘N’ The Chief” (made for web).
-      
-      Non-Video Example: “Ecocentric” (Time Magazine blog).
+
+      Video Examples “The Office” (television), “Star Wars” (movie), or “Arby 'N' The Chief” (made for web)
+
+      Non-Video Example “Ecocentric” (Time Magazine blog)
+    type: string
   season:
-    type: string
     description: Content season (e.g., “Season 3”).
+    type: string
   artist:
-    type: string
     description: Artist credited with the content.
+    type: string
   genre:
-    type: string
     description: Genre that best describes the content (e.g., rock, pop, etc).
+    type: string
   album:
-    type: string
     description: Album to which the content belongs; typically for audio.
+    type: string
   isrc:
-    type: string
     description: International Standard Recording Code conforming to ISO-3901.
-  producer:
-    type: object
-    description: Details about the content Producer (Section 3.2.17).
+    type: string
   url:
-    type: string
     description: URL of the content, for buy-side contextualization or review.
+    type: string
   cat:
-    description: Array of IAB content categories that describe the contentproducer. Refer to List 5.1.
+    description: Array of content categories describing the content using IDs from the taxonomy indicated in cattax.
     type: array
     items:
-      $ref: ../IAB/ContentTaxonomy.yaml
+      - type: string
+  cattax:
+    description: The taxonomy in use for the cat attribute. Refer to List Category Taxonomies.
+    type: integer
+    oneOf:
+      - $ref: "#/definitions/AdCOM.List-CategoryTaxonomies"
   prodq:
+    description: Production quality. Refer to List Production Qualities.
     type: integer
-    description: Production quality. Refer to List 5.13.
-    $ref: ../OpenRTB/List5.13-ProductionQuality.yaml
+    oneOf:
+      - $ref: "#/definitions/AdCOM.List-ProductionQuality"
   context:
+    description: Type of content (game, video, text, etc.). Refer to List Content Contexts.
     type: integer
-    description: Type of content (game, video, text, etc.). Refer to List 5.18.
-    $ref: ../OpenRTB/List5.18-ContentContext.yaml
-  contentrating:
-    type: string
+    oneOf:
+      - $ref: "#/definitions/AdCOM.List-ContentContext"
+  rating:
     description: Content rating (e.g., MPAA).
-  userrating:
     type: string
+  urating:
     description: User rating of the content (e.g., number of stars, likes, etc.).
-  qagmediarating:
-    type: integer
-    description: Media rating per IQG guidelines. Refer to List 5.19.
-    $ref: ../OpenRTB/List5.19-IQGMediaRatings.yaml
-  keywords:
     type: string
+  mrating:
+    description: Media rating per IQG guidelines. Refer to List Media Ratings.
+    type: integer
+    oneOf:
+      - $ref: "#/definitions/AdCOM.List-MediaRatings"
+  keywords:
     description: Comma separated list of keywords describing the content.
-  livestream:
+    type: string
+  live:
+    description: Indication of live content, where 0 = not live, 1 = live (e.g., stream, live blog).
     type: integer
-    description: 0 = not live, 1 = content is live (e.g., stream, live blog).
-  sourcerelationship:
+  srcrel:
+    description: Source relationship, where 0 = indirect, 1 = direct.
     type: integer
-    description: 0 = indirect, 1 = direct.
   len:
+    description: Length of content in seconds; typically for video or audio.
     type: integer
-    description: Length of content in seconds; appropriate for video or audio.
-  language:
-    $ref: "#/definitions/ISO-639-1"
+  lang:
     description: Content language using ISO-639-1-alpha-2.
-  embeddable:
+    type: string
+    oneOf:
+      - $ref: "#/definitions/ISO-639-1"
+  embed:
+    description: Indicator of whether or not the content is embedded off-site from the the site or app described in those objects (e.g., an embedded video player), where 0 = no, 1 = yes.
     type: integer
-    description: Indicator of whether or not the content is embeddable (e.g., an embeddable video player), where 0 = no, 1 = yes.
+  producer:
+    description: Details about the content producer. Refer to Object Producer.
+    type: object
+    oneOf:
+      - $ref: "#/definitions/AdCOM.Producer"
   data:
-    description: Additional content data. Each Data object (Section 3.2.21) represents a different data source.
+    description: Additional user data. Each Data object represents a different data source. Refer to Object Data.
     type: array
     items:
-      $ref: "#/definitions/AdCOM.Data"
+      - $ref: "#/definitions/AdCOM.Data"
+  ext:
+    description: Optional vendor-specific extensions.
+    type: object
+    anyOf:
+      - $ref: "#/definitions/ext"
+required:
