@@ -66,7 +66,7 @@ Version 1.5
 added  more context, clarification, bug fixes, and feature updates
 
 Version 2.0
-Adopts the OpenMedia/AdCOM object definitions for consistency between protocols in addition to a bisic messaging protocol for communication between buyers and sellers.
+Adopts the OpenMedia/AdCOM object definitions for consistency between protocols in addition to a basic messaging protocol for communication between buyers and sellers.
 
 ## OpenMedia Mission
 
@@ -261,8 +261,8 @@ _Notes: The user may update a line only if it’s in the Draft state. If the lin
 |**productid***|The ID of the product where the creatives run.|string _(36)_ |
 |**bookingstatus***| A value that determines whether the line is booked and is capable of delivering ads. If the line is reset, the StateChangeReason should be cleared.|enum (Draft, PendingReservation, Reserved, PendingBooking, Booked, InFlight, Finished, Stopped, Canceled, Pause, Expired, Declined, ChangePending)
 |**statechangereason** |The reason why the state was changed by the publisher. <p>The reason must be specified if:<p>- The publisher declined the booking or reservation.<p>- The publisher or user canceled the flight.|string
-|**startdate***|The date and time that the line will start.<p>If the time is missing, 12:00 AM is assumed.<p>The date and time must be greater than or equal to now and should be greater than or equal to the order’s start date.<p>If the line start date is earlier than the order’s start date, the order’s start date should be moved to match the line’s start date. Both dates must be later than the present day.<p>Start dates that are in the past may not be updated.|string (date-time)
-|**enddate***|The date and time that the line will stop.<p>If the time is missing, 11:59 PM is assumed.<p>The line end date must be later than the line start date and should be less than or equal to the order’s end date.<p>If the line end date is later than the order’s end date, the order’s end date should be extended to match the line’s end date.|string (date-time)
+|**startdate***|The date and time that the line will start.<p>If the time is missing, 12:00 AM (midnight) is assumed.<p>The date and time must be greater than or equal to now and should be greater than or equal to the order’s start date.<p>If the line start date is earlier than the order’s start date, the order’s start date should be moved to match the line’s start date. Both dates must be later than the present day.<p>Start dates that are in the past may not be updated.|string (date-time)
+|**enddate***|The date and time that the line will stop.<p>If the time is missing, 11:59:59 PM is assumed.<p>The line end date must be later than the line start date and should be less than or equal to the order’s end date.<p>If the line end date is later than the order’s end date, the order’s end date should be extended to match the line’s end date.|string (date-time)
 |**ratetype***|Defines a unit of measure that a cost (i.e. BasePrice) is expressed in. The API may support all or a subset of the specified values.|enum (CPM, CPMV, CPC, CPD, FlatRate)
 |**rate***|The price per unit of impressions. For example, $10 per 1,000 impressions (CPM).<p>The rate is determined each time the line is saved (added, updated, booked, or reserved).<p>Value in currency for the order.|number
 |**quantity***|The quantity requested for the specified date range. This value will differ based on various cost types. For CPM, for examples, the value would be impressions.<p>The line must contain a quantity before the user may reserve or book it. If the requested quantity is not available, reserving or booking the line must fail and bookingStatus must be set to Declined.|integer
@@ -317,7 +317,7 @@ To specify the individual line item details of the order, use the [LINE](#object
 |**packageonly** |Identifies whether the order is only available as a package or if specific items can be separated from the inventory.<p> A value of TRUE means the inventory is only available as a package.<p> A value of FALSE allows the buyer to select specific items from inventory.|boolean
 |**preferredbillingmethod** |The preferred billing method for this order.<p>The default is Electronic.<p>If the billing contact is not specified in the order, the billing contact comes from buyer’s list of contacts.|enum (Electronic, Postal)
 |**startdate** |The date and time that the order will start. The start date is directional and may be updated by the publisher to match the earliest start date found in the order’s list of lines.<p>If the time is missing, 12:00 AM is assumed.<p>When creating the order, the date and time must be greater than or equal to now.<p>Start dates that have past may not be updated.|string (date-time)
-|**enddate** |The date and time that the order will end. The end date is directional and may be updated by the publisher to match the latest end date found in the order’s lines.<p>If the time is missing, 11:59 PM is assumed.<p>The end date must be later than the start date.<p>End dates that have past cannot be updated.|string (date-time)
+|**enddate** |The date and time that the order will end. The end date is directional and may be updated by the publisher to match the latest end date found in the order’s lines.<p>If the time is missing, 11:59:59 PM is assumed.<p>The end date must be later than the start date.<p>End dates that have past cannot be updated.|string (date-time)
 |**orderexpirydate**|The date and time for when the order expires. Publisher will only hold inventory up until the date and time indicated.|string (date-time)
 |**contacts** |The list of contacts to use for this order. This list of contacts is in addition to the buyer’s and advertiser’s list of contacts.<p>The list must contain unique contact types (for example, only one billing contact).| [Contact](#object_contact) array
 |**ext**|Optional vendor-specific extensions. |ext object|
@@ -2484,8 +2484,6 @@ HTTP/1.1 200 OK Content-Type: application/json Content-Length: 5899
 }
 ```
 
-
-# YOU ARE HERE!!! 
 
 ## Path: Account Change Request
 
