@@ -2,9 +2,9 @@
 
 # **OpenDirect Specification v2.0**
 
-#### DRAFT v2.0
+#### FINAL v2.0
 
-**January 2019**
+**February 2019**
 
 **About the IAB Technology Lab**
 
@@ -21,9 +21,66 @@ OpenDirect Specification the IAB Tech Lab is licensed under a Creative Commons A
 
 # Table of Contents
 
-# OVERVIEW
+- [OVERVIEW](#overview)
+    - [OpenDirect](#opendirect)
+    - [What’s New in Version 2.0](#whats_new)
+    - [OpenMedia Mission](#openMedia_mission)
+    - [OpenMedia Layers](#openmedia_layers)
+- [INTRODUCTION](#introduction)
+    - [How it works](#how_it_works)
+    - [Authorization](#authorization)
+- [SPECIFICATION](#specification)
+    - [Object:  Ad](#object_ad)
+    - [Object:  AdUnit](#object_adunit)
+    - [Object:  Address](#object_address)
+    - [Object:  Assignment](#object_assignment)
+    - [Object:  ChangeRequest](#object_changerequest)
+    - [Object:  Contact](#object_contact)
+    - [Object:  Creative](#object_creative)
+    - [Object:  Line](#object_line)
+    - [Object:  Message](#object_message)
+    - [Object:  Order](#object_order)
+    - [Object:  Organization](#object_organization)
+    - [Object:  Placement](#object_placement)
+    - [Object:  Product](#object_product)
+    - [Object:  Stats](#object_stats)
+    - [Collection Objects](#collection_objects)
+    - [General Support Requirements](#general_support_requirements)
+    - [Authentication](#authentication)
+    - [Versioning](#versioning)
+    - [HTTP Error Codes/Error Handling](#http_error_codes)
+    - [Error Response](#error_response)
+    - [Data Format](#data_format)
+    - [Paging Query Parameters](#paging_query_parameters)
+    - [Custom Headers](#custom_headers)
+- [INTERFACES](#interfaces)
+    - [URI Summary Table](#uri_summary_table)
+    - [Path:  Accounts](#path_accounts)
+    - [Path:  Accounts Assignments](#path_accounts_assignments)
+    - [Path:  Accounts Creatives](#path_accounts_creatives)
+    - [Path:  Accounts Orders](#path_accounts_orders)
+    - [Path:  Accounts Orders Lines](#path_accounts_orders_lines)
+    - [Path:  Organizations](#path_organizations)
+    - [Path:  Products](#path_products)
+    - [Path:  Accounts Change Requests](#path_accounts_change_requests)
+    - [Path:  Accounts Change Requests Lines](#path_accounts_change_requests_lines)
+    - [Path:  Account Messages](#path_accounts_messages)
+- [WORKFLOW](#workflow)
+    - [Onboarding a Provider](#onboarding_a_provider)
+    - [Adding an Agency Organization](#adding_an_agency_organization)
+    - [Adding an Advertiser Organization](#adding_an_advertiser_organization)
+    - [Getting an OAuth 2.0 Access Token](#getting_an_oauth_2.0_access_token)
+    - [Adding an Account](#adding_an_account)
+    - [Get Product Inventory, Availability and Pricing](#get_product_inventory_availability_and_pricing)
+    - [Creating an Order](#creating_an_order)
+    - [Adding Lines to the Order](#adding_lines_to_the_order)
+    - [Uploading a Creative and Assigning It to a Placement](#uploading_a_creative_and_assigning_i_to_a_placement)
+    - [Reserving, Booking, and Canceling a Line](#beserving_booking_and_canceling_a_line)
+    - [Diagrams](#diagrams)
 
-## OpenDirect
+# OVERVIEW <a name="overview"></a>
+
+## OpenDirect <a name="opendirect"></a>
 OpenDirect enables publishers to offer premium inventory using a programmatic interface that
 partners and vendors build according to the OpenDirect specifications.
 
@@ -59,22 +116,24 @@ design and build their interfaces for offering automated guaranteed inventory.
 As OpenDirect becomes more adopted in the marketplace, the movement of premium inventory
 becomes more fluid.
 
-## What’s New in Version 2.0 ##
+## What’s New in Version 2.0 <a name="whats_new"></a>
+
 OpenDirect 1.0 was released in January 2015. While a handful of companies have already started adopting the API, more features are needed to encourage wider adoption.
 
 Version 1.5
 added  more context, clarification, bug fixes, and feature updates
 
 Version 2.0
-Adopts the OpenMedia/AdCOM object definitions for consistency between protocols in addition to a bisic messaging protocol for communication between buyers and sellers.
+Adopts the OpenMedia/AdCOM object definitions for consistency between protocols in addition to a basic messaging protocol for communication between buyers and sellers.
 
-## OpenMedia Mission
+## OpenMedia Mission <a name="openmedia_mission"></a>
+
 
 The mission of the OpenMedia project is to spur growth in programmatic marketplaces by providing open industry standards for communication between buyers of advertising and sellers of publisher inventory.  There are several aspects to these standards including but not limited to real-time bidding, ad and creative management, information taxonomies, and many more.
 
 Over recent years, multiple IAB standards have reached considerable levels of success in the industry.  OpenMedia is the umbrella that pulls these standards into a coherent landscape and in doing so, it has become clear that there are many core concepts that are overlapping from these multiple specifications.  This document presents a standard that formalizes these common concepts for reuse by other standards so that they can focus on their distinctiveness and practitioners can find it easier to build systems that use multiple aspects of OpenMedia.
 
-## OpenMedia Layers
+## OpenMedia Layers <a name="openmedia_layers"></a>
 
 To assist in reuse of objects across different specifications and to enable specifications to evolve at different paces, a layered approach is being adopted.  Expressed informally, Layer-1 moves bytes among parties, Layer-2 expresses the language of these bytes, Layer-3 specifies a transaction using this language, and Layer-4 describes the concepts being transacted.
 
@@ -86,7 +145,7 @@ Given this layered concept, the IAB Tech Lab has defined an overall organization
 
 There are a number of objects that are common to multiple transaction specifications. For example, both OpenRTB and OpenDirect share a common concept of a “site”, a “placement”, an “ad”, and other so-called domain objects. These objects describe the subject of a transaction; those concepts upon which the transaction operates. Factoring them into their own model enables multiple transaction protocol specifications to reuse these common objects rather than each of them redefining similar but needlessly different versions of core concepts.
 
-# INTRODUCTION
+# INTRODUCTION <a name="introduction"></a>
 
 The OpenDirect API provides a standard way for publishers to integrate with tech provider
 partners so that they can offer premium guaranteed inventory programmatically. Using the API,
@@ -103,7 +162,7 @@ Some of the features supported in OpenDirect are:
 Additional features are added with each new update to further enable wider adoption and
 support the needs of the industry.
 
-## How it works ##
+## How it works <a name="how_it_works"></a>
 At a high level, the workflow involves establishing a relationship between buyer and publisher,
 setting up accounts, and placing orders on the buyer side while publisher systems respond to
 API requests for order placement.
@@ -118,7 +177,7 @@ The following table outlines general steps for using the API:
 | **4. Submit Creative and Book Inventory** <br />Once desired order is established, buyers can submit creative for approval using the OpenDirect system for approval. Once approved, the order can be booked to run. | **4. Test Creative and Approve Inventory** <br />Buyers can submit creative using the OpenDirect system. Once tested and approved, you can book the order to run. |
 
 
-## Authorization ##
+## Authorization <a name="authorization"></a>
 The OpenDirect API is a RESTful API that supports paging query parameters and uses OAuth to authenticate users.
 
 OpenDirect users include:  
@@ -127,11 +186,11 @@ OpenDirect users include:
 * **Advertisers:** Advertisers represent the brands that purchase publisher inventory for advertising their brands. An advertiser may also be a buyer, but if the advertiser works with a buyer, the advertiser must provide formal consent to allow the buyer to act on its behalf. The Advertiser ID can be used to set up advertiser accounts in an agency or publisher’s OpenDirect system.
 
 
-# SPECIFICATION
+# SPECIFICATION <a name="specification"></a>
 
-#### diagram needed
+![Entity Relationship Diagram](images/ODv2EntityRelationshipDiagram.png)
 
-## Object: Account
+## Object:  Account <a name="object_account"></a>
 
 An account defines a buyer-advertiser relationship. A buyer is typically an agency that places orders on behalf of several advertisers. Each account associates a buyer with one advertiser and is used to manage orders for one publisher. An advertiser may also work with several buyers, and therefore, advertisers have a separate account for each buyer they work with. If an advertiser represents itself, the account identifies the advertiser as both the buyer and the advertiser.
 
@@ -150,7 +209,7 @@ The Account owns the orders and creative.
 _* required_
 
 
-## Object: AdUnit
+## Object:  AdUnit <a name="object_adunit"></a>
 Ad Unit contains exactly one AdCOM Ad Specification
 
 
@@ -162,9 +221,9 @@ Ad Unit contains exactly one AdCOM Ad Specification
 |
 _* required_
 
-## Object: Address
+## Object:  Address <a name="object_address"></a>
 
-The address object is used to provide values for the [ORGANIZAION](#object_organization) resource.
+The address object is used to provide values for the [ORGANIZATION](#object:_organization) resource.
 
 
 |Attribute|Description|Type|
@@ -178,7 +237,7 @@ The address object is used to provide values for the [ORGANIZAION](#object_organ
 _* required_
 
 
-## Object: Assignment
+## Object:  Assignment <a name="object_assignment"></a>
 Defines an Assignment resource. An Assignment associates a creative with a line of the order. A creative may be assigned to one or more lines and a line may be assigned one or more creative.
 
 Notes: The assignment must fail if the following are true.
@@ -195,7 +254,7 @@ Notes: The assignment must fail if the following are true.
 |**ext**|Optional vendor-specific extensions. |ext object|
 _* required_
 
-## Object: Change Request
+## Object:  ChangeRequest <a name="object_changerequest"></a>
 When an order has already been placed and a change is needed, the ChangeRequest resource can be used to request a change and subsequently modify the order pending the approval of the change request.
 
 The OrderSearch object can be used to search for orders that have an order status of “ChangePending.”
@@ -214,7 +273,7 @@ The OrderSearch object can be used to search for orders that have an order statu
 _* required_
 
 
-## Object: Contact
+## Object:  Contact <a name="object_contact"></a>
 Defines an agency or advertiser contact.
 
 |Attribute|Description|Type|
@@ -230,7 +289,7 @@ Defines an agency or advertiser contact.
 |**type** |Defines the possible types of Contacts.|enum (Billing, Buyer, Creative, Sales)|
 _* required_
 
-## Object: Creative
+## Object:  Creative <a name="object_creative"></a>
 Defines a Creative resource. The Creative provides information about the ad to be displayed for a line of the order. Creative are assigned to the [LINE](#object_line) resource of an order using the [ASSIGNMENT](#object_assignment) resource.
 
 See Assignment for instructions on updating a creative.
@@ -245,7 +304,7 @@ See Assignment for instructions on updating a creative.
 _* required_
 
 
-## Object: Line
+## Object:  Line <a name="object_line"></a>
 Line resources are included in an order and provide details about the product being booked, status, start and end dates, and other settings for the order item.
 
 Creative are assigned to the [LINE](#object_line) resource of an order using the [ASSIGNMENT](#object_assignment) resource.
@@ -261,8 +320,8 @@ _Notes: The user may update a line only if it’s in the Draft state. If the lin
 |**productid***|The ID of the product where the creatives run.|string _(36)_ |
 |**bookingstatus***| A value that determines whether the line is booked and is capable of delivering ads. If the line is reset, the StateChangeReason should be cleared.|enum (Draft, PendingReservation, Reserved, PendingBooking, Booked, InFlight, Finished, Stopped, Canceled, Pause, Expired, Declined, ChangePending)
 |**statechangereason** |The reason why the state was changed by the publisher. <p>The reason must be specified if:<p>- The publisher declined the booking or reservation.<p>- The publisher or user canceled the flight.|string
-|**startdate***|The date and time that the line will start.<p>If the time is missing, 12:00 AM is assumed.<p>The date and time must be greater than or equal to now and should be greater than or equal to the order’s start date.<p>If the line start date is earlier than the order’s start date, the order’s start date should be moved to match the line’s start date. Both dates must be later than the present day.<p>Start dates that are in the past may not be updated.|string (date-time)
-|**enddate***|The date and time that the line will stop.<p>If the time is missing, 11:59 PM is assumed.<p>The line end date must be later than the line start date and should be less than or equal to the order’s end date.<p>If the line end date is later than the order’s end date, the order’s end date should be extended to match the line’s end date.|string (date-time)
+|**startdate***|The date and time that the line will start.<p>If the time is missing, 12:00 AM (midnight) is assumed.<p>The date and time must be greater than or equal to now and should be greater than or equal to the order’s start date.<p>If the line start date is earlier than the order’s start date, the order’s start date should be moved to match the line’s start date. Both dates must be later than the present day.<p>Start dates that are in the past may not be updated.|string (date-time)
+|**enddate***|The date and time that the line will stop.<p>If the time is missing, 11:59:59 PM is assumed.<p>The line end date must be later than the line start date and should be less than or equal to the order’s end date.<p>If the line end date is later than the order’s end date, the order’s end date should be extended to match the line’s end date.|string (date-time)
 |**ratetype***|Defines a unit of measure that a cost (i.e. BasePrice) is expressed in. The API may support all or a subset of the specified values.|enum (CPM, CPMV, CPC, CPD, FlatRate)
 |**rate***|The price per unit of impressions. For example, $10 per 1,000 impressions (CPM).<p>The rate is determined each time the line is saved (added, updated, booked, or reserved).<p>Value in currency for the order.|number
 |**quantity***|The quantity requested for the specified date range. This value will differ based on various cost types. For CPM, for examples, the value would be impressions.<p>The line must contain a quantity before the user may reserve or book it. If the requested quantity is not available, reserving or booking the line must fail and bookingStatus must be set to Declined.|integer
@@ -276,7 +335,7 @@ _Notes: The user may update a line only if it’s in the Draft state. If the lin
 |**ext**|Optional vendor-specific extensions. |ext object|
 _* required_
 
-### Object: Message
+## Object:  Message <a name="object_message"></a>
 
 Mesages are used for communication between a buyer are a seller around an Order or Change request
 
@@ -298,7 +357,7 @@ Mesages are used for communication between a buyer are a seller around an Order 
 _* required_
 
 
-### Object: Order
+## Object:  Order <a name="object_order"></a>
 The Order resource specifies the plan’s start and end dates, estimated budget, currency, and preferred billing method for all line items in the order.
 
 To specify the individual line item details of the order, use the [LINE](#object_line) resource.
@@ -317,7 +376,7 @@ To specify the individual line item details of the order, use the [LINE](#object
 |**packageonly** |Identifies whether the order is only available as a package or if specific items can be separated from the inventory.<p> A value of TRUE means the inventory is only available as a package.<p> A value of FALSE allows the buyer to select specific items from inventory.|boolean
 |**preferredbillingmethod** |The preferred billing method for this order.<p>The default is Electronic.<p>If the billing contact is not specified in the order, the billing contact comes from buyer’s list of contacts.|enum (Electronic, Postal)
 |**startdate** |The date and time that the order will start. The start date is directional and may be updated by the publisher to match the earliest start date found in the order’s list of lines.<p>If the time is missing, 12:00 AM is assumed.<p>When creating the order, the date and time must be greater than or equal to now.<p>Start dates that have past may not be updated.|string (date-time)
-|**enddate** |The date and time that the order will end. The end date is directional and may be updated by the publisher to match the latest end date found in the order’s lines.<p>If the time is missing, 11:59 PM is assumed.<p>The end date must be later than the start date.<p>End dates that have past cannot be updated.|string (date-time)
+|**enddate** |The date and time that the order will end. The end date is directional and may be updated by the publisher to match the latest end date found in the order’s lines.<p>If the time is missing, 11:59:59 PM is assumed.<p>The end date must be later than the start date.<p>End dates that have past cannot be updated.|string (date-time)
 |**orderexpirydate**|The date and time for when the order expires. Publisher will only hold inventory up until the date and time indicated.|string (date-time)
 |**contacts** |The list of contacts to use for this order. This list of contacts is in addition to the buyer’s and advertiser’s list of contacts.<p>The list must contain unique contact types (for example, only one billing contact).| [Contact](#object_contact) array
 |**ext**|Optional vendor-specific extensions. |ext object|
@@ -325,7 +384,7 @@ To specify the individual line item details of the order, use the [LINE](#object
 _* required_
 
 
-### Object: Organization
+## Object:  Organization <a name="object_organization"></a>
 
 The organization resource may represent an advertiser or agency (buyer). The Account determines the role that the organization plays by using the organization ID in place of the BuyerId or AdvertiserId. The organization’s role may vary by account. For example, the organization may be an advertiser in one account and a buyer in another. An advertiser may create one or more organizations to meet their business needs. For example, they may create a single organization and then create accounts for each brand, subsidiary, or division. Or, they may create an organization for each brand. It is up to the advertiser to determine how they use Organization and Account to meet their organizational needs.
 
@@ -346,7 +405,7 @@ A publisher may also create an organization for itself for the purpose of reques
 |**ext**|Optional vendor-specific extensions. |ext object|
 _* required_
 
-### Object: Placement
+## Object:  Placement <a name="object_placement"></a>
 The Placement resource is usd to store the specifications for an individual AdUnit for a Line
 
 
@@ -360,7 +419,7 @@ The Placement resource is usd to store the specifications for an individual AdUn
 _* required_
 
 
-### Object: Product
+## Object:  Product <a name="object_product"></a>
 A Product resource identifies anything from an ad placement to a Run of Network product in the publisher’s product catalog. Values for all supported fields are provided by the publisher.
 
 |Attribute|Description|Type
@@ -395,7 +454,7 @@ A Product resource identifies anything from an ad placement to a Run of Network 
 |**ext**|Optional vendor-specific extensions. |ext object|
 _* required_
 
-## Object: Stats
+## Object:  Stats <a name="object_stats"></a>
 The Stats resource contains reporting data about a Line.
 
 
@@ -408,8 +467,8 @@ The Stats resource contains reporting data about a Line.
 |**spend**|The amount spent to date. | number
 
 
+# Collection Objects <a name="collection_objects"></a>
 
-# Collection Objects #
 For GET calls that return a collection of resources, such as /accounts/{id}/orders, the response must be an object that contains an array of the requested resources. The array must be named according to the type of resource it contains. The following table identifies the property name that must be used for each collection call.
 
 | Call | Property Name | Resource |
@@ -445,18 +504,19 @@ The collection object may include additional publisher-defined properties.
 
 If there are no resources to return, the array must be empty.
 
-# General Support Requirements #
+
+# General Support Requirements <a name="general_support_requirements"></a>
 OpenDirect-compliant systems must support the following:
 
-## Authentication ##
+## Authentication <a name="authentication"></a>
 Publishers must support authenticating advertiser and agency users. Publishers must use OAuth 2.0 for user authentication. Publishers must support the implicit and authorization code grant flows.
 
 Each request must include an AccessToken header that is set to the user’s access token. If the token is not valid, the request must fail with HTTP status code 401 Unauthorized. 
 
-## Versioning ##
+## Versioning <a name="versioning"></a>
 Versioning occurs at the API level and is URI based. All services that make up the API must use the same version number. The version may fall anywhere in the path before the resource and must have the form vn, where n is a positive integer. For example, in the URI https://\<host\>/api/v1/accounts/{id}, v1 indicates version 1 of the API.
 
-## HTTP Error Codes/Error Handling ##
+## HTTP Error Codes/Error Handling <a name="http_error_codes"></a>
 The publisher must support the following HTTP status codes.
 
 | Status Code | Description |
@@ -475,7 +535,8 @@ The API may support the following HTTP status codes.
 | **304 Not modified** |  Return for requests that include the If-None-Match header (to support ETags) and the resource has not changed. |
 | **412 Precondition failed** | Return for requests that include the If-Match header (to support ETags) and the resource has changed. |
 
-## Error Response ##
+## Error Response <a name="error_response"></a>
+
 If the request generates a 400 Bad Request status code, the response must contain a collection object; the collection object must contain a single field named errors. The value of errors is an array of one or more error objects. The following table defines the properties of the error object.
 
 | Property | Type | Required/Optional | Description |
@@ -505,10 +566,11 @@ The following shows the body of an example error response.
 }
 ```
 
-## Data Format ##
+## Data Format <a name="data_format"></a>
+
 Supported mime type: _**application/json**_
 
-## Paging Query Parameters ##
+## Paging Query Parameters <a name="paging_query_parameters"></a>
 For any resource that returns lists of data, these resources should support paging. Two resource parameters—count and offset—will be required in order to support paging. If the parameters aren’t included, the total number of available data might not be returned.
 
 * **count**: Indicates the number of desired records to be returned in the response.
@@ -522,7 +584,8 @@ For example, you have 100 records and wish to return 25 per page, you would spec
 
 Recommended Count Limit: _**250**_
 
-Custom Headers
+## Custom Headers <a name="custom_headers"></a>
+
 When using paging, the consumer may need to know how many total records there are so this should be part of the response. There are two options here. One would be to return the total count in an outer json object to the request. The other is to use a custom header. The custom header is preferable because it does not become part of the model represented by the json. The con is, many frown upon custom headers.
 
 Header Name: _**X-Total-Count**_
@@ -530,9 +593,9 @@ Header Name: _**X-Total-Count**_
 
 
 
-# INTERFACES
+# INTERFACES <a name="INTERFACES"></a>
 
-## URI Summary Table ##
+## URI Summary Table <a name="uri_summary_table"></a>
 
 | Resource | URI | Verbs | Required |
 | -------- | --- | ----- | -------- |
@@ -563,16 +626,16 @@ Header Name: _**X-Total-Count**_
 | Products | /products/search | POST | Yes |
 | Products | /products/avails | POST | Yes |
 | ChangeRequest | /accounts/{id}/changerequest | GET, POST | Yes |
-| ChangeRequest | /accounts/{id}/changerequest/{id} | GET, PUT or<br />PATCH, DELETE | Yes |
+| ChangeRequest | /accounts/{id}/changesrequests/{id} | GET, PUT or<br />PATCH, DELETE | Yes |
 | ChangeRequest | /accounts/{id}/changerequest?$filter= | GET | Yes |
-| ChangeRequest | /accounts/{id}/changerequest/{id}/approve | PUT | Yes |
-| ChangeRequest | /accounts/{id}/changerequest/{id}/reject | PUT | Yes |
-| ChangeRequestLine | /accounts/{id}/changerequest/{id}/lines | GET, POST | Yes |
-| ChangeRequestLine | /accounts/{id}/changerequest//lines/{id} | GET, PUT or<br />PATCH | Yes |
-| ChangeRequestLine | /accounts/{id}/changerequest//lines?$filter= | GET | Yes |
+| ChangeRequest | /accounts/{id}/changesrequests/{id}/approve | PUT | Yes |
+| ChangeRequest | /accounts/{id}/changesrequests/{id}/reject | PUT | Yes |
+| ChangeRequestLine | /accounts/{id}/changesrequests/{id}/lines | GET, POST | Yes |
+| ChangeRequestLine | /accounts/{id}/changesrequests//lines/{id} | GET, PUT or<br />PATCH | Yes |
+| ChangeRequestLine | /accounts/{id}/changesrequests//lines?$filter= | GET | Yes |
 
 
-## Path: Accounts
+## Path:  Accounts <a name="path_accounts"></a>
 The account resource associates an organization ID for a buyer with an organization ID for an advertiser. Account URIs enable account creation and account search.
 
 ### /accounts ###
@@ -720,7 +783,8 @@ Content-Length: 187
 }
 ```
 
-## Path: Accounts Assignments
+## Path:  Accounts Assignments <a name="path_accounts_assignments"></a>
+
 Account assignments associate a creative with a line.
 
 ### /accounts/{id}/assignments ###
@@ -927,7 +991,7 @@ HTTP/1.1 200 OK Content-Type: application/json Content-Length: 108
 }
 ```
 
-## Path: Account Creative
+## Path:  Accounts Creatives <a name="path_accounts_creatives"></a>
 
 Account creative hold all creative for the advertiser identified for an account. These creative can be assigned to one or more lines for one or more orders under the account using the assignment object.
 
@@ -1248,7 +1312,7 @@ HTTP/1.1 200 OK Content-Type: application/json Content-Length: 308
 }
 ```
 
-## Path: Account Orders
+## Path:  Accounts Orders <a name="path_accounts_orders"></a>
 
 Account orders hold a collection of lines. The account owns the orders and the order owns the lines.
 
@@ -1463,7 +1527,7 @@ HTTP/1.1 200 OK Content-Type: application/json Content-Length: 187
 }
 ```
 
-## Path: Account Order Lines
+## Path:  Accounts Orders Lines <a name="path_accounts_orders_lines"></a>
 
 Lines hold the product details that are added to an order for an account. 
 
@@ -1942,7 +2006,7 @@ HTTP/1.1 200 OK Content-Type: application/json Content-Length: 458
 }
 ```
 
-## Path: Organizations
+## Path:  Organizations <a name="path_organizations"></a>
 
 Organizations are used to define a group of users. A unique ID is generated for each organization and organization IDs are used to identify the buyer and the advertiser for an account.
 
@@ -2163,7 +2227,7 @@ The response must support pagination. See Paging Query Parameters.
     * One or more organization IDs
 
 
-## Products
+## Path:  Products <a name="path_products"></a>
 
 Products are defined by the publisher with details as specified in the Product object.
 
@@ -2485,9 +2549,7 @@ HTTP/1.1 200 OK Content-Type: application/json Content-Length: 5899
 ```
 
 
-# YOU ARE HERE!!! 
-
-## Path: Account Change Request
+## Path:  Accounts Change Requests <a name="path_accounts change requests"></a>
 
 Change requests are used to make a change to the order.
 
@@ -2592,7 +2654,7 @@ HTTP/1.1 200 OK Content-Type: application/json Content-Length: 5899
 ```
 
 
-### /accounts/{id}/changerequest/{id}
+### /accounts/{id}/changesrequests/{id}
 
 Gets a specified change request.
 
@@ -2605,7 +2667,7 @@ Gets a specified change request.
 #### Example GET Request
 
 ```json
-GET https://<host>/<path>/<version>/accounts/23873345/changerequest/67853 HTTP/1.1 
+GET https://<host>/<path>/<version>/accounts/23873345/changesrequests/67853 HTTP/1.1 
 Accept: application/json
 AccessToken: <OAuth token>
 ```
@@ -2640,7 +2702,7 @@ HTTP/1.1 200 OK Content-Type: application/json Content-Length: 158
 #### Example PATCH Request
 
 ```json
-PATCH https://<host>/<path>/<version>/accounts/23873345/changerequest/67853/ HTTP/1.1 
+PATCH https://<host>/<path>/<version>/accounts/23873345/changesrequests/67853/ HTTP/1.1 
 Content-Type: application/json
 AccessToken: <OAuth token>
 {
@@ -2690,7 +2752,7 @@ Searches for change requests.
 May support getting a list by IDs.
 
 
-### /accounts/{id}/changerequest/{id}/approve
+### /accounts/{id}/changesrequests/{id}/approve
 
 Approves a achange requests for an account.
 
@@ -2701,7 +2763,7 @@ Approves a achange requests for an account.
 #### Example PUT Request
 
 ```json
-PUT https://<host>/<path>/<version>/accounts/23873345/changerequest/67853/approve HTTP/1.1 
+PUT https://<host>/<path>/<version>/accounts/23873345/changesrequests/67853/approve HTTP/1.1 
 Content-Type: application/json
 AccessToken: <OAuth token>
 ```
@@ -2734,7 +2796,7 @@ HTTP/1.1 200 OK Content-Type: application/json Content-Length: 358
 ```
 
 
-### /accounts/{id}/changerequest/{id}/reject
+### /accounts/{id}/changesrequests/{id}/reject
 
 Rejects a change request for an account.
 
@@ -2745,7 +2807,7 @@ Rejects a change request for an account.
 #### Example PUT Request
 
 ```json
-PUT https://<host>/<path>/<version>/accounts/23873345/changerequest/67853/reject HTTP/1.1 
+PUT https://<host>/<path>/<version>/accounts/23873345/changesrequests/67853/reject HTTP/1.1 
 Content-Type: application/json
 AccessToken: <OAuth token>
 ```
@@ -2777,11 +2839,11 @@ HTTP/1.1 200 OK Content-Type: application/json Content-Length: 358
 }
 ```
 
-## Path: Change Request Lines
+## Path:  Accounts Change Requests Lines <a name="path_accounts change requests_lines"></a>
 
 Change requests at the line level for an order.
 
-### /accounts/{id}/changerequest/{id}/lines
+### /accounts/{id}/changerequests/{id}/lines
 
 Gets all change requests for a specified line.
 
@@ -2793,7 +2855,7 @@ Gets all change requests for a specified line.
 #### Example POST Request
 
 ```json
-POST https://<host>/<path>/<version>/accounts/23873345/changerequest/67853/lines HTTP/1.1 
+POST https://<host>/<path>/<version>/accounts/23873345/changerequests/67853/lines HTTP/1.1 
 Content-Type: application/json
 AccessToken: <OAuth token>
 {
@@ -2859,7 +2921,7 @@ AccessToken: <OAuth token>
 #### Example GET Request
 
 ```json
-GET https://<host>/<path>/<version>/accounts/23873345/changerequest/67853/lines HTTP/1.1 
+GET https://<host>/<path>/<version>/accounts/23873345/changesrequests/67853/lines HTTP/1.1 
 Content-Type: application/json
 AccessToken: <OAuth token>
 ```
@@ -2901,7 +2963,7 @@ AccessToken: <OAuth token>
 
 
 
-### /accounts/{id}/changerequest/{id}/line{id}
+### /accounts/{id}/changesrequests/{id}/line{id}
 
 Gets a specified change request for an account.
 
@@ -2917,7 +2979,7 @@ Gets a specified change request for an account.
 
 #### Example GET Request
 ```json
-GET https://<host>/<path>/<version>/accounts/23873345/changerequest/67853/lines/8787456 HTTP/1.1 
+GET https://<host>/<path>/<version>/accounts/23873345/changesrequests/67853/lines/8787456 HTTP/1.1 
 Content-Type: application/json
 AccessToken: <OAuth token>
 ```
@@ -2955,7 +3017,7 @@ AccessToken: <OAuth token>
 
 #### Example PUT Request
 ```json
-PUT https://<host>/<path>/<version>/accounts/23873345/changerequest/67853/lines/8787456 HTTP/1.1 
+PUT https://<host>/<path>/<version>/accounts/23873345/changesrequests/67853/lines/8787456 HTTP/1.1 
 Content-Type: application/json
 AccessToken: <OAuth token>
 {
@@ -2996,7 +3058,7 @@ AccessToken: <OAuth token>
 }
 ````
 
-### /accounts/{id}/changerequest/lines?$filter=
+### /accounts/{id}/changesrequests/lines?$filter=
 
 Searches for lines that have a ChangeRequestPending status within a specified account.
 
@@ -3036,7 +3098,7 @@ HTTP/1.1 200 OK Content-Type: application/json Content-Length: 658
 }
 ```
 
-## Path: Account Message
+## Path:  Account Messages <a name="path_accounts_messages"></a>
 
 ### /accounts/{id}/messages
 
@@ -3140,7 +3202,7 @@ AccessToken: <OAuth token>
 }
 ```
 
-### /accounts/{id}/message/{id}
+### /accounts/{id}/messages/{id}
 
 Gets or updates a single messages in the platform.
 
@@ -3150,7 +3212,7 @@ Gets or updates a single messages in the platform.
 
 #### Example GET Request
 ```json
-GET https://<host>/<path>/<version>/accounts/23873345/message/456574/ HTTP/1.1 
+GET https://<host>/<path>/<version>/accounts/23873345/messages/456574/ HTTP/1.1 
 Content-Type: application/json
 AccessToken: <OAuth token>
 ```
@@ -3184,7 +3246,7 @@ AccessToken: <OAuth token>
 
 #### Example PUT Request
 ```json
-PUT https://<host>/<path>/<version>/accounts/23873345/message/456574/ HTTP/1.1 
+PUT https://<host>/<path>/<version>/accounts/23873345/messages/456574/ HTTP/1.1 
 Content-Type: application/json
 AccessToken: <OAuth token>
 {
@@ -3219,25 +3281,27 @@ AccessToken: <OAuth token>
 }
 ```
 
-# OpenDirect Workflow
+# WORKFLOW <a name="WORKFLOW"></a>
+
 
 The following describes the calls that a client would make to get product avails and pricing, create an order and add lines to it, upload creatives and associate them with a line, and get a performance report. For a diagram that shows the flow, see Workflow Diagram.
 
-## Onboarding a Provider
+## Onboarding a Provider <a name="onboarding_a_provider"></a>
+
 
 A provider is a business that develops the platform and interface that agencies and advertisers use to buy premium guaranteed ad inventory from the publisher. Onboarding the provider is a manual process that is dependent on the publisher assigning IDs to agencies and advertisers and creating accounts for them to access.
 
-## Adding an Agency Organization
+## Adding an Agency Organization <a name="adding_an_agency_organization"></a>
 
 Agencies sign up directly with the publisher. The process is publisher-defined and varies by publisher. Once an organization has been added for the agency, the agency may create organizations for their advertising clients. Each user within an organization should have their own credentials.
 
-## Adding an Advertiser Organization
+## Adding an Advertiser Organization <a name="adding_an_advertiser_organization"></a>
 
 Advertisers may sign up directly with the publisher, or an agency may represent the advertiser. Once an organization has been added for the advertiser, the advertiser may create one or more organizations. For example, they may create a single organization and then create accounts for each brand, subsidiary, or division. It is up to the advertiser to determine how they use Organization and Account to meet their organizational needs.
 
 Each user in an organization should have their own credentials.
 
-## Getting an OAuth 2.0 Access Token
+## Getting an OAuth 2.0 Access Token <a name="getting_an_oauth_2.0_access_token"></a>
 
 Providers must use OAuth 2.0 to authenticate the user. Each API call requires an AccessToken header that is sent to the OAuth access token.
 
@@ -3245,7 +3309,7 @@ The provider may choose to use either the implicit grant flow or authorization c
 
 For repeat or long term access, use the authorization code grant flow. The authentication service returns an access token, refresh token, and expiration time. Before the access token expires, use the refresh token to get a new access token.
 
-## Adding an Account
+## Adding an Account <a name="adding_an_account"></a>
 
 An advertiser may create one or more accounts based on how they organize their buys. For example, they could create accounts for each brand, subsidiary, or division. The account associates the buyer with an advertiser. If the advertiser represents itself, the account identifies the advertiser as also the buyer (the organization for both advertiser and buyer is the same).
 
@@ -3255,7 +3319,7 @@ In addition to defining the relationship between the advertiser and buyer, an ac
 
 To create an account, POST a request to /accounts. The body of the request is an Account resource object. The Account object contains the buyer’s ID and the advertiser’s ID. The response includes the Location header that contains the URI to the new account.
 
-## Get Product Inventory, Availability and Pricing
+## Get Product Inventory, Availability and Pricing <a name="get_product_inventory_availability_and_pricing"></a>
 
 The following provides several options for getting product inventory details. Typically, you’d use the first two options to present a product catalog and the last option to add and book a line.
 
@@ -3273,11 +3337,11 @@ The response includes a collection object that contains an array of ProductAvail
 
 Note that the caller should not use this call to determine the maximum available impressions. Instead, they should use /products or /products/search which returns the estimated daily availability and base pricing details. If they use the avails search for product catalog purposes, they will likely display inaccurate pricing information to the user. For example, the pricing for 500,000,000 impressions may be less than the pricing for 100,000 impressions, which may lead the user to mistakenly believe that they’re getting the impressions for $5.00 CPM instead of $15.00 CPM.
 
-## Creating an Order
+## Creating an Order <a name="creating_an_order"></a>
 
 An order is the parent container for lines. To add an order, send a POST request to /accounts/{id}/orders. The body of the request is an Order object, which specifies directional start and end dates, estimated budget, currency, and preferred billing method. The response includes the Location header that contains the URI to the new order.
 
-## Adding Lines to the Order
+## Adding Lines to the Order <a name="adding_lines_to_the_order"></a>
 
 A line specifies the ad product to book, quantity, targeting details, and a date range of when the line runs. To add a line to the order, send a POST request to /accounts/{id}/orders/{id}/lines. The body of the request is a Line resource object. Typically, the client should specify the same details on the line that were used to search for product availability.
 
@@ -3285,7 +3349,7 @@ The response includes the Location header that contains the URI to the new line.
 
 The line may be updated only in the Draft state. To update a line, send a PATCH or PUT request to /accounts/{id}/orders/{id}/lines/{id}. The body of the request is either a full or partial Line resource object depending on whether the publisher supports PUT or PATCH.
 
-## Uploading a Creative and Assigning It to a Placement
+## Uploading a Creative and Assigning It to a Placement <a name="uploading_a_creative_and_assigning_i_to_a_placement"></a>
 
 To upload a creative, send a POST request to /accounts/{id}/creatives. The body of the request is a Creative resource object. The Creative object specifies the creative’s format, size, language, and the creative itself.
 
@@ -3295,7 +3359,7 @@ To assign the creative to a line after it passes editorial review, send a POST r
 
 Note that a line must have a creative assigned to it before it may be booked. The creative may be the actual creative that the advertiser plans to run or a placeholder creative that is later replaced with the actual creative when it becomes available. However, the line will run with whichever creative is assigned to it (the actual creative or placeholder creative).
 
-## Reserving, Booking, and Canceling a Line
+## Reserving, Booking, and Canceling a Line <a name="beserving_booking_and_canceling_a_line"></a>
 
 To reserve, book, or cancel a line, send a PATCH or PUT request to the following URIs, respectively.
 > /accounts/{id}/orders/{id}/lines/{id}?reserve
@@ -3306,7 +3370,7 @@ To reserve, book, or cancel a line, send a PATCH or PUT request to the following
 
 Each call initiates an asynchronous process to perform the work. To determine whether the request succeeded, send a GET request to /accounts/{id}/orders/{id}/lines/{id} to get the specified line. Access the BookingStatus property to verify that the status changed accordingly. For example, if the request was reserve, confirm that BookingStatus is Reserved. If the reservation or booking process failed, the status will be Declined. To determine why the request was declined, access the StateChangeReason property.
 
-## Diagrams
+## Diagrams <a name="diagrams"></a>
 
 The following diagrams illustrate key aspects of OpenDirect workflow and system dependencies.
 
@@ -3332,6 +3396,6 @@ The following diagram shows the state changes of a Line resource. For details ab
 
 The following diagram shows the relationships between the OpenDirect resources. This model allows a buyer to work with many advertisers and an advertiser to work with many buyers. If the advertiser does their own buying, they'd be both the advertiser and the buyer. For details about the resource objects, see Resources.
 
-_Needs updating_
+![Entity Relationship Diagram](images/ODv2EntityRelationshipDiagram.png)
 
 
