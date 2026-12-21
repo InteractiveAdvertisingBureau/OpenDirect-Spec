@@ -1,40 +1,23 @@
-# Contributing to OpenDirect
+# Contribution Terms (IPR)
 
-So you want to contribute to OpenDirect? Fantastic! Here's a brief overview on how best to do so.
+**Read this before filing any issues and Pull Requests..**
 
-## IAB Working Group
+By submitting a contribution to this repository (including a pull request, issue, comment, or other material), you agree, on behalf of yourself and any entity you represent, that:
 
-The OpenDirect Work Group is a working group within the IAB Technology Lab. Further details about the IAB Technology Lab can be found at: [www.iab.com/organizations/iab-tech-lab](http://www.iab.com/organizations/iab-tech-lab)
+**(a) Copyright.** Your contribution is licensed to IAB Tech Lab under the license as described in LICENSE file in this repository. For example, it is Creative Commons Attribution 3.0 or 4.0 License for specifications and guidance documents and for software code in the repository, the Apache License 2.0, and may be used, modified, and made available to the public under that license.
 
-Jennifer Derke  
-Senior Manager, Product  
-IAB Technology Lab  
-[jennifer@iabtechlab.com](mailto:jennifer@iabtechlab.com)
+**(b) Patents.** You grant IAB Tech Lab and each implementer of the this Specification and/or Software a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable license under any patent claims owned or controlled by you or your affiliates that are necessarily infringed by implementing the portions of the Specification that incorporate your contribution, to make, have made, use, sell, offer to sell, import, and otherwise distribute implementations of the Specification and /or Software. This license terminates as to any party that asserts a patent infringement claim against an implementation of the Specification.
 
+**(c) Authority.** You have the right to submit the contribution and grant these licenses, including, if you are contributing on behalf of your employer, your employer's authorization.
 
-## Specification Changes
+**(d) IAB Tech Lab members.** If you are an IAB Tech Lab member, your contributions remain subject to the [IAB Tech Lab IPR Policy,](https://iabtechlab.com/ipr-iab-techlab/acknowledge-ipr/) which controls in the event of any conflict with these terms.
 
-If you have a more deeply-rooted problem with how the API is built or some of the stylistic decisions made in the specifications, it's best to [create an issue](https://github.com/InteractiveAdvertisingBureau/OpenDirect-Spec/issues/new) before putting
-the effort into a pull request. The same goes for new features - it might be
-best to check the project's direction, existing pull requests, and currently open
-and closed issues first.
+If you cannot agree to these terms, please do not submit a contribution and contact support@iabtechlab.com instead.
 
-## Style
+Licensing of the repository:  Full terms are described in LICENSE
 
-* Github markdown only
+**Do not file anything you consider confidential. This repository is public. Rate cards, deal terms, client names and inventory data filed here are public the moment you press submit. Anonymise your examples.**
 
-Look at existing document to get a good feel for the patterns we use.
+## Code of conduct
 
-## Using Git appropriately
-
-1. [Fork the repository](https://github.com/InteractiveAdvertisingBureau/OpenDirect-Spec/fork_select) to
-your GitHub account
-2. Create a *topical branch* - a branch whose name is succinct but explains what
-you're doing, such as "feature/add—booking-status”
-3. Make your changes, committing at logical breaks
-4. Push your branch to your personal account
-5. [Create a pull request](https://help.github.com/articles/using-pull-requests)
-6. Watch for comments or acceptance
-
-
-Please note - if you want to change multiple things that don't depend on each other, make sure you check the master branch back out before making more changes - that way we can take in each change separately.
+Participation is governed by CODE_OF_CONDUCT.md. Debate the specification, not the people commenting on it.
